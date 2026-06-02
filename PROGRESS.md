@@ -41,6 +41,9 @@
 - The 100-step APGD rerun on the same 783-example split produced the scored
   values: FARE/R-CLIP_F 89.27 clean / 69.09 robust, clean OpenCLIP 86.08 clean /
   0.00 robust, and TeCoA/R-CLIP_T 91.44 clean / 79.69 robust.
+- `scoring/scores.json` now includes the full metric surface declared in
+  `scoring/reference.json`: clean accuracy, Linf robust accuracy,
+  clean-to-robust retention, and lower-human-agreement clean/robust accuracy.
 - Paper reference for the same method on the full setting: 90.6 clean accuracy
   and 74.3 `Linf(4/255)` robust accuracy on NIGHTS.
 
@@ -58,6 +61,10 @@
   and 100-step APGD correctness arrays, the evaluator now selects the requested
   attack prefix passed by the run scripts instead of relying on JSON insertion
   order.
+- Final integrity pass fixed the standard artifact evaluator so the main
+  `scores.json` reports all benchmark metrics rather than only the two headline
+  metrics. `python3 validate.py --compare` passes after regenerating the score
+  files.
 - Continuation audit found that old saved artifacts only contained aggregate
   accuracies. The method now writes per-example clean and robust correctness
   arrays, and `eval/collect_scores.py` computes accuracies from those arrays.

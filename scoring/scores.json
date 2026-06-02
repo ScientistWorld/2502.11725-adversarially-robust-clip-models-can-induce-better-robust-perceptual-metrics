@@ -4,15 +4,24 @@
       "results": {
         "r_clip_f_convnext_b": {
           "clean_accuracy": 89.272030651341,
-          "linf_robust_accuracy": 69.09323116219667
+          "linf_robust_accuracy": 69.09323116219667,
+          "clean_to_robust_retention": 77.39628040057225,
+          "low_agreement_clean_accuracy": 86.5979381443299,
+          "low_agreement_linf_robust_accuracy": 65.97938144329896
         },
         "openclip_convnext_b": {
           "clean_accuracy": 86.07918263090677,
-          "linf_robust_accuracy": 0.0
+          "linf_robust_accuracy": 0.0,
+          "clean_to_robust_retention": 0.0,
+          "low_agreement_clean_accuracy": 84.02061855670104,
+          "low_agreement_linf_robust_accuracy": 0.0
         },
         "r_clip_t_convnext_b": {
           "clean_accuracy": 91.44316730523627,
-          "linf_robust_accuracy": 79.69348659003832
+          "linf_robust_accuracy": 79.69348659003832,
+          "clean_to_robust_retention": 87.15083798882682,
+          "low_agreement_clean_accuracy": 91.75257731958763,
+          "low_agreement_linf_robust_accuracy": 76.28865979381443
         }
       }
     }

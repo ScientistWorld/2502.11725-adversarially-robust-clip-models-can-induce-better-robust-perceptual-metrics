@@ -4,6 +4,14 @@
 
 ## Progress Log
 
+### [2026-06-02 23:04] - core_claim_plus
+- Regenerated `scores.json`, `scores_train.json`, and `scores_test.json` from
+  saved per-example artifacts.
+- Fixed `eval/collect_scores.py` so the standard evaluator emits all declared
+  metrics, including robust retention and the lower-agreement NIGHTS slice.
+- Re-ran `python3 validate.py --compare`; all scoring and separation checks
+  pass.
+
 ### [2026-06-02 22:49] - core_claim_plus
 - Continuation audit confirmed that the workspace implements the paper's actual
   robust CLIP perceptual metric pipeline rather than a surrogate.
