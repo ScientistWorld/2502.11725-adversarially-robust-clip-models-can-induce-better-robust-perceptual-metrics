@@ -1,0 +1,19 @@
+{
+  "experiments": {
+    "nights_2afc_zero_shot": {
+      "description": "NIGHTS two-alternative forced-choice perceptual similarity, zero-shot ConvNeXt-B models, reported in Table II / README model table. Robust accuracy is the constraint side of the clean-and-robust claim.",
+      "weight": 1.0,
+      "primary_metric": "clean_accuracy",
+      "metrics": {
+        "clean_accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "linf_robust_accuracy": {"higher_is_better": true, "coefficient": 1.0}
+      },
+      "results": {
+        "openclip_convnext_b": {"type": "baseline", "clean_accuracy": 87.2, "linf_robust_accuracy": 0.0},
+        "lipsim_margin_0_5": {"type": "baseline", "clean_accuracy": 85.1, "linf_robust_accuracy": 32.8},
+        "r_clip_f_convnext_b": {"type": "proposed", "clean_accuracy": 90.6, "linf_robust_accuracy": 74.3},
+        "r_clip_t_convnext_b": {"type": "proposed", "clean_accuracy": 92.3, "linf_robust_accuracy": 81.9}
+      }
+    }
+  }
+}

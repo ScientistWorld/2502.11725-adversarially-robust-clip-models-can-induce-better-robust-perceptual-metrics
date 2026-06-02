@@ -2,36 +2,46 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Paper analysis is complete for the core claim.
+- The authors' official perceptual-metrics repository is present under
+  `method/perceptual-metrics/`.
+- `scripts/method.sh` runs the paper's zero-shot R-CLIP_F ConvNeXt-B 2AFC
+  evaluation path: normalized image embeddings, cosine-similarity candidate
+  comparison, and APGD robustness evaluation.
+- `scripts/evaluate.sh` converts the saved method artifact into
+  `scoring/scores.json` without importing method code.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- No reproduced scores yet. The first GPU job will run the NIGHTS subset
+  experiment and produce `scoring/scores.json`.
+- Paper reference for the core method: R-CLIP_F ConvNeXt-B reports 90.6 clean
+  accuracy and 74.3 `Linf(4/255)` robust accuracy on NIGHTS.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Finish downloading NIGHTS and the required ConvNeXt-B checkpoints.
+- Submit and analyze the first GPU smoke test.
+- If the smoke test succeeds, increase sample count and attack iterations toward
+  the paper's full setting as budget allows.
+- Optionally run the clean OpenCLIP ConvNeXt-B baseline through
+  `scripts/baseline.sh` for a direct reproduced comparison.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- NIGHTS is a large public download, approximately 57 GiB compressed.
+- The paper's original public checkpoint links point to project-hosted files;
+  this workspace uses verified Hugging Face mirrors for the FARE ConvNeXt-B and
+  OpenCLIP ConvNeXt-B checkpoints.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- Scale: the first submitted run uses `N_EX=256` and `N_ITER=20` APGD iterations
+  instead of the full NIGHTS test set and 100 APGD iterations. This preserves the
+  paper's computation and threat model while keeping the first validation job
+  small. Larger runs can be launched by changing environment variables in
+  `scripts/run.sh`.
+- Checkpoint source: the implementation uses verified Hugging Face mirrors of
+  the paper's FARE ConvNeXt-B and OpenCLIP ConvNeXt-B models rather than the
+  original project-hosted checkpoint links, so downloads are reproducible and
+  idempotent.

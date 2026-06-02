@@ -9,22 +9,28 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: TODO GB
-# Estimated disk usage after extraction: TODO GB
+# Estimated total download size: about 59 GB for NIGHTS plus 1.4 GB for the
+# two ConvNeXt-B OpenCLIP model snapshots.
+# Estimated disk usage after extraction: about 60-65 GB for NIGHTS plus models.
 #
-# During reproduction, prefer downloading to shared directories
-# (shared/datasets/, shared/models/) so other papers can reuse them.
-# You do not need to run this script during reproduction — it exists
-# for future portability. Write it to download to workspace-local
-# paths (data/, checkpoints/) instead of the shared directories
-# so a future user with just the workspace can run this script and get everything they need.
+# This script intentionally writes to workspace-local data/downloads paths so a
+# future user with just this repository can repopulate all required assets.
 
 set -e
 
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
-# TODO: implement downloads
-# Examples:
-#   wget -nc https://example.com/dataset.tar.gz -P data/
-#   python -c "from huggingface_hub import snapshot_download; snapshot_download('model/name', local_dir='checkpoints/')"
-#   huggingface-cli download Qwen/Qwen3-1.7B --local-dir /checkpoints/Qwen3-1.7B
+mkdir -p data/downloads/models data/downloads/hf_cache
+
+if [ ! -d data/downloads/nights ]; then
+  wget -q --show-progress -c -O data/downloads/nights.zip https://data.csail.mit.edu/nights/nights.zip
+  unzip -q data/downloads/nights.zip -d data/downloads
+fi
+
+HF_HOME="$PWD/data/downloads/hf_cache" hf download \
+  chs20/FARE4-convnext_base_w-laion2B-s13B-b82K-augreg \
+  --cache-dir data/downloads/models
+
+HF_HOME="$PWD/data/downloads/hf_cache" hf download \
+  laion/CLIP-convnext_base_w-laion2B-s13B-b82K-augreg \
+  --cache-dir data/downloads/models

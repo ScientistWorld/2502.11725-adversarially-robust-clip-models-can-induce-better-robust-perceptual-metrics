@@ -16,4 +16,10 @@
 
 set -e
 
-# uv pip install --system <packages>
+uv pip install --system \
+  torch torchvision --index-url https://download.pytorch.org/whl/cu121
+
+uv pip install --system \
+  pandas numpy pillow tqdm GPUtil open_clip_torch peft transformers huggingface_hub safetensors \
+  git+https://github.com/openai/CLIP.git \
+  git+https://github.com/fra31/auto-attack.git@a39220048b3c9f2cca9a4d3a54604793c68eca7e#egg=autoattack
