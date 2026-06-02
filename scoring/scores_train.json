@@ -1,0 +1,30 @@
+{
+  "slice": "train",
+  "experiments": {
+    "nights_2afc_zero_shot": {
+      "results": {
+        "openclip_convnext_b": {
+          "clean_accuracy": 85.71428571428571,
+          "linf_robust_accuracy": 0.0,
+          "clean_to_robust_retention": 0.0,
+          "low_agreement_clean_accuracy": 84.02061855670104,
+          "low_agreement_linf_robust_accuracy": 0.0
+        },
+        "r_clip_f_convnext_b": {
+          "clean_accuracy": 88.77551020408163,
+          "linf_robust_accuracy": 68.36734693877551,
+          "clean_to_robust_retention": 77.01149425287356,
+          "low_agreement_clean_accuracy": 86.5979381443299,
+          "low_agreement_linf_robust_accuracy": 65.97938144329896
+        },
+        "r_clip_t_convnext_b": {
+          "clean_accuracy": 92.34693877551021,
+          "linf_robust_accuracy": 78.31632653061224,
+          "clean_to_robust_retention": 84.80662983425414,
+          "low_agreement_clean_accuracy": 91.75257731958763,
+          "low_agreement_linf_robust_accuracy": 76.28865979381443
+        }
+      }
+    }
+  }
+}
