@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: pending
 gpus: 1
 test: false
-milestone: core_claim_plus
-notes: "Core clean-and-robust NIGHTS 2AFC claim reproduced with FARE/R-CLIP_F, TeCoA/R-CLIP_T, and OpenCLIP on all 783 available examples using 100-step APGD; evaluator now computes scores from per-example correctness artifacts."
+milestone: core_claim
+notes: ""
