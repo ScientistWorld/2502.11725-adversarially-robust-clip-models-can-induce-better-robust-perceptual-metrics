@@ -11,8 +11,8 @@
           "linf_robust_accuracy": 0.0
         },
         "r_clip_t_convnext_b": {
-          "clean_accuracy": 90.625,
-          "linf_robust_accuracy": 82.421875
+          "clean_accuracy": 91.44316730523627,
+          "linf_robust_accuracy": 79.6934865900383
         }
       }
     }
