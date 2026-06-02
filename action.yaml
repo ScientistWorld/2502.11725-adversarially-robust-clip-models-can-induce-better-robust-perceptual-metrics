@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Core claim plus is packaged. Standard evaluator now emits all declared metrics from saved artifacts; validate.py --compare passes."
+notes: "Final verification passed: gym is ready at core_claim_plus after documentation and scoring cleanup."

@@ -144,9 +144,9 @@ def main() -> None:
             f"clean and robust correctness arrays differ in length: "
             f"{len(clean_correct)} vs {len(robust_correct)}"
         )
-    split_indices = _split_indices(len(clean_correct), args.split_seed)
+    all_indices = list(range(len(clean_correct)))
     low_agreement = _low_agreement_indices(
-        Path(args.metadata_csv), args.dataset_key, len(clean_correct), split_indices
+        Path(args.metadata_csv), args.dataset_key, len(clean_correct), all_indices
     )
 
     output = Path(args.output)

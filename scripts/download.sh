@@ -24,6 +24,10 @@ mkdir -p data/downloads/models data/downloads/hf_cache
 
 download_hf_snapshot() {
   repo_id="$1"
+  cache_name="models--${repo_id//\//--}"
+  if [ -d "data/downloads/models/${cache_name}" ]; then
+    return
+  fi
   if command -v hf >/dev/null 2>&1; then
     HF_HOME="$PWD/data/downloads/hf_cache" hf download \
       "${repo_id}" \

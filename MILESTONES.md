@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-06-02 23:12] - core_claim_plus
+- Final verification found the claimed milestone justified.
+- Removed method-specific model names from method-agnostic evaluation briefing.
+- Verified download URLs resolve, score files validate, and train/test
+  evaluation reads saved artifacts without importing method code.
+
 ### [2026-06-02 23:04] - core_claim_plus
 - Regenerated `scores.json`, `scores_train.json`, and `scores_test.json` from
   saved per-example artifacts.
