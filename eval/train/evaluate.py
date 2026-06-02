@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import random
 import re
@@ -18,10 +19,20 @@ KNOWN_METHODS = {
 
 
 def _accuracy_from_correctness(values: list[object], indices: list[int]) -> float:
-    if not values:
+    if not values or not indices:
         raise ValueError("correctness list is empty")
     correct = [float(values[i]) for i in indices]
     return 100.0 * sum(correct) / len(correct)
+
+
+def _retention_from_correctness(
+    clean_values: list[object], robust_values: list[object], indices: list[int]
+) -> float:
+    clean_correct = [i for i in indices if float(clean_values[i]) > 0.5]
+    if not clean_correct:
+        return 0.0
+    retained = [float(robust_values[i]) for i in clean_correct]
+    return 100.0 * sum(retained) / len(retained)
 
 
 def _find_correctness(run: dict, prefix: str) -> list[object]:
@@ -55,6 +66,49 @@ def _split_indices(n_examples: int, seed: int) -> list[int]:
     indices = list(range(n_examples))
     random.Random(seed).shuffle(indices)
     return sorted(indices[: (n_examples + 1) // 2])
+
+
+def _low_agreement_indices(
+    metadata_csv: Path, dataset_key: str, n_examples: int, indices: list[int]
+) -> list[int]:
+    """Return slice indices for lower-human-agreement NIGHTS examples."""
+    if not metadata_csv.exists():
+        raise FileNotFoundError(
+            f"NIGHTS metadata CSV not found: {metadata_csv}; low-agreement "
+            "metrics require the same dataset order used to generate artifacts"
+        )
+    split_name = dataset_key.removeprefix("nights_").split("_n_ex=", 1)[0]
+    with metadata_csv.open(newline="") as f:
+        rows = list(csv.DictReader(f))
+
+    rows = [row for row in rows if int(row["votes"]) >= 6]
+    if split_name == "test_no_imagenet":
+        rows = [
+            row
+            for row in rows
+            if row["split"] == "test" and row["is_imagenet"].upper() == "FALSE"
+        ]
+    elif split_name == "test_imagenet":
+        rows = [
+            row
+            for row in rows
+            if row["split"] == "test" and row["is_imagenet"].upper() == "TRUE"
+        ]
+    elif split_name in {"train", "val"}:
+        rows = [row for row in rows if row["split"] == split_name]
+    else:
+        raise ValueError(f"unsupported NIGHTS dataset split for metadata: {split_name}")
+
+    if len(rows) < n_examples:
+        raise ValueError(
+            f"metadata has {len(rows)} examples for {split_name}, but artifact "
+            f"contains {n_examples}"
+        )
+    low_agreement = {i for i, row in enumerate(rows[:n_examples]) if int(row["votes"]) <= 7}
+    selected = [i for i in indices if i in low_agreement]
+    if not selected:
+        raise ValueError("slice contains no low-agreement NIGHTS examples")
+    return selected
 
 
 def _discover_artifacts(artifacts: list[str] | None) -> list[Path]:
@@ -119,7 +173,13 @@ def _candidate_entries(
     return sorted(by_method.items())
 
 
-def _score_run(run: dict, robust_prefix: str, split_seed: int) -> dict[str, float]:
+def _score_run(
+    run: dict,
+    robust_prefix: str,
+    split_seed: int,
+    metadata_csv: Path,
+    dataset_key: str,
+) -> dict[str, float]:
     clean = _find_correctness(run, "clean")
     robust = _find_correctness(run, robust_prefix)
     if len(clean) != len(robust):
@@ -128,9 +188,21 @@ def _score_run(run: dict, robust_prefix: str, split_seed: int) -> dict[str, floa
             f"{len(clean)} vs {len(robust)}"
         )
     indices = _split_indices(len(clean), split_seed)
+    low_agreement = _low_agreement_indices(
+        metadata_csv, dataset_key, len(clean), indices
+    )
     return {
         "clean_accuracy": _accuracy_from_correctness(clean, indices),
         "linf_robust_accuracy": _accuracy_from_correctness(robust, indices),
+        "clean_to_robust_retention": _retention_from_correctness(
+            clean, robust, indices
+        ),
+        "low_agreement_clean_accuracy": _accuracy_from_correctness(
+            clean, low_agreement
+        ),
+        "low_agreement_linf_robust_accuracy": _accuracy_from_correctness(
+            robust, low_agreement
+        ),
     }
 
 
@@ -142,6 +214,7 @@ def main() -> None:
     parser.add_argument("--method")
     parser.add_argument("--shortname")
     parser.add_argument("--dataset-key", default="nights_test_no_imagenet_n_ex=1024")
+    parser.add_argument("--metadata-csv", default="data/downloads/nights/data.csv")
     parser.add_argument("--robust-prefix", default="apgd-ce-100x1")
     parser.add_argument("--split-seed", type=int, default=250211725)
     args = parser.parse_args()
@@ -154,7 +227,13 @@ def main() -> None:
     scores = {"slice": "train", "experiments": {args.experiment: {"results": {}}}}
     results = scores["experiments"][args.experiment]["results"]
     for method_name, run in entries:
-        results[method_name] = _score_run(run, args.robust_prefix, args.split_seed)
+        results[method_name] = _score_run(
+            run,
+            args.robust_prefix,
+            args.split_seed,
+            Path(args.metadata_csv),
+            args.dataset_key,
+        )
 
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)

@@ -5,8 +5,31 @@
       "weight": 1.0,
       "primary_metric": "clean_accuracy",
       "metrics": {
-        "clean_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "linf_robust_accuracy": {"higher_is_better": true, "coefficient": 1.0}
+        "clean_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Headline NIGHTS 2AFC accuracy on unperturbed reference images."
+        },
+        "linf_robust_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "NIGHTS 2AFC accuracy after an APGD cross-entropy attack within the Linf(4/255) reference-image threat model."
+        },
+        "clean_to_robust_retention": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Percent of clean-correct slice examples that remain correct after the Linf(4/255) APGD attack."
+        },
+        "low_agreement_clean_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Clean NIGHTS 2AFC accuracy on lower-human-agreement examples in the slice, defined by at most seven annotator votes."
+        },
+        "low_agreement_linf_robust_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Linf(4/255) APGD robust accuracy on lower-human-agreement examples in the slice, defined by at most seven annotator votes."
+        }
       },
       "results": {
         "openclip_convnext_b": {"type": "baseline", "clean_accuracy": 87.2, "linf_robust_accuracy": 0.0},
