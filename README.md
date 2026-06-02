@@ -86,11 +86,17 @@ Metrics:
   candidate matches the human label.
 - `linf_robust_accuracy`: percent of examples still classified correctly after
   an `Linf` adversarial perturbation of the reference image with epsilon `4/255`.
+- `clean_to_robust_retention`: percent of clean-correct examples that remain
+  correct after the same adversarial perturbation.
+- `low_agreement_clean_accuracy`: clean accuracy on examples where annotators
+  had lower agreement, defined by at most seven votes for the majority label.
+- `low_agreement_linf_robust_accuracy`: robust accuracy on that lower-agreement
+  subset.
 
 The paper reports NIGHTS accuracies in percent. This workspace keeps that scale
-for both `reference.json` and `scores.json`. The reference table includes clean
-OpenCLIP ConvNeXt-B, LipSim Margin0.5, `R-CLIP_F ConvNeXt-B`, and
-`R-CLIP_T ConvNeXt-B`.
+for both `reference.json` and `scores.json`. The reference table includes a
+standard non-robust baseline, a prior robust perceptual metric, and two proposed
+methods from the paper for context.
 
 The final scored experiment evaluates the NIGHTS `test_no_imagenet` split with
 `N_EX=1024`, which exhausts the 783 examples available after the paper's
@@ -101,7 +107,7 @@ additional `L2` and BAPPS evaluations that are not part of this packaged score.
 Reusable evaluator:
 
 ```bash
-bash scripts/evaluate.sh --artifact outputs/method/acc_dets.json
+bash scripts/evaluate.sh --artifact path/to/acc_dets.json --method method_name
 ```
 
 The evaluator only reads saved artifacts and writes `scoring/scores.json`.
@@ -303,6 +309,42 @@ artifact structure or provide compatible evaluator arguments.
 
 <details>
 <summary>Progress Log</summary>
+
+### [2026-06-02 22:49] - core_claim_plus
+- Continuation audit confirmed that the workspace implements the paper's actual
+  robust CLIP perceptual metric pipeline rather than a surrogate.
+- Revalidated artifact-only scoring and fixed robust-score selection so the
+  requested APGD step count is used deterministically.
+
+### [2026-06-02 12:30] - core_claim_plus
+- Reproduced the NIGHTS zero-shot clean-and-robust claim on the available
+  `test_no_imagenet` split with 100-step APGD.
+- Scored clean OpenCLIP ConvNeXt-B, R-CLIP_F ConvNeXt-B, and R-CLIP_T
+  ConvNeXt-B through the reusable evaluator.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 5m | **GPU**: 0.0h
+- **Jobs**: 8 total (5 completed, 2 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-02 23:12] - core_claim_plus
+- Final verification found the claimed milestone justified.
+- Removed method-specific model names from method-agnostic evaluation briefing.
+- Verified download URLs resolve, score files validate, and train/test
+  evaluation reads saved artifacts without importing method code.
+
+### [2026-06-02 23:04] - core_claim_plus
+- Regenerated `scores.json`, `scores_train.json`, and `scores_test.json` from
+  saved per-example artifacts.
+- Fixed `eval/collect_scores.py` so the standard evaluator emits all declared
+  metrics, including robust retention and the lower-agreement NIGHTS slice.
+- Re-ran `python3 validate.py --compare`; all scoring and separation checks
+  pass.
 
 ### [2026-06-02 22:49] - core_claim_plus
 - Continuation audit confirmed that the workspace implements the paper's actual
