@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -32,5 +32,11 @@
 - The clean OpenCLIP ConvNeXt-B baseline on the same scaled setting reached
   85.16 clean accuracy and 0.00 robust accuracy, matching the paper's claim that
   non-robust CLIP collapses under the adversarial reference-image attack.
+
+### [2026-06-02 22:00] - core_claim_plus
+- Ran the paper's TeCoA/R-CLIP_T ConvNeXt-B variant on the same scaled NIGHTS
+  setting.
+- R-CLIP_T ConvNeXt-B reached 90.62 clean accuracy and 82.42 `Linf(4/255)`
+  robust accuracy, extending the core claim to a second robust training recipe.
 
 ## Stop Justification

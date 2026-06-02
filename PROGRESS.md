@@ -23,14 +23,16 @@
 - Clean OpenCLIP ConvNeXt-B on the same scaled setting reached 85.16 clean
   accuracy and 0.00 `Linf(4/255)` robust accuracy, reproducing the paper's
   robustness gap direction.
+- TeCoA/R-CLIP_T ConvNeXt-B on the same scaled setting reached 90.62 clean
+  accuracy and 82.42 `Linf(4/255)` robust accuracy.
 - Paper reference for the same method on the full setting: 90.6 clean accuracy
   and 74.3 `Linf(4/255)` robust accuracy on NIGHTS.
 
 ## Remaining
 
-- Run the TeCoA/R-CLIP_T ConvNeXt-B proposed variant on the same scaled setting.
-- Increase sample count and attack iterations toward the paper's full setting as
-  budget allows.
+- Run a 1024-example version of the same method/baseline matrix to reduce subset
+  noise while preserving the paper's protocol.
+- Increase attack iterations toward the paper's full setting as budget allows.
 
 ## Issues
 
@@ -50,6 +52,8 @@
 - The login shell initially lacked the `hf` CLI used by `scripts/download.sh`;
   the script now supports `hf`, `huggingface-cli`, or the Python
   `huggingface_hub` API.
+- Job `8cac0d89-588` completed the TeCoA/R-CLIP_T ConvNeXt-B proposed variant
+  successfully.
 
 ## Deviations from Paper
 
