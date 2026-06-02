@@ -39,9 +39,15 @@
 - Job prepared to rerun the comparable FARE/R-CLIP_F, TeCoA/R-CLIP_T, and
   OpenCLIP matrix at 100 APGD iterations on the full available
   `test_no_imagenet` split.
+- Because the evaluator now computes scores from per-example correctness
+  arrays, this job must refresh the old aggregate-only artifacts before the
+  continuation can restore `core_claim_plus`.
 
 ## Issues
 
+- Continuation audit found that old saved artifacts only contained aggregate
+  accuracies. The method now writes per-example clean and robust correctness
+  arrays, and `eval/collect_scores.py` computes accuracies from those arrays.
 - NIGHTS is a large public download, approximately 57 GiB compressed.
 - The paper's original public checkpoint links point to project-hosted files;
   this workspace uses verified Hugging Face mirrors for the FARE ConvNeXt-B and
