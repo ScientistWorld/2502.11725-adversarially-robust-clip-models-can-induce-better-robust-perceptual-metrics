@@ -10,6 +10,10 @@
   comparison, and APGD robustness evaluation.
 - `scripts/evaluate.sh` converts the saved method artifact into
   `scoring/scores.json` without importing method code.
+- NIGHTS and the required ConvNeXt-B checkpoints are present under
+  `data/downloads/`.
+- Continuation audit verified that `scripts/evaluate.sh` works standalone on a
+  saved artifact and that `validate.py --reference-only` passes.
 
 ## Results
 
@@ -20,7 +24,6 @@
 
 ## Remaining
 
-- Finish downloading NIGHTS and the required ConvNeXt-B checkpoints.
 - Submit and analyze the first GPU smoke test.
 - If the smoke test succeeds, increase sample count and attack iterations toward
   the paper's full setting as budget allows.
