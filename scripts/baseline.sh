@@ -54,4 +54,5 @@ bash scripts/evaluate.sh \
   --artifact outputs/baseline/acc_dets.json \
   --dataset-key "nights_${SPLIT}_n_ex=${N_EX}" \
   --method openclip_convnext_b \
-  --shortname "${SHORTNAME}"
+  --shortname "${SHORTNAME}" \
+  --robust-prefix "apgd-ce-${N_ITER}x1"

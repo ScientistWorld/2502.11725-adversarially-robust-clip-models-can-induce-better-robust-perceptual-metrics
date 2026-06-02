@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 
@@ -23,6 +24,10 @@ def _find_correctness(run: dict, prefix: str) -> list:
         if "clean_correct" not in run:
             raise KeyError("method artifact does not contain clean_correct")
         return run["clean_correct"]
+    if prefix.endswith("_correct"):
+        if prefix not in run:
+            raise KeyError(f"method artifact does not contain exact key {prefix!r}")
+        return run[prefix]
     matches = [
         (k, v)
         for k, v in run.items()
@@ -32,6 +37,12 @@ def _find_correctness(run: dict, prefix: str) -> list:
         raise KeyError(
             f"method artifact does not contain correctness for metric prefix {prefix!r}"
         )
+    if len(matches) > 1:
+        def attack_steps(item: tuple[str, object]) -> int:
+            match = re.search(r"-(\d+)x\d+_", item[0])
+            return int(match.group(1)) if match else -1
+
+        matches = sorted(matches, key=lambda item: (attack_steps(item), item[0]))
     return matches[-1][1]
 
 

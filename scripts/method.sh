@@ -53,4 +53,5 @@ bash scripts/evaluate.sh \
   --artifact outputs/method/acc_dets.json \
   --dataset-key "nights_${SPLIT}_n_ex=${N_EX}" \
   --method "${METHOD_NAME}" \
-  --shortname "${SHORTNAME}"
+  --shortname "${SHORTNAME}" \
+  --robust-prefix "apgd-ce-${N_ITER}x1"

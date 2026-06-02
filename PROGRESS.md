@@ -53,6 +53,11 @@
 
 ## Issues
 
+- Continuation audit verified the implementation and scores, then fixed a
+  deterministic evaluation issue: when a method artifact contains both 20-step
+  and 100-step APGD correctness arrays, the evaluator now selects the requested
+  attack prefix passed by the run scripts instead of relying on JSON insertion
+  order.
 - Continuation audit found that old saved artifacts only contained aggregate
   accuracies. The method now writes per-example clean and robust correctness
   arrays, and `eval/collect_scores.py` computes accuracies from those arrays.

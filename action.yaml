@@ -5,4 +5,4 @@ action: done
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Reproduced the NIGHTS zero-shot Linf core claim with clean OpenCLIP, R-CLIP_F, and R-CLIP_T scored through the artifact-only evaluator. Validation passes."
+notes: "Continuation audit restored core_claim_plus: implementation is the official robust CLIP perceptual metric pipeline, scores are artifact-derived, validation passes, and generated job artifacts were removed from git."
