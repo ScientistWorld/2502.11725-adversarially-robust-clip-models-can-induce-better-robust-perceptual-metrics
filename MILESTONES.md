@@ -47,4 +47,16 @@
 - The same job was cancelled after TeCoA/R-CLIP_T computed its final batch but
   before the method artifact was saved, so a focused TeCoA rerun is submitted.
 
+### [2026-06-02 22:35] - core_claim_plus
+- Job `27f37d93-62a` completed the TeCoA/R-CLIP_T recovery run on the same 783
+  examples.
+- TeCoA/R-CLIP_T reached 91.44 clean accuracy and 79.69 `Linf(4/255)` robust
+  accuracy, close to the paper's 92.3 clean and 81.9 robust reference.
+- `scripts/reproduce.sh` now runs the scored FARE, OpenCLIP, and TeCoA matrix.
+
 ## Stop Justification
+- The reusable environment implements the paper's actual zero-shot perceptual
+  metric computation, includes an independent evaluator, and reproduces the
+  core clean-and-robust claim plus a second robust training variant on the
+  available NIGHTS split. Remaining gap to fuller reproduction is attack scale:
+  20-step APGD was used instead of the paper's 100-step APGD to fit the budget.

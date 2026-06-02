@@ -29,13 +29,13 @@
   `test_no_imagenet` examples. FARE/R-CLIP_F reached 89.27 clean accuracy and
   69.09 robust accuracy; clean OpenCLIP reached 86.08 clean accuracy and 0.00
   robust accuracy.
+- TeCoA/R-CLIP_T on the same larger 783-example split reached 91.44 clean
+  accuracy and 79.69 `Linf(4/255)` robust accuracy.
 - Paper reference for the same method on the full setting: 90.6 clean accuracy
   and 74.3 `Linf(4/255)` robust accuracy on NIGHTS.
 
 ## Remaining
 
-- Complete the 1024-requested TeCoA/R-CLIP_T artifact so `scores.json` contains
-  the same larger-split coverage for both robust proposed variants.
 - Increase attack iterations toward the paper's full setting as budget allows.
 
 ## Issues
@@ -62,6 +62,8 @@
   passes on all 783 examples in the split. It was cancelled after the TeCoA
   computation had logged final batch totals but before the upstream evaluator
   wrote the TeCoA JSON artifact, so the next job reruns only TeCoA.
+- Job `27f37d93-62a` completed the focused TeCoA/R-CLIP_T rerun and updated
+  `scores.json` with the larger-split result.
 
 ## Deviations from Paper
 
@@ -70,6 +72,9 @@
   paper's computation and threat model while keeping the first validation job
   small. Larger runs can be launched by changing environment variables in
   `scripts/run.sh`.
+- Final scored run: `N_EX=1024` on `test_no_imagenet` exhausts the available
+  split in this workspace, yielding 783 evaluated examples. APGD remains scaled
+  to 20 iterations rather than the paper's 100 iterations.
 - Checkpoint source: the implementation uses verified Hugging Face mirrors of
   the paper's FARE ConvNeXt-B and OpenCLIP ConvNeXt-B models rather than the
   original project-hosted checkpoint links, so downloads are reproducible and

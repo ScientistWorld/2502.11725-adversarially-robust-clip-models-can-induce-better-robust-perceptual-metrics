@@ -18,4 +18,11 @@ set -e
 
 cd /home/user
 
+N_EX="${N_EX:-1024}"
+N_ITER="${N_ITER:-20}"
+BATCH_SIZE="${BATCH_SIZE:-32}"
+export N_EX N_ITER BATCH_SIZE
+
 bash scripts/method.sh convnext_base_w-fare
+bash scripts/baseline.sh convnext_base_w
+bash scripts/method.sh convnext_base_w-tecoa
