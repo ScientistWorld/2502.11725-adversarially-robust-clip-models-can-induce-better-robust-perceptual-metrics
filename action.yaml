@@ -1,4 +1,4 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Run evaluate_train.sh and evaluate_test.sh against saved final artifacts; write scoring/scores_train.json and scoring/scores_test.json."
+notes: "Deterministic complementary half-split over NIGHTS artifacts; 15 train metrics and 15 test metrics populated; method sets match exactly; train/test gaps are small (headline clean within 1.81 pp, robust within 2.76 pp) with no nulls or forbidden paper-agreement metrics."
