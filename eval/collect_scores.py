@@ -42,7 +42,7 @@ def main() -> None:
     parser.add_argument("--experiment", default="nights_2afc_zero_shot")
     parser.add_argument("--method", default="r_clip_f_convnext_b")
     parser.add_argument("--shortname", default="convnext_base_w-fare")
-    parser.add_argument("--dataset-key", default="nights_test_no_imagenet_n_ex=256")
+    parser.add_argument("--dataset-key", default="nights_test_no_imagenet_n_ex=1024")
     parser.add_argument("--robust-prefix", default="apgd-ce")
     args = parser.parse_args()
 

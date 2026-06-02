@@ -1,8 +1,13 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
+
+### [2026-06-02 22:38] - core_claim_plus
+- Completed the 100-step APGD rerun for FARE/R-CLIP_F, TeCoA/R-CLIP_T, and clean OpenCLIP ConvNeXt-B on all 783 available NIGHTS `test_no_imagenet` examples.
+- Regenerated method and baseline artifacts with per-example clean and robust correctness arrays, so `eval/collect_scores.py` now computes scores from method outputs rather than copying aggregate accuracies.
+- Results remain stable versus the 20-step run: R-CLIP_F 89.27 clean / 69.09 robust, TeCoA/R-CLIP_T 91.44 clean / 79.69 robust, OpenCLIP 86.08 clean / 0.00 robust.
 
 ### [2026-06-02 22:30] - core_claim
 - Continuation audit reset the active milestone to `core_claim`.
@@ -15,4 +20,4 @@
 - Current scaled APGD setting uses 20 attack iterations; next submitted job reruns the comparable matrix at 100 iterations.
 
 ## Stop Justification
-- Active continuation is at `core_claim` until the fixed evaluator artifact job completes.
+- Completed at milestone `core_claim_plus`.

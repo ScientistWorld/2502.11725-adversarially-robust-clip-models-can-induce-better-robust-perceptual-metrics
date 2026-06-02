@@ -14,6 +14,9 @@
   `data/downloads/`.
 - Continuation audit verified that `scripts/evaluate.sh` works standalone on a
   saved artifact and that `validate.py --reference-only` passes.
+- Job `c24e2077-e4c` regenerated all scored artifacts with per-example
+  correctness arrays and `eval/collect_scores.py` computes accuracies from those
+  arrays.
 
 ## Results
 
@@ -31,23 +34,23 @@
   robust accuracy.
 - TeCoA/R-CLIP_T on the same larger 783-example split reached 91.44 clean
   accuracy and 79.69 `Linf(4/255)` robust accuracy.
+- The 100-step APGD rerun on the same 783-example split produced the same scored
+  values: FARE/R-CLIP_F 89.27 clean / 69.09 robust, clean OpenCLIP 86.08 clean /
+  0.00 robust, and TeCoA/R-CLIP_T 91.44 clean / 79.69 robust.
 - Paper reference for the same method on the full setting: 90.6 clean accuracy
   and 74.3 `Linf(4/255)` robust accuracy on NIGHTS.
 
 ## Remaining
 
-- Job prepared to rerun the comparable FARE/R-CLIP_F, TeCoA/R-CLIP_T, and
-  OpenCLIP matrix at 100 APGD iterations on the full available
-  `test_no_imagenet` split.
-- Because the evaluator now computes scores from per-example correctness
-  arrays, this job must refresh the old aggregate-only artifacts before the
-  continuation can restore `core_claim_plus`.
+- Secondary claims such as NSFW retrieval and Oxford/Paris retrieval are not
+  reproduced in this package.
 
 ## Issues
 
 - Continuation audit found that old saved artifacts only contained aggregate
   accuracies. The method now writes per-example clean and robust correctness
   arrays, and `eval/collect_scores.py` computes accuracies from those arrays.
+  Job `c24e2077-e4c` refreshed the scored artifacts with the fixed contract.
 - NIGHTS is a large public download, approximately 57 GiB compressed.
 - The paper's original public checkpoint links point to project-hosted files;
   this workspace uses verified Hugging Face mirrors for the FARE ConvNeXt-B and
@@ -81,8 +84,8 @@
   small. Larger runs can be launched by changing environment variables in
   `scripts/run.sh`.
 - Final scored run: `N_EX=1024` on `test_no_imagenet` exhausts the available
-  split in this workspace, yielding 783 evaluated examples. APGD remains scaled
-  to 20 iterations rather than the paper's 100 iterations.
+  split in this workspace, yielding 783 evaluated examples with the paper's
+  100-step APGD attack setting.
 - Checkpoint source: the implementation uses verified Hugging Face mirrors of
   the paper's FARE ConvNeXt-B and OpenCLIP ConvNeXt-B models rather than the
   original project-hosted checkpoint links, so downloads are reproducible and
