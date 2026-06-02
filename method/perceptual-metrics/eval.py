@@ -159,14 +159,14 @@ def main(args):
         str_dets = utils_perceptual_eval.check_imgs_loader(x_adv, x_ref, args.norm)
         logger.log(str_dets)
     logger.log('Clean accuracy:')
-    clean_acc = utils_perceptual_eval.get_acc(
-        fp, loader, device=args.device, cust_im_ref=x_ref, n_ex=args.n_ex,
-        mode=args.metric_type, logger=logger)
+    output_clean = utils_perceptual_eval.get_emb(
+        fp, loader, device=args.device, cust_im_ref=x_ref, n_ex=args.n_ex)
+    _, clean_acc, clean_correct = utils_perceptual_eval.get_sim(output_clean, logger)
     if args.attack_name is not None:
         logger.log('Robust accuracy:')
-        acc = utils_perceptual_eval.get_acc(
-            fp, loader, device=args.device, cust_im_ref=x_adv, n_ex=args.n_ex,
-            mode=args.metric_type, logger=logger)
+        output_adv = utils_perceptual_eval.get_emb(
+            fp, loader, device=args.device, cust_im_ref=x_adv, n_ex=args.n_ex)
+        _, acc, adv_correct = utils_perceptual_eval.get_sim(output_adv, logger)
 
     # Save results.
     if args.save_to_dict:
@@ -178,9 +178,13 @@ def main(args):
         # Results dict.
         modelid = f'{args.arch}_{args.shortname}'
         dsname = f'{args.dataset}_{args.split}_n_ex={args.n_ex}'
-        info = {'clean': clean_acc}
+        info = {
+            'clean': clean_acc,
+            'clean_correct': clean_correct.to(torch.int64).tolist(),
+        }
         if args.attack_name is not None:
             info[args.runinfo] = acc
+            info[f'{args.runinfo}_correct'] = adv_correct.to(torch.int64).tolist()
         # Add results.
         with open(dictname, 'r') as f:
             dets = json.load(f)
@@ -189,7 +193,11 @@ def main(args):
         if dsname not in dets[modelid].keys():
             dets[modelid][dsname] = {}
         for k, v in info.items():
-            while k in dets[modelid][dsname].keys() and k != 'clean':
+            while (
+                k in dets[modelid][dsname].keys()
+                and k != 'clean'
+                and not k.endswith('_correct')
+            ):
                 k += '_new'
             dets[modelid][dsname][k] = v
         with open(dictname, 'w') as f:

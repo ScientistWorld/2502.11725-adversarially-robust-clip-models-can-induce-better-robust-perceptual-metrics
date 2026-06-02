@@ -36,7 +36,9 @@
 
 ## Remaining
 
-- Increase attack iterations toward the paper's full setting as budget allows.
+- Job prepared to rerun the comparable FARE/R-CLIP_F, TeCoA/R-CLIP_T, and
+  OpenCLIP matrix at 100 APGD iterations on the full available
+  `test_no_imagenet` split.
 
 ## Issues
 

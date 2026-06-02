@@ -8,27 +8,31 @@ import json
 from pathlib import Path
 
 
-def _as_accuracy_percent(value: object) -> float:
-    """Return percentage-point accuracy from scalar or [accuracy, correct, n]."""
-    if isinstance(value, (list, tuple)):
-        if not value:
-            raise ValueError("empty metric record in method artifact")
-        value = value[0]
-    accuracy = float(value)
-    if 0.0 <= accuracy <= 1.0:
-        accuracy *= 100.0
-    return accuracy
+def _accuracy_from_correctness(value: object) -> float:
+    """Compute percentage-point accuracy from per-example 0/1 correctness."""
+    if not isinstance(value, list) or not value:
+        raise ValueError(
+            "method artifact must contain a non-empty per-example correctness list"
+        )
+    correct = [float(v) for v in value]
+    return 100.0 * sum(correct) / len(correct)
 
 
-def _find_metric(run: dict, prefix: str) -> float:
+def _find_correctness(run: dict, prefix: str) -> list:
     if prefix == "clean":
-        if "clean" not in run:
-            raise KeyError("method artifact does not contain clean accuracy")
-        return _as_accuracy_percent(run["clean"])
-    matches = [(k, v) for k, v in run.items() if k.startswith(prefix)]
+        if "clean_correct" not in run:
+            raise KeyError("method artifact does not contain clean_correct")
+        return run["clean_correct"]
+    matches = [
+        (k, v)
+        for k, v in run.items()
+        if k.startswith(prefix) and k.endswith("_correct")
+    ]
     if not matches:
-        raise KeyError(f"method artifact does not contain a metric starting with {prefix!r}")
-    return _as_accuracy_percent(matches[-1][1])
+        raise KeyError(
+            f"method artifact does not contain correctness for metric prefix {prefix!r}"
+        )
+    return matches[-1][1]
 
 
 def main() -> None:
@@ -65,8 +69,10 @@ def main() -> None:
         args.experiment, {"results": {}}
     )
     experiment.setdefault("results", {})[args.method] = {
-        "clean_accuracy": _find_metric(run, "clean"),
-        "linf_robust_accuracy": _find_metric(run, args.robust_prefix),
+        "clean_accuracy": _accuracy_from_correctness(_find_correctness(run, "clean")),
+        "linf_robust_accuracy": _accuracy_from_correctness(
+            _find_correctness(run, args.robust_prefix)
+        ),
     }
 
     with output.open("w") as f:

@@ -13,4 +13,4 @@ set -e
 
 cd /home/user
 
-N_EX=1024 N_ITER=20 BATCH_SIZE=32 bash scripts/reproduce.sh
+N_EX=1024 N_ITER=100 BATCH_SIZE=32 bash scripts/reproduce.sh
