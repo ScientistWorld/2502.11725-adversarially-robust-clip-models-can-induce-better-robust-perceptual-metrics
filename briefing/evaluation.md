@@ -1,18 +1,3 @@
-# Evaluation
-
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
-## Metrics
-
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
-
-## Baselines and Targets
-
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
-
-## Evaluation Protocol
-
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
 # Evaluation Protocol
 
 Primary benchmark: `nights_2afc_zero_shot`.
@@ -25,14 +10,15 @@ Metrics:
   an `Linf` adversarial perturbation of the reference image with epsilon `4/255`.
 
 The paper reports NIGHTS accuracies in percent. This workspace keeps that scale
-for both `reference.json` and `scores.json`.
+for both `reference.json` and `scores.json`. The reference table includes clean
+OpenCLIP ConvNeXt-B, LipSim Margin0.5, `R-CLIP_F ConvNeXt-B`, and
+`R-CLIP_T ConvNeXt-B`.
 
-For the first reproducible experiment, the run script evaluates a fixed subset
-of the NIGHTS `test_no_imagenet` split (`N_EX=256`) with APGD cross-entropy
-attacks (`N_ITER=20`) to provide a tractable GPU smoke test. The paper's full
-setting uses the same procedure at larger scale, with longer attacks. The scale
-reduction is documented in `PROGRESS.md`; the evaluation target remains the same
-clean-and-robust 2AFC decision problem.
+The final scored experiment evaluates the NIGHTS `test_no_imagenet` split with
+`N_EX=1024`, which exhausts the 783 examples available after the paper's
+filtering in this workspace, and uses 100 APGD cross-entropy attack iterations.
+This reproduces the paper's NIGHTS `Linf(4/255)` slice. The paper also reports
+additional `L2` and BAPPS evaluations that are not part of this packaged score.
 
 Reusable evaluator:
 

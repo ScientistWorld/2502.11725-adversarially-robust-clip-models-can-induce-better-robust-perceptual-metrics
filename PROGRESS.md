@@ -1,5 +1,9 @@
 # Progress
 
+## Current Milestone
+
+`core_claim_plus`
+
 ## What Works
 
 - Paper analysis is complete for the core claim.
@@ -34,7 +38,7 @@
   robust accuracy.
 - TeCoA/R-CLIP_T on the same larger 783-example split reached 91.44 clean
   accuracy and 79.69 `Linf(4/255)` robust accuracy.
-- The 100-step APGD rerun on the same 783-example split produced the same scored
+- The 100-step APGD rerun on the same 783-example split produced the scored
   values: FARE/R-CLIP_F 89.27 clean / 69.09 robust, clean OpenCLIP 86.08 clean /
   0.00 robust, and TeCoA/R-CLIP_T 91.44 clean / 79.69 robust.
 - Paper reference for the same method on the full setting: 90.6 clean accuracy
@@ -44,6 +48,8 @@
 
 - Secondary claims such as NSFW retrieval and Oxford/Paris retrieval are not
   reproduced in this package.
+- NIGHTS `L2(eps=3)` robustness and BAPPS are not included; this package focuses
+  on the paper's NIGHTS `Linf(4/255)` core slice.
 
 ## Issues
 

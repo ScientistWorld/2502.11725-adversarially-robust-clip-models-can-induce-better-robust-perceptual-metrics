@@ -18,8 +18,8 @@ be documented in `PROGRESS.md`.
 
 ## Compliance Checklist
 
-- [ ] NIGHTS 2AFC examples are used for evaluation.
-- [ ] Predictions use one reference image and two candidate images.
-- [ ] Robustness evaluation attacks only the reference image.
-- [ ] The `Linf(4/255)` perturbation bound is preserved.
-- [ ] `eval/` reads artifacts and does not import from `method/`.
+- [x] NIGHTS 2AFC examples are used for evaluation.
+- [x] Predictions use one reference image and two candidate images.
+- [x] Robustness evaluation attacks only the reference image.
+- [x] The `Linf(4/255)` perturbation bound is preserved.
+- [x] `eval/` reads artifacts and does not import from `method/`.

@@ -1,18 +1,3 @@
-# Paper's Method
-
-How the paper approaches the problem, i.e. the paper's core contributions.
-
-## Key Contribution
-
-<!-- What is the paper's main contribution? -->
-
-## Approach
-
-<!-- How does the paper solve the problem? Key ideas, architecture, algorithm. -->
-
-## Main Claims
-
-<!-- What are the paper's central claims? Which are primary vs. secondary? -->
 # Paper Method
 
 The paper induces perceptual metrics from adversarially robust vision encoders.
@@ -29,16 +14,21 @@ For NIGHTS 2AFC, the method computes:
 
 The proposed zero-shot model used for the core reproduction is
 `R-CLIP_F ConvNeXt-B`: a CLIP ConvNeXt-B vision encoder adversarially
-fine-tuned with FARE. The workspace uses the paper authors' public evaluation
-code and a public Hugging Face FARE ConvNeXt-B checkpoint, with a small patch so
-OpenCLIP loads the checkpoint directly from the local/downloaded Hugging Face
-cache.
+fine-tuned with FARE. FARE adversarially fine-tunes the vision encoder so that
+the perturbed-image embedding stays close to the original clean CLIP embedding,
+preserving CLIP's representation while making it robust. The package also
+scores `R-CLIP_T ConvNeXt-B`, produced by TeCoA supervised adversarial
+fine-tuning against ImageNet text-prompt classification.
+
+The workspace uses the paper authors' public evaluation code and public Hugging
+Face checkpoints for the FARE, TeCoA, and clean OpenCLIP ConvNeXt-B models.
 
 For adversarial evaluation, the method attacks the 2AFC decision with APGD on a
 cross-entropy loss over the two candidate similarities. The attack perturbs the
 reference image inside the configured threat model (`Linf`, epsilon `4/255` for
-the core run), then the same cosine-similarity decision rule is evaluated on the
-perturbed reference.
+the core run), then evaluates the same cosine-similarity decision rule on the
+perturbed reference. The final scored run uses the paper's 100-step APGD setting
+on all 783 available NIGHTS `test_no_imagenet` examples in this workspace.
 
 The method implementation lives in `method/perceptual-metrics/`. The wrapper
 `scripts/method.sh` runs the zero-shot NIGHTS experiment and calls
