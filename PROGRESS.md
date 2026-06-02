@@ -20,13 +20,15 @@
 - Reproduced scores for the scaled core run are in `scoring/scores.json`.
 - R-CLIP_F ConvNeXt-B on 256 NIGHTS `test_no_imagenet` examples with 20-step
   APGD reached 89.06 clean accuracy and 69.53 `Linf(4/255)` robust accuracy.
+- Clean OpenCLIP ConvNeXt-B on the same scaled setting reached 85.16 clean
+  accuracy and 0.00 `Linf(4/255)` robust accuracy, reproducing the paper's
+  robustness gap direction.
 - Paper reference for the same method on the full setting: 90.6 clean accuracy
   and 74.3 `Linf(4/255)` robust accuracy on NIGHTS.
 
 ## Remaining
 
-- Run the clean OpenCLIP ConvNeXt-B baseline through `scripts/baseline.sh` for a
-  direct reproduced comparison.
+- Run the TeCoA/R-CLIP_T ConvNeXt-B proposed variant on the same scaled setting.
 - Increase sample count and attack iterations toward the paper's full setting as
   budget allows.
 
@@ -43,6 +45,11 @@
   converting artifacts because metric records are stored as `[accuracy, correct,
   n]` lists. The evaluator now extracts the accuracy field and converts
   fractions to percentage points.
+- Job `c1bd335c-426` completed the clean OpenCLIP ConvNeXt-B baseline
+  successfully.
+- The login shell initially lacked the `hf` CLI used by `scripts/download.sh`;
+  the script now supports `hf`, `huggingface-cli`, or the Python
+  `huggingface_hub` API.
 
 ## Deviations from Paper
 

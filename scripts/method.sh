@@ -15,6 +15,12 @@ N_EX="${N_EX:-256}"
 N_ITER="${N_ITER:-20}"
 BATCH_SIZE="${BATCH_SIZE:-32}"
 SPLIT="${SPLIT:-test_no_imagenet}"
+if [ -z "${METHOD_NAME:-}" ]; then
+  case "${SHORTNAME}" in
+    *tecoa*) METHOD_NAME="r_clip_t_convnext_b" ;;
+    *) METHOD_NAME="r_clip_f_convnext_b" ;;
+  esac
+fi
 
 export HF_HOME="${HF_HOME:-/home/user/data/downloads/hf_cache}"
 export HF_HUB_OFFLINE=1
@@ -46,5 +52,5 @@ python3 method/perceptual-metrics/eval.py \
 bash scripts/evaluate.sh \
   --artifact outputs/method/acc_dets.json \
   --dataset-key "nights_${SPLIT}_n_ex=${N_EX}" \
-  --method r_clip_f_convnext_b \
+  --method "${METHOD_NAME}" \
   --shortname "${SHORTNAME}"

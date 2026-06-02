@@ -29,5 +29,8 @@
 - Reproduced the core clean-and-robust claim on the 256-example scaled setting:
   R-CLIP_F ConvNeXt-B reached 89.06 clean accuracy and 69.53 `Linf(4/255)`
   robust accuracy.
+- The clean OpenCLIP ConvNeXt-B baseline on the same scaled setting reached
+  85.16 clean accuracy and 0.00 robust accuracy, matching the paper's claim that
+  non-robust CLIP collapses under the adversarial reference-image attack.
 
 ## Stop Justification
