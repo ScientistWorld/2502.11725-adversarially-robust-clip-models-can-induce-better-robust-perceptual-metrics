@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: core_claim
-notes: "Run the clean OpenCLIP ConvNeXt-B baseline on the same 256-example NIGHTS 2AFC setting with 20-step APGD Linf(4/255), merging its scores with the reproduced R-CLIP_F result."
+notes: "Run the TeCoA/R-CLIP_T ConvNeXt-B proposed variant on the same 256-example NIGHTS 2AFC setting with 20-step APGD Linf(4/255), merging it into scores.json."
