@@ -24,7 +24,8 @@
 
 ## Remaining
 
-- Submit and analyze the first GPU smoke test.
+- Resubmit the first GPU smoke test after fixing the container `python3`
+  executable mismatch.
 - If the smoke test succeeds, increase sample count and attack iterations toward
   the paper's full setting as budget allows.
 - Optionally run the clean OpenCLIP ConvNeXt-B baseline through
@@ -36,6 +37,9 @@
 - The paper's original public checkpoint links point to project-hosted files;
   this workspace uses verified Hugging Face mirrors for the FARE ConvNeXt-B and
   OpenCLIP ConvNeXt-B checkpoints.
+- Job `5af7c600-57c` failed before method execution because the container has
+  `python3` but not `python`. The job-facing scripts now call `python3`
+  explicitly.
 
 ## Deviations from Paper
 

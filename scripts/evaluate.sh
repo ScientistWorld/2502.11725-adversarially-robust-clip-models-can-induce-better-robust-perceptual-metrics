@@ -26,4 +26,4 @@ cd /home/user
 
 mkdir -p scoring
 
-python eval/collect_scores.py "$@"
+python3 eval/collect_scores.py "$@"

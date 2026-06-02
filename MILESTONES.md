@@ -12,4 +12,9 @@
 - Built method, evaluation, download, and run scripts for an initial NIGHTS
   smoke-test job.
 
+### [2026-06-02 21:25] - none
+- Job `5af7c600-57c` failed before running the method because `/usr/bin/python`
+  was absent in the compute container.
+- Patched job-facing scripts to use `python3` and revalidated the evaluator.
+
 ## Stop Justification

@@ -23,7 +23,7 @@ export TORCH_HOME="${TORCH_HOME:-/home/user/data/downloads/torch}"
 
 mkdir -p outputs/method logs
 
-python method/perceptual-metrics/eval.py \
+python3 method/perceptual-metrics/eval.py \
   --shortname "${SHORTNAME}" \
   --split "${SPLIT}" \
   --dataset nights \
