@@ -1,4 +1,5 @@
 action: done
 gpus: 0
 test: false
-notes: "Deterministic complementary half-split over NIGHTS artifacts; 15 train metrics and 15 test metrics populated; method sets match exactly; train/test gaps are small (headline clean within 1.81 pp, robust within 2.76 pp) with no nulls or forbidden paper-agreement metrics."
+milestone: core_claim_plus
+notes: "Core clean-and-robust NIGHTS claim is reproduced with the actual R-CLIP pipeline: OpenCLIP ConvNeXt-B scores 86.08 clean / 0.00 robust, R-CLIP_F scores 89.27 / 69.09, and R-CLIP_T scores 91.44 / 79.69 under Linf(4/255) 100-step APGD; train/test split scores are also populated."
