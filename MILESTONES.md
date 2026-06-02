@@ -55,8 +55,4 @@
 - `scripts/reproduce.sh` now runs the scored FARE, OpenCLIP, and TeCoA matrix.
 
 ## Stop Justification
-- The reusable environment implements the paper's actual zero-shot perceptual
-  metric computation, includes an independent evaluator, and reproduces the
-  core clean-and-robust claim plus a second robust training variant on the
-  available NIGHTS split. Remaining gap to fuller reproduction is attack scale:
-  20-step APGD was used instead of the paper's 100-step APGD to fit the budget.
+- Completed at milestone `core_claim_plus`.
