@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Core clean-and-robust NIGHTS claim is reproduced with the actual R-CLIP pipeline: OpenCLIP ConvNeXt-B scores 86.08 clean / 0.00 robust, R-CLIP_F scores 89.27 / 69.09, and R-CLIP_T scores 91.44 / 79.69 under Linf(4/255) 100-step APGD; train/test split scores are also populated."
+notes: "Packaged downloads checked: public NIGHTS and Hugging Face fetches resolve, and the auxiliary dataset script now delegates to repo-local scripts/download.sh."
