@@ -8,15 +8,27 @@ import json
 from pathlib import Path
 
 
+def _as_accuracy_percent(value: object) -> float:
+    """Return percentage-point accuracy from scalar or [accuracy, correct, n]."""
+    if isinstance(value, (list, tuple)):
+        if not value:
+            raise ValueError("empty metric record in method artifact")
+        value = value[0]
+    accuracy = float(value)
+    if 0.0 <= accuracy <= 1.0:
+        accuracy *= 100.0
+    return accuracy
+
+
 def _find_metric(run: dict, prefix: str) -> float:
     if prefix == "clean":
         if "clean" not in run:
             raise KeyError("method artifact does not contain clean accuracy")
-        return float(run["clean"])
+        return _as_accuracy_percent(run["clean"])
     matches = [(k, v) for k, v in run.items() if k.startswith(prefix)]
     if not matches:
         raise KeyError(f"method artifact does not contain a metric starting with {prefix!r}")
-    return float(matches[-1][1])
+    return _as_accuracy_percent(matches[-1][1])
 
 
 def main() -> None:
@@ -41,21 +53,22 @@ def main() -> None:
         raise KeyError(f"dataset key {args.dataset_key!r} missing from method artifact")
     run = model_entries[0][args.dataset_key]
 
-    scores = {
-        "experiments": {
-            args.experiment: {
-                "results": {
-                    args.method: {
-                        "clean_accuracy": _find_metric(run, "clean"),
-                        "linf_robust_accuracy": _find_metric(run, args.robust_prefix),
-                    }
-                }
-            }
-        }
-    }
-
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
+    if output.exists():
+        with output.open() as f:
+            scores = json.load(f)
+    else:
+        scores = {"experiments": {}}
+
+    experiment = scores.setdefault("experiments", {}).setdefault(
+        args.experiment, {"results": {}}
+    )
+    experiment.setdefault("results", {})[args.method] = {
+        "clean_accuracy": _find_metric(run, "clean"),
+        "linf_robust_accuracy": _find_metric(run, args.robust_prefix),
+    }
+
     with output.open("w") as f:
         json.dump(scores, f, indent=2)
         f.write("\n")

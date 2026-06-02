@@ -1,0 +1,12 @@
+{
+  "experiments": {
+    "nights_2afc_zero_shot": {
+      "results": {
+        "r_clip_f_convnext_b": {
+          "clean_accuracy": 89.0625,
+          "linf_robust_accuracy": 69.53125
+        }
+      }
+    }
+  }
+}

@@ -13,4 +13,4 @@ set -e
 
 cd /home/user
 
-N_EX=256 N_ITER=20 BATCH_SIZE=32 bash scripts/method.sh convnext_base_w-fare
+N_EX=256 N_ITER=20 BATCH_SIZE=32 bash scripts/baseline.sh convnext_base_w

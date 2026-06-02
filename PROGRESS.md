@@ -17,19 +17,18 @@
 
 ## Results
 
-- No reproduced scores yet. The first GPU job will run the NIGHTS subset
-  experiment and produce `scoring/scores.json`.
-- Paper reference for the core method: R-CLIP_F ConvNeXt-B reports 90.6 clean
-  accuracy and 74.3 `Linf(4/255)` robust accuracy on NIGHTS.
+- Reproduced scores for the scaled core run are in `scoring/scores.json`.
+- R-CLIP_F ConvNeXt-B on 256 NIGHTS `test_no_imagenet` examples with 20-step
+  APGD reached 89.06 clean accuracy and 69.53 `Linf(4/255)` robust accuracy.
+- Paper reference for the same method on the full setting: 90.6 clean accuracy
+  and 74.3 `Linf(4/255)` robust accuracy on NIGHTS.
 
 ## Remaining
 
-- Resubmit the first GPU smoke test after fixing the container `python3`
-  executable mismatch.
-- If the smoke test succeeds, increase sample count and attack iterations toward
-  the paper's full setting as budget allows.
-- Optionally run the clean OpenCLIP ConvNeXt-B baseline through
-  `scripts/baseline.sh` for a direct reproduced comparison.
+- Run the clean OpenCLIP ConvNeXt-B baseline through `scripts/baseline.sh` for a
+  direct reproduced comparison.
+- Increase sample count and attack iterations toward the paper's full setting as
+  budget allows.
 
 ## Issues
 
@@ -40,6 +39,10 @@
 - Job `5af7c600-57c` failed before method execution because the container has
   `python3` but not `python`. The job-facing scripts now call `python3`
   explicitly.
+- Job `a669c275-3b4` ran the method successfully but initially failed while
+  converting artifacts because metric records are stored as `[accuracy, correct,
+  n]` lists. The evaluator now extracts the accuracy field and converts
+  fractions to percentage points.
 
 ## Deviations from Paper
 

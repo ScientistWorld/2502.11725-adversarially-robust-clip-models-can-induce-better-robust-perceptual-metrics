@@ -49,3 +49,9 @@ python3 method/perceptual-metrics/eval.py \
   --savedir outputs/baseline \
   --dictname acc_dets.json \
   --logdir logs/baseline
+
+bash scripts/evaluate.sh \
+  --artifact outputs/baseline/acc_dets.json \
+  --dataset-key "nights_${SPLIT}_n_ex=${N_EX}" \
+  --method openclip_convnext_b \
+  --shortname "${SHORTNAME}"

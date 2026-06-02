@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -16,5 +16,18 @@
 - Job `5af7c600-57c` failed before running the method because `/usr/bin/python`
   was absent in the compute container.
 - Patched job-facing scripts to use `python3` and revalidated the evaluator.
+
+### [2026-06-02 21:40] - method_runs
+- Job `a669c275-3b4` ran the paper's R-CLIP_F ConvNeXt-B perceptual metric on
+  NIGHTS end-to-end.
+- The run produced `outputs/method/acc_dets.json` with clean and adversarial
+  2AFC accuracies.
+
+### [2026-06-02 21:45] - core_claim
+- Patched `eval/collect_scores.py` to parse the method artifact honestly and
+  report percentage-point accuracies matching `reference.json`.
+- Reproduced the core clean-and-robust claim on the 256-example scaled setting:
+  R-CLIP_F ConvNeXt-B reached 89.06 clean accuracy and 69.53 `Linf(4/255)`
+  robust accuracy.
 
 ## Stop Justification
