@@ -1,19 +1,5 @@
 # Overview
 
-- **Paper ID:** <!-- e.g. 1706.03762 -->
-- **Title:** <!-- e.g. Attention Is All You Need -->
-- **Domain:** <!-- e.g. Computer Vision / Object Detection -->
-- **TL;DR:** <!-- One sentence: what this paper does and why it matters -->
-
-## Short Summary
-
-<!-- 3-5 sentences covering the problem, approach, and main findings -->
-
-## Key Results
-
-<!-- 2-3 bullet points: main findings or numbers in bullet points -->
-# Overview
-
 This paper shows that adversarially robust CLIP vision encoders can serve as
 better perceptual similarity metrics. The core claim is that robust CLIP
 ConvNeXt-B encoders improve NIGHTS 2AFC clean accuracy while also retaining high
@@ -27,23 +13,6 @@ must improve the clean-and-robust tradeoff rather than only one side.
 
 ---
 
-# Problem Definition
-
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
-## Research Question
-
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
-
-## Why It Matters
-
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
-
-## Success Criteria
-
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
 # Problem Definition
 
 The task is two-alternative forced-choice (2AFC) perceptual similarity on
@@ -61,28 +30,13 @@ method is scored on whether its 2AFC decision remains correct after the attack.
 The main threat model is `Linf` radius `4/255`, matching the paper's zero-shot
 NIGHTS robustness setting.
 
-The reusable output contract is a JSON artifact with clean and attacked
-accuracies for a named NIGHTS split and sample count. Evaluation code reads this
-artifact and writes `scoring/scores.json`; it does not import or rerun any method
-code.
+The reusable output contract is a JSON artifact with per-example clean and
+attacked correctness for a named NIGHTS split and sample count. Evaluation code
+reads this artifact, computes percentage accuracies, and writes
+`scoring/scores.json`; it does not import or rerun any method code.
 
 ---
 
-# Paper's Method
-
-How the paper approaches the problem, i.e. the paper's core contributions.
-
-## Key Contribution
-
-<!-- What is the paper's main contribution? -->
-
-## Approach
-
-<!-- How does the paper solve the problem? Key ideas, architecture, algorithm. -->
-
-## Main Claims
-
-<!-- What are the paper's central claims? Which are primary vs. secondary? -->
 # Paper Method
 
 The paper induces perceptual metrics from adversarially robust vision encoders.
@@ -99,16 +53,21 @@ For NIGHTS 2AFC, the method computes:
 
 The proposed zero-shot model used for the core reproduction is
 `R-CLIP_F ConvNeXt-B`: a CLIP ConvNeXt-B vision encoder adversarially
-fine-tuned with FARE. The workspace uses the paper authors' public evaluation
-code and a public Hugging Face FARE ConvNeXt-B checkpoint, with a small patch so
-OpenCLIP loads the checkpoint directly from the local/downloaded Hugging Face
-cache.
+fine-tuned with FARE. FARE adversarially fine-tunes the vision encoder so that
+the perturbed-image embedding stays close to the original clean CLIP embedding,
+preserving CLIP's representation while making it robust. The package also
+scores `R-CLIP_T ConvNeXt-B`, produced by TeCoA supervised adversarial
+fine-tuning against ImageNet text-prompt classification.
+
+The workspace uses the paper authors' public evaluation code and public Hugging
+Face checkpoints for the FARE, TeCoA, and clean OpenCLIP ConvNeXt-B models.
 
 For adversarial evaluation, the method attacks the 2AFC decision with APGD on a
 cross-entropy loss over the two candidate similarities. The attack perturbs the
 reference image inside the configured threat model (`Linf`, epsilon `4/255` for
-the core run), then the same cosine-similarity decision rule is evaluated on the
-perturbed reference.
+the core run), then evaluates the same cosine-similarity decision rule on the
+perturbed reference. The final scored run uses the paper's 100-step APGD setting
+on all 783 available NIGHTS `test_no_imagenet` examples in this workspace.
 
 The method implementation lives in `method/perceptual-metrics/`. The wrapper
 `scripts/method.sh` runs the zero-shot NIGHTS experiment and calls
@@ -117,21 +76,6 @@ The method implementation lives in `method/perceptual-metrics/`. The wrapper
 
 ---
 
-# Evaluation
-
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
-## Metrics
-
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
-
-## Baselines and Targets
-
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
-
-## Evaluation Protocol
-
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
 # Evaluation Protocol
 
 Primary benchmark: `nights_2afc_zero_shot`.
@@ -144,14 +88,15 @@ Metrics:
   an `Linf` adversarial perturbation of the reference image with epsilon `4/255`.
 
 The paper reports NIGHTS accuracies in percent. This workspace keeps that scale
-for both `reference.json` and `scores.json`.
+for both `reference.json` and `scores.json`. The reference table includes clean
+OpenCLIP ConvNeXt-B, LipSim Margin0.5, `R-CLIP_F ConvNeXt-B`, and
+`R-CLIP_T ConvNeXt-B`.
 
-For the first reproducible experiment, the run script evaluates a fixed subset
-of the NIGHTS `test_no_imagenet` split (`N_EX=256`) with APGD cross-entropy
-attacks (`N_ITER=20`) to provide a tractable GPU smoke test. The paper's full
-setting uses the same procedure at larger scale, with longer attacks. The scale
-reduction is documented in `PROGRESS.md`; the evaluation target remains the same
-clean-and-robust 2AFC decision problem.
+The final scored experiment evaluates the NIGHTS `test_no_imagenet` split with
+`N_EX=1024`, which exhausts the 783 examples available after the paper's
+filtering in this workspace, and uses 100 APGD cross-entropy attack iterations.
+This reproduces the paper's NIGHTS `Linf(4/255)` slice. The paper also reports
+additional `L2` and BAPPS evaluations that are not part of this packaged score.
 
 Reusable evaluator:
 
@@ -263,12 +208,34 @@ artifact structure or provide compatible evaluator arguments.
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 10m | **GPU**: 0.0h
+- **Jobs**: 7 total (4 completed, 2 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-02 22:49] - core_claim_plus
+- Continuation audit confirmed that the workspace implements the paper's actual
+  robust CLIP perceptual metric pipeline rather than a surrogate.
+- Revalidated artifact-only scoring and fixed robust-score selection so the
+  requested APGD step count is used deterministically.
+
+### [2026-06-02 12:30] - core_claim_plus
+- Reproduced the NIGHTS zero-shot clean-and-robust claim on the available
+  `test_no_imagenet` split with 100-step APGD.
+- Scored clean OpenCLIP ConvNeXt-B, R-CLIP_F ConvNeXt-B, and R-CLIP_T
+  ConvNeXt-B through the reusable evaluator.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.
