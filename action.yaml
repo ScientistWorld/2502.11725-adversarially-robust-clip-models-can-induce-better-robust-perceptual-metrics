@@ -1,9 +1,4 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
-milestone: core_claim_plus
-notes: "Improvements: added clean-to-robust retention and low-agreement clean/robust metrics; added metric descriptions; checked wrappers, leakage, and score-stub absence. Notes: low-agreement metrics require NIGHTS data.csv at evaluation time."
+notes: "Run evaluate_train.sh and evaluate_test.sh against saved final artifacts; write scoring/scores_train.json and scoring/scores_test.json."
