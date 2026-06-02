@@ -39,4 +39,12 @@
 - R-CLIP_T ConvNeXt-B reached 90.62 clean accuracy and 82.42 `Linf(4/255)`
   robust accuracy, extending the core claim to a second robust training recipe.
 
+### [2026-06-02 22:20] - core_claim_plus
+- Job `8b24d397-488` expanded FARE/R-CLIP_F and OpenCLIP to all 783 available
+  examples in the NIGHTS `test_no_imagenet` split, requested as `N_EX=1024`.
+- FARE/R-CLIP_F reached 89.27 clean accuracy and 69.09 robust accuracy;
+  OpenCLIP reached 86.08 clean accuracy and 0.00 robust accuracy.
+- The same job was cancelled after TeCoA/R-CLIP_T computed its final batch but
+  before the method artifact was saved, so a focused TeCoA rerun is submitted.
+
 ## Stop Justification

@@ -25,13 +25,17 @@
   robustness gap direction.
 - TeCoA/R-CLIP_T ConvNeXt-B on the same scaled setting reached 90.62 clean
   accuracy and 82.42 `Linf(4/255)` robust accuracy.
+- A larger `N_EX=1024` matrix uses all 783 available NIGHTS
+  `test_no_imagenet` examples. FARE/R-CLIP_F reached 89.27 clean accuracy and
+  69.09 robust accuracy; clean OpenCLIP reached 86.08 clean accuracy and 0.00
+  robust accuracy.
 - Paper reference for the same method on the full setting: 90.6 clean accuracy
   and 74.3 `Linf(4/255)` robust accuracy on NIGHTS.
 
 ## Remaining
 
-- Run a 1024-example version of the same method/baseline matrix to reduce subset
-  noise while preserving the paper's protocol.
+- Complete the 1024-requested TeCoA/R-CLIP_T artifact so `scores.json` contains
+  the same larger-split coverage for both robust proposed variants.
 - Increase attack iterations toward the paper's full setting as budget allows.
 
 ## Issues
@@ -54,6 +58,10 @@
   `huggingface_hub` API.
 - Job `8cac0d89-588` completed the TeCoA/R-CLIP_T ConvNeXt-B proposed variant
   successfully.
+- Job `8b24d397-488` completed the 1024-requested FARE/R-CLIP_F and OpenCLIP
+  passes on all 783 examples in the split. It was cancelled after the TeCoA
+  computation had logged final batch totals but before the upstream evaluator
+  wrote the TeCoA JSON artifact, so the next job reruns only TeCoA.
 
 ## Deviations from Paper
 

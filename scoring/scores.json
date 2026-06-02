@@ -3,11 +3,11 @@
     "nights_2afc_zero_shot": {
       "results": {
         "r_clip_f_convnext_b": {
-          "clean_accuracy": 89.0625,
-          "linf_robust_accuracy": 69.53125
+          "clean_accuracy": 89.272030651341,
+          "linf_robust_accuracy": 69.09323116219667
         },
         "openclip_convnext_b": {
-          "clean_accuracy": 85.15625,
+          "clean_accuracy": 86.07918263090677,
           "linf_robust_accuracy": 0.0
         },
         "r_clip_t_convnext_b": {

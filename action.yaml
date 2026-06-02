@@ -1,5 +1,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: core_claim
-notes: "Run the TeCoA/R-CLIP_T ConvNeXt-B proposed variant on the same 256-example NIGHTS 2AFC setting with 20-step APGD Linf(4/255), merging it into scores.json."
+milestone: core_claim_plus
+notes: "Recovery run for the cancelled matrix job: rerun only TeCoA/R-CLIP_T on all 783 available NIGHTS test_no_imagenet examples with 20-step APGD Linf(4/255), then merge the final artifact into scores.json."

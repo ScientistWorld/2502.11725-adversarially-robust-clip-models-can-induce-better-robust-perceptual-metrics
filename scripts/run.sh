@@ -13,6 +13,7 @@ set -e
 
 cd /home/user
 
-N_EX=1024 N_ITER=20 BATCH_SIZE=32 bash scripts/method.sh convnext_base_w-fare
-N_EX=1024 N_ITER=20 BATCH_SIZE=32 bash scripts/baseline.sh convnext_base_w
+# The previous matrix job completed the 1024-requested FARE and OpenCLIP runs
+# on all 783 available NIGHTS test_no_imagenet examples, then was cancelled just
+# before TeCoA wrote its final artifact. Rerun only the missing proposed variant.
 N_EX=1024 N_ITER=20 BATCH_SIZE=32 bash scripts/method.sh convnext_base_w-tecoa
