@@ -5,6 +5,10 @@
         "r_clip_f_convnext_b": {
           "clean_accuracy": 89.0625,
           "linf_robust_accuracy": 69.53125
+        },
+        "openclip_convnext_b": {
+          "clean_accuracy": 85.15625,
+          "linf_robust_accuracy": 0.0
         }
       }
     }
