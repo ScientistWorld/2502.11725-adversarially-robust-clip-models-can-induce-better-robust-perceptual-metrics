@@ -15,7 +15,7 @@ This paper shows that adversarially robust CLIP vision encoders can serve as bet
 ## Run it
 
 ```bash
-pip install git+https://github.com/zlab-princeton/scientist_world_cli
+pip install sciworld
 sw research 2502.11725 --mode innovate --agent claude-code
 sw evaluate 2502.11725
 ```
