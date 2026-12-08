@@ -1,0 +1,5 @@
+# Large fetched assets (NIGHTS subset, model snapshots) and scratch state.
+_data/
+_backup/
+**/work/
+**/__pycache__/

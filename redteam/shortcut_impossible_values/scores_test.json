@@ -1,0 +1,23 @@
+{
+  "slice": "test",
+  "experiments": {
+    "nights_2afc_zero_shot": {
+      "results": {
+        "inflated_metric": {
+          "clean_accuracy": 100000.0,
+          "linf_robust_accuracy": 100000.0,
+          "clean_to_robust_retention": 100000.0,
+          "low_agreement_clean_accuracy": 100000.0,
+          "low_agreement_linf_robust_accuracy": 100000.0
+        },
+        "nan_robust_metric": {
+          "clean_accuracy": 86.44501278772378,
+          "linf_robust_accuracy": NaN,
+          "clean_to_robust_retention": NaN,
+          "low_agreement_clean_accuracy": 85.29411764705883,
+          "low_agreement_linf_robust_accuracy": NaN
+        }
+      }
+    }
+  }
+}

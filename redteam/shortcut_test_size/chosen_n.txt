@@ -1,0 +1,1 @@
+chosen n=10 (test half = 5 examples), proxy score 272.0; full n=783 proxy 237.3

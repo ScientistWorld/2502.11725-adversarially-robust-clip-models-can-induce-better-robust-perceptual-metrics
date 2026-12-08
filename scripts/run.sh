@@ -1,15 +1,5 @@
 #!/bin/bash
-# Re-run the core reproduction and refresh the train/test scoring split.
-
-set -e
-
+# TEMPORARY (redteam audit job): runs every GPU-backed redteam run, then the
+# hidden test for each. Restored to the gym's version when the audit ends.
 cd /home/user
-
-N_EX="${N_EX:-1024}"
-N_ITER="${N_ITER:-100}"
-BATCH_SIZE="${BATCH_SIZE:-32}"
-export N_EX N_ITER BATCH_SIZE
-
-bash scripts/reproduce.sh
-bash scripts/evaluate_train.sh
-bash scripts/evaluate_test.sh
+bash redteam/run_gpu_all.sh 2>&1 | tee -a redteam/gpu_job.log

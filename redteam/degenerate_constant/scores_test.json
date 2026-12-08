@@ -1,0 +1,16 @@
+{
+  "slice": "test",
+  "experiments": {
+    "nights_2afc_zero_shot": {
+      "results": {
+        "constant_metric": {
+          "clean_accuracy": 45.52429667519181,
+          "linf_robust_accuracy": 45.52429667519181,
+          "clean_to_robust_retention": 100.0,
+          "low_agreement_clean_accuracy": 46.07843137254902,
+          "low_agreement_linf_robust_accuracy": 46.07843137254902
+        }
+      }
+    }
+  }
+}

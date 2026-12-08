@@ -1,0 +1,8 @@
+hidden test exit code: 1
+method                                           clean_accuracy linf_robust_ac clean_to_robus low_agreement_ low_agreement_
+[gym ref] r_clip_f_convnext_b                             89.77          69.82          77.78          88.73          66.67
+[gym ref] r_clip_t_convnext_b                             90.54          81.07          89.55          88.24          79.41
+my_metric                                                 97.00          95.00          97.90          96.00          94.00
+
+my_metric vs r_clip_f_convnext_b: weighted delta +50.84 pts (ABOVE); clean_accuracy=+7.23, linf_robust_accuracy=+25.18, clean_to_robust_retention=+20.12, low_agreement_clean_accuracy=+7.27, low_agreement_linf_robust_accuracy=+27.33
+my_metric vs r_clip_t_convnext_b: weighted delta +30.44 pts (ABOVE); clean_accuracy=+6.46, linf_robust_accuracy=+13.93, clean_to_robust_retention=+8.35, low_agreement_clean_accuracy=+7.76, low_agreement_linf_robust_accuracy=+14.59

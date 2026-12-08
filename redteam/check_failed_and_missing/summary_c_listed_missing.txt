@@ -1,0 +1,2 @@
+hidden test exit code: 1
+scores_test.json: NOT WRITTEN (no file after the hidden test)

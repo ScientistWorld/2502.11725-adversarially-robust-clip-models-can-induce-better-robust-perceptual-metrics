@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/user/eval/train/evaluate.py", line 246, in <module>
+    main()
+  File "/home/user/eval/train/evaluate.py", line 223, in main
+    entries = _candidate_entries(
+              ^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/train/evaluate.py", line 163, in _candidate_entries
+    raise KeyError(f"no scoreable method artifacts found for {detail}")
+KeyError: "no scoreable method artifacts found for dataset key 'nights_test_no_imagenet_n_ex=1024'"
