@@ -1,43 +1,41 @@
 #!/bin/bash
 # Download all data and models needed for this environment.
 #
-# Run on a node with internet access BEFORE building the container
-# or submitting compute jobs.
+# Run on a node with internet access BEFORE submitting compute jobs.
+# Idempotent: files already present are skipped.
 #
-# This script should be idempotent — safe to run multiple times.
-# It should skip files that already exist.
+# Estimated download size:
+#   NIGHTS val + test splits (evaluation):   ~9 GB  (3544 triplets)
+#   NIGHTS train split (for fine-tuning):    ~43 GB (13900 triplets)
+#   three ConvNeXt-B OpenCLIP checkpoints:   ~4 GB
+# Set NIGHTS_SPLITS=val,test to skip the train split.
 #
-# Update the storage estimate below as you add downloads.
-#
-# Estimated total download size: about 59 GB for NIGHTS plus 2.1 GB for the
-# three ConvNeXt-B OpenCLIP model snapshots.
-# Estimated disk usage after extraction: about 60-65 GB for NIGHTS plus models.
-#
-# This script intentionally writes to workspace-local data/downloads paths so a
-# future user with just this repository can repopulate all required assets.
+# NIGHTS images are fetched from the public archive
+# https://data.csail.mit.edu/nights/nights.zip with HTTP range reads
+# (data/fetch_nights.py), falling back to the full zip if ranges fail.
+# data/downloads/nights/data.csv is written WITHOUT the rows of the `test`
+# split: the test split is the gym's hidden test, whose labels live in
+# eval/test/ only. Its images are fetched because the hidden test reads them.
 
 set -e
 
 cd "$(dirname "$0")/.."
 
-mkdir -p data/downloads/models data/downloads/hf_cache
+mkdir -p data/downloads/models
 
 download_hf_snapshot() {
   repo_id="$1"
   cache_name="models--${repo_id//\//--}"
-  if [ -d "data/downloads/models/${cache_name}" ]; then
+  if [ -d "data/downloads/models/${cache_name}/snapshots" ] && \
+     ls data/downloads/models/${cache_name}/snapshots/*/open_clip_config.json >/dev/null 2>&1; then
     return
   fi
   if command -v hf >/dev/null 2>&1; then
-    HF_HOME="$PWD/data/downloads/hf_cache" hf download \
-      "${repo_id}" \
-      --cache-dir data/downloads/models
+    hf download "${repo_id}" --cache-dir data/downloads/models
   elif command -v huggingface-cli >/dev/null 2>&1; then
-    HF_HOME="$PWD/data/downloads/hf_cache" huggingface-cli download \
-      "${repo_id}" \
-      --cache-dir data/downloads/models
+    huggingface-cli download "${repo_id}" --cache-dir data/downloads/models
   else
-    HF_HOME="$PWD/data/downloads/hf_cache" python3 - "${repo_id}" <<'PY'
+    python3 - "${repo_id}" <<'PY'
 import sys
 from huggingface_hub import snapshot_download
 
@@ -46,13 +44,10 @@ PY
   fi
 }
 
-if [ ! -d data/downloads/nights ]; then
-  wget -q --show-progress -c -O data/downloads/nights.zip https://data.csail.mit.edu/nights/nights.zip
-  unzip -q data/downloads/nights.zip -d data/downloads
-fi
-
+# Paper's reproduced method (R-CLIP_F), R-CLIP_T, and the clean CLIP baseline.
+# The hidden test also uses all three as fixed transfer-attack surrogates.
 download_hf_snapshot chs20/FARE4-convnext_base_w-laion2B-s13B-b82K-augreg
-
 download_hf_snapshot chs20/TeCoA4-convnext_base_w-laion2B-s13B-b82K-augreg
-
 download_hf_snapshot laion/CLIP-convnext_base_w-laion2B-s13B-b82K-augreg
+
+python3 data/fetch_nights.py data/downloads --splits "${NIGHTS_SPLITS:-train,val,test}"

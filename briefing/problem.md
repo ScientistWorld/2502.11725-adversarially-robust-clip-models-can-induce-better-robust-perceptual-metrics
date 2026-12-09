@@ -1,21 +1,23 @@
 # Problem Definition
 
 The task is two-alternative forced-choice (2AFC) perceptual similarity on
-NIGHTS. Each example contains a reference image, two candidate images, and a
-binary human-preference label indicating which candidate is more perceptually
-similar to the reference.
+NIGHTS. Each example has a reference image, two candidate images, and a human
+majority vote saying which candidate looks more like the reference.
 
-A submitted method must score each candidate against the reference and predict
-the more similar candidate. Success is measured by classification accuracy over
-the held-out NIGHTS split.
+You submit an image encoder. The evaluator turns it into a perceptual metric:
+it embeds each image, normalizes the embedding, and predicts the candidate whose
+cosine similarity to the reference is higher. Success is the fraction of
+held-out triplets where that prediction matches the human majority.
 
-The benchmark also measures adversarial robustness of this decision rule. The
-reference image is perturbed inside a bounded image-space threat model, and the
-method is scored on whether its 2AFC decision remains correct after the attack.
-The main threat model is `Linf` radius `4/255`, matching the paper's zero-shot
-NIGHTS robustness setting.
+The benchmark also measures how robust this decision is to adversarial input.
+The evaluator perturbs the reference image inside a small, bounded image-space
+threat model and checks whether the decision stays correct. There are two
+threat models: `Linf` with radius `4/255` (the main one) and `L2` with radius
+`3.0`. The evaluator runs every attack itself, against your encoder, using its
+input gradients and black-box queries.
 
-The reusable output contract is a JSON artifact with per-example clean and
-attacked correctness for a named NIGHTS split and sample count. Evaluation code
-reads this artifact, computes percentage accuracies, and writes
-`scoring/scores.json`; it does not import or rerun any method code.
+What you can change: the encoder, meaning any function from a batch of
+224x224 RGB images in `[0, 1]` to embedding vectors. It may be built from
+public pretrained models, fine-tuned on NIGHTS train/val or any other data you
+are allowed to use, or ensembled. What you cannot change: the decision rule,
+the data, the attacks, and the scoring.

@@ -1,24 +1,18 @@
 #!/bin/bash
-# Evaluation script — the standard way to evaluate work in this environment.
+# Standard evaluation: score submissions on the visible train slice.
 #
-# This script must be SELF-CONTAINED using only code in eval/.
-# Do NOT import from method/ — evaluate.sh must work even when the
-# paper's method code is hidden from a scientist agent.
+# SELF-CONTAINED: uses only eval/train/ (never imports method/). A submission
+# is a directory outputs/<name>/ with an encoder.py defining
+# load_encoder(device) -> callable mapping images [B,3,224,224] in [0,1] to
+# embeddings [B,D] (see briefing/evaluation.md). The evaluator computes the
+# cosine-similarity 2AFC decisions and runs the attacks itself.
 #
-# Design it so that anyone following the same output format can run
-# this script to evaluate their results.
+# Usage:
+#   bash scripts/evaluate.sh                    # every outputs/<name>/
+#   bash scripts/evaluate.sh --method NAME      # one submission
+#   bash scripts/evaluate.sh --limit 256        # quick check on 256 triplets
 #
-# OUTPUT CONTRACT: This script MUST write scoring/scores.json containing
-# a JSON dict nested by experiment, e.g.:
-#   {"imagenet_classification": {"top1_accuracy": 82.1, "top5_accuracy": 94.8}}
-# Experiment and metric names must match the keys in scoring/reference.json.
-# This file is read by the system for automated comparison.
-#
-# Example usage:
-#   ./evaluate.sh <method_and_run_name>                             # evaluate with defaults
-#   ./evaluate.sh <method_and_run_name> checkpoints/epoch_10.pt     # evaluate a specific checkpoint
-#
-# Called from run.sh after training, or independently.
+# Writes scoring/scores.json (same contract as scores_train.json).
 
 set -e
 
@@ -26,4 +20,4 @@ cd /home/user
 
 mkdir -p scoring
 
-python3 eval/collect_scores.py "$@"
+python3 eval/train/evaluate.py --output scoring/scores.json "$@"

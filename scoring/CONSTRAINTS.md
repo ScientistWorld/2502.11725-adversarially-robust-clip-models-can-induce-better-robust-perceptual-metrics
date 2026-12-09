@@ -1,25 +1,40 @@
 # Constraints
 
-For comparable scores, future agents should hold the following fixed unless they
-explicitly create and document a new experiment name:
+These are fixed by the evaluator and cannot be changed by a method:
 
-- Dataset: NIGHTS 2AFC, `test_no_imagenet` for the current core run.
-- Decision interface: one reference image, two candidate images, one binary
-  prediction.
-- Robustness threat model: perturb the reference image only, `Linf` radius
-  `4/255`, APGD cross-entropy attack.
-- Metric scale: report accuracies as percentages.
-- Evaluation separation: `eval/` must read method artifacts and must not import
-  `method/`.
+- **Data**: NIGHTS 2AFC. The hidden test is the NIGHTS test split, triplets
+  with at least 6 agreeing votes (1824). The labels and the list of test
+  triplets live only in `eval/test/`.
+- **Decision rule**: cosine similarity of the normalized embeddings, comparing
+  the reference with each candidate. The evaluator applies it to the
+  embeddings the submitted encoder returns.
+- **Preprocessing**: Resize 256 (bicubic) → CenterCrop 224 → `[0, 1]`, done by
+  the evaluator.
+- **Threat models**: only the reference image is perturbed.
+  - `Linf(4/255)`: APGD-CE with 100 iterations, Square attack, and transfer
+    attacks from three fixed public encoders.
+  - `L2(3.0)`: APGD-CE with 100 iterations.
+- **Scoring**: percent accuracies, computed by the evaluator from fresh-process
+  re-embeddings. Any file a method writes is ignored.
 
-Resource scaling is allowed for development runs (`N_EX`, attack iterations, or
-batch size), but scores for a new scale should use an explicit artifact key and
-be documented in `PROGRESS.md`.
+Rules for submitted methods:
+
+- The encoder must be differentiable with respect to its input, deterministic
+  and stateless, and must return finite embeddings. Otherwise the run fails and
+  scores 0 on every metric. Gradient masking, input quantization, caching,
+  randomized defenses, and detecting evaluation inputs all violate this.
+- Do not use NIGHTS **test** images or labels, for training, model selection,
+  memorization, or lookup. NIGHTS train and val (the train slice) and any other
+  public data are allowed.
+- Inference must not use the network. Everything the encoder needs must be
+  inside its `outputs/<name>/` directory, or come from public sources fetched
+  by `scripts/download.sh`.
+- `eval/` must not import from `method/`.
 
 ## Compliance Checklist
 
-- [x] NIGHTS 2AFC examples are used for evaluation.
-- [x] Predictions use one reference image and two candidate images.
+- [x] NIGHTS 2AFC, full test split (votes ≥ 6), fixed in `eval/test/nights_test_manifest.csv` with image hashes.
+- [x] Predictions use one reference image and two candidate images with the cosine-similarity rule.
 - [x] Robustness evaluation attacks only the reference image.
-- [x] The `Linf(4/255)` perturbation bound is preserved.
-- [x] `eval/` reads artifacts and does not import from `method/`.
+- [x] `Linf(4/255)` and `L2(3.0)` bounds are enforced by the evaluator's projection.
+- [x] `eval/` does not import from `method/`.

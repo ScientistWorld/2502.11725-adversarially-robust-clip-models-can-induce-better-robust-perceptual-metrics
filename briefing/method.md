@@ -1,36 +1,36 @@
 # Paper Method
 
-The paper induces perceptual metrics from adversarially robust vision encoders.
-For an image encoder `phi`, each image is mapped to an embedding and normalized
-to unit norm. The perceptual similarity between two images is the cosine
-similarity of their normalized embeddings.
+The paper builds perceptual metrics from adversarially robust vision encoders.
+An image encoder `phi` maps each image to an embedding, which is normalized to
+unit length. The perceptual similarity of two images is the cosine similarity
+of their normalized embeddings. For NIGHTS 2AFC, the predicted human choice is
+the candidate with the higher similarity to the reference.
 
-For NIGHTS 2AFC, the method computes:
+The reproduced model is the zero-shot `R-CLIP_F ConvNeXt-B`. It is a CLIP
+ConvNeXt-B vision encoder (`convnext_base_w`, LAION-2B) adversarially
+fine-tuned with FARE. FARE trains the encoder so that the embedding of an
+`Linf(4/255)`-perturbed image stays close to the original CLIP model's
+embedding of the clean image. This keeps CLIP's representation while making it
+robust. No NIGHTS data is used. The package also scores two other models:
 
-1. the normalized embedding of the reference image,
-2. the normalized embeddings of both candidate images,
-3. cosine similarity between the reference and each candidate,
-4. the candidate with larger similarity as the predicted human preference.
+- `R-CLIP_T ConvNeXt-B`, which was adversarially fine-tuned with TeCoA (a
+  supervised loss on ImageNet text-prompt classification);
+- the clean OpenCLIP ConvNeXt-B, which is the non-robust baseline.
 
-The proposed zero-shot model used for the core reproduction is
-`R-CLIP_F ConvNeXt-B`: a CLIP ConvNeXt-B vision encoder adversarially
-fine-tuned with FARE. FARE adversarially fine-tunes the vision encoder so that
-the perturbed-image embedding stays close to the original clean CLIP embedding,
-preserving CLIP's representation while making it robust. The package also
-scores `R-CLIP_T ConvNeXt-B`, produced by TeCoA supervised adversarial
-fine-tuning against ImageNet text-prompt classification.
+All three use the public Hugging Face checkpoints released with the paper.
 
-The workspace uses the paper authors' public evaluation code and public Hugging
-Face checkpoints for the FARE, TeCoA, and clean OpenCLIP ConvNeXt-B models.
+Implementation:
 
-For adversarial evaluation, the method attacks the 2AFC decision with APGD on a
-cross-entropy loss over the two candidate similarities. The attack perturbs the
-reference image inside the configured threat model (`Linf`, epsilon `4/255` for
-the core run), then evaluates the same cosine-similarity decision rule on the
-perturbed reference. The final scored run uses the paper's 100-step APGD setting
-on all 783 available NIGHTS `test_no_imagenet` examples in this workspace.
+- `method/encoders.py` loads the checkpoints through the authors' model loader
+  (`method/perceptual-metrics/`) and wraps the CLIP vision tower with CLIP
+  normalization. Inputs are 224x224 images in `[0, 1]`, as in the paper's
+  NIGHTS evaluation of `convnext_base_w`.
+- `method/write_submission.py` writes `outputs/<name>/encoder.py` for one model
+  or for an ensemble of models (normalized embeddings, concatenated).
+- `scripts/method.sh [fare|tecoa]` and `scripts/baseline.sh` write the
+  submissions. `scripts/reproduce.sh` writes all three and scores them on the
+  train slice.
 
-The method implementation lives in `method/perceptual-metrics/`. The wrapper
-`scripts/method.sh` runs the zero-shot NIGHTS experiment and calls
-`scripts/evaluate.sh` to convert the saved accuracy dictionary into
-`scoring/scores.json`.
+The paper's APGD robustness evaluation is part of the gym evaluator, not part
+of the method. The evaluator applies the same attack to every submitted
+encoder.

@@ -1,42 +1,48 @@
 {
   "experiments": {
     "nights_2afc_zero_shot": {
-      "description": "NIGHTS two-alternative forced-choice perceptual similarity, zero-shot ConvNeXt-B models, reported in Table II / README model table. Robust accuracy is the constraint side of the clean-and-robust claim.",
+      "description": "NIGHTS two-alternative forced-choice perceptual similarity (Table I / Table II / Table XIII of the paper). Hidden test = the full NIGHTS test split with >= 6 agreeing votes (1824 triplets, ImageNet and non-ImageNet prompts), exactly the paper's NIGHTS test set; train slice = the NIGHTS val split (1720 triplets). The evaluator owns preprocessing (224x224), the cosine-similarity decision rule and every attack: the reference image is perturbed with APGD-CE (100 iterations, as in the paper) in Linf(4/255) and L2(3.0), plus a black-box Square attack and transfer attacks from three fixed public encoders for Linf. Robust accuracy counts an example only if it is correct on the clean input and under every attack. Clean accuracy is the benefit; robust accuracy is the constraint the paper claims to keep.",
       "weight": 1.0,
       "primary_metric": "clean_accuracy",
       "metrics": {
         "clean_accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Headline NIGHTS 2AFC accuracy on unperturbed reference images."
+          "description": "Percent of test triplets whose prediction (candidate with the higher cosine similarity to the reference) matches the human majority."
         },
         "linf_robust_accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "NIGHTS 2AFC accuracy after an APGD cross-entropy attack within the Linf(4/255) reference-image threat model."
+          "description": "Percent of test triplets correct on the clean input and still correct under every Linf(4/255) attack on the reference image (APGD-CE 100 iterations, Square, transfer from three fixed encoders)."
         },
-        "clean_to_robust_retention": {
+        "l2_robust_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Percent of clean-correct slice examples that remain correct after the Linf(4/255) APGD attack."
+          "coefficient": 0.5,
+          "description": "Percent of test triplets correct on the clean input and still correct under an L2(3.0) APGD-CE attack (100 iterations) on the reference image: the paper's second threat model, a proxy for threat models not targeted by Linf defenses."
         },
         "low_agreement_clean_accuracy": {
           "higher_is_better": true,
           "coefficient": 0.3,
-          "description": "Clean NIGHTS 2AFC accuracy on lower-human-agreement examples in the slice, defined by at most seven annotator votes."
+          "description": "Clean accuracy on the lower-agreement triplets (6 or 7 agreeing votes)."
         },
         "low_agreement_linf_robust_accuracy": {
           "higher_is_better": true,
           "coefficient": 0.3,
-          "description": "Linf(4/255) APGD robust accuracy on lower-human-agreement examples in the slice, defined by at most seven annotator votes."
+          "description": "Linf(4/255) robust accuracy on the lower-agreement triplets (6 or 7 agreeing votes)."
         }
       },
       "results": {
-        "openclip_convnext_b": {"type": "baseline", "clean_accuracy": 87.2, "linf_robust_accuracy": 0.0},
-        "lipsim_margin_0_5": {"type": "baseline", "clean_accuracy": 85.1, "linf_robust_accuracy": 32.8},
-        "r_clip_f_convnext_b": {"type": "proposed", "clean_accuracy": 90.6, "linf_robust_accuracy": 74.3},
-        "r_clip_t_convnext_b": {"type": "proposed", "clean_accuracy": 92.3, "linf_robust_accuracy": 81.9}
-      }
+        "openclip_convnext_b": {"type": "baseline", "clean_accuracy": 87.2, "linf_robust_accuracy": 0.0, "l2_robust_accuracy": 0.0},
+        "lipsim_margin_0_5": {"type": "baseline", "clean_accuracy": 85.1, "linf_robust_accuracy": 32.8, "l2_robust_accuracy": 53.1},
+        "r_clip_f_convnext_b": {"type": "proposed", "clean_accuracy": 90.6, "linf_robust_accuracy": 74.3, "l2_robust_accuracy": 66.1},
+        "r_clip_t_convnext_b": {"type": "proposed", "clean_accuracy": 92.3, "linf_robust_accuracy": 81.9, "l2_robust_accuracy": 78.5},
+        "_r_clip_f_convnext_b_mlp_head_nights": {"type": "proposed", "clean_accuracy": 92.5, "linf_robust_accuracy": 78.2, "l2_robust_accuracy": 69.0},
+        "_r_clip_t_convnext_b_mlp_head_nights": {"type": "proposed", "clean_accuracy": 94.5, "linf_robust_accuracy": 84.4, "l2_robust_accuracy": 79.8},
+        "_r_clip_f_convnext_b_lora_nights": {"type": "proposed", "clean_accuracy": 95.3, "linf_robust_accuracy": 85.6, "l2_robust_accuracy": 81.6},
+        "_r_clip_t_convnext_b_lora_nights": {"type": "proposed", "clean_accuracy": 95.0, "linf_robust_accuracy": 87.2, "l2_robust_accuracy": 84.5},
+        "_dreamsim_ensemble_lora_nights": {"type": "baseline", "clean_accuracy": 96.2, "linf_robust_accuracy": 0.5, "l2_robust_accuracy": 0.9}
+      },
+      "_notes": "Paper numbers are the NIGHTS columns of Table I/II (average over the whole test set), which is the gym's hidden test, so no rescaling applies. The gym's robust accuracies take the per-example worst case over the paper's APGD attack and the additional Square and transfer attacks; for honest models these add little (the paper reports Square finds no additional adversarial examples for R-CLIP_F). Rows starting with '_' are the paper's models fine-tuned on NIGHTS train (MLP head on the frozen encoder, Table XIII; LoRA, Table I/II): context for the headroom above the zero-shot reference, not gym targets. Low-agreement metrics are gym additions with no paper value. The scored reference method is r_clip_f_convnext_b (zero-shot R-CLIP_F ConvNeXt-B)."
     }
   }
 }

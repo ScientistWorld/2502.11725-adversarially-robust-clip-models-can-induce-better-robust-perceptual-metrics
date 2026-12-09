@@ -1,16 +1,15 @@
 #!/bin/bash
-# Evaluate the held-out test slice for every method scored on the train slice.
+# Hidden test: score every submission under outputs/ on the NIGHTS test split.
 #
-# Mirrors scripts/evaluate.sh: reads pre-generated outputs and writes a score
-# file, without importing from method/ or rerunning the method.
+# Takes no arguments. For each outputs/<name>/encoder.py the evaluator in
+# eval/test/ runs the encoder in fresh worker processes, applies its own
+# preprocessing, decision rule and attacks (APGD Linf/L2, Square, transfer),
+# and writes every method's numbers to scoring/scores_test.json. A submission
+# that fails (no encoder, crash, constraint violation) gets the worst value in
+# every metric. Needs a GPU; never retrains anything.
 
 set -e
 
 cd /home/user
 
-mkdir -p scoring
-
-python3 eval/test/evaluate.py \
-  --train-scores scoring/scores_train.json \
-  --output scoring/scores_test.json \
-  "$@"
+python3 eval/test/evaluate.py --output scoring/scores_test.json

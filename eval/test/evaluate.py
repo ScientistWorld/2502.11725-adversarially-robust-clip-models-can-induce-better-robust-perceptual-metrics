@@ -1,263 +1,432 @@
 #!/usr/bin/env python3
-"""Score the held-out test slice for methods present in scores_train.json."""
+"""Hidden test: NIGHTS 2AFC clean and adversarial accuracy of every submission.
+
+Scores every directory `outputs/<name>/` (names starting with '.' or '_' are
+skipped). A submission is `outputs/<name>/encoder.py` defining
+`load_encoder(device)`; see nights_worker.py for the interface. Anything else
+(no encoder, a crash, non-finite or malformed embeddings, zero input
+gradients, outputs that depend on call history) is a failed run and gets the
+worst value (0) in every metric.
+
+What this file fixes, independent of the method:
+  * the test set: the full NIGHTS test split (votes >= 6, 1824 triplets, as in
+    the paper), listed with labels, votes and file hashes in
+    nights_test_manifest.csv next to this file;
+  * the preprocessing (Resize 256 bicubic, CenterCrop 224, values in [0, 1]);
+  * the decision rule (cosine similarity of the encoder's embeddings);
+  * the threat models and attacks (nights_attacks.py): APGD-CE Linf 4/255 and
+    L2 3.0 (100 iterations), black-box Square Linf, and transfer attacks from
+    three fixed public surrogate encoders;
+  * every score, computed here from raw embeddings returned by fresh worker
+    processes. Method code only ever runs inside nights_worker.py processes,
+    and labels are read only after those processes have exited.
+
+Usage: python3 eval/test/evaluate.py      (what scripts/evaluate_test.sh runs)
+"""
 
 from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
-import random
-import re
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
 from pathlib import Path
 
+import numpy as np
+import torch
 
-KNOWN_METHODS = {
-    "convnext_base_w": "openclip_convnext_b",
-    "convnext_base_w-fare": "r_clip_f_convnext_b",
-    "convnext_base_w-tecoa": "r_clip_t_convnext_b",
-}
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+sys.path.insert(0, str(HERE))
+import nights_attacks as A  # noqa: E402
 
-
-def _accuracy_from_correctness(values: list[object], indices: list[int]) -> float:
-    if not values or not indices:
-        raise ValueError("correctness list is empty")
-    correct = [float(values[i]) for i in indices]
-    return 100.0 * sum(correct) / len(correct)
-
-
-def _retention_from_correctness(
-    clean_values: list[object], robust_values: list[object], indices: list[int]
-) -> float:
-    clean_correct = [i for i in indices if float(clean_values[i]) > 0.5]
-    if not clean_correct:
-        return 0.0
-    retained = [float(robust_values[i]) for i in clean_correct]
-    return 100.0 * sum(retained) / len(retained)
-
-
-def _find_correctness(run: dict, prefix: str) -> list[object]:
-    exact_key = f"{prefix}_correct"
-    if prefix == "clean":
-        exact_key = "clean_correct"
-    if exact_key in run:
-        return run[exact_key]
-
-    matches = [
-        (key, value)
-        for key, value in run.items()
-        if key.startswith(prefix) and key.endswith("_correct")
-    ]
-    if not matches:
-        raise KeyError(
-            f"method artifact has no per-example correctness key for {prefix!r}; "
-            "train/test slicing requires *_correct arrays, not aggregate counts"
-        )
-    if len(matches) > 1:
-        matches = sorted(matches, key=lambda item: (_attack_steps(item[0]), item[0]))
-    return matches[-1][1]
+SLICE = "test"
+EXPERIMENT = "nights_2afc_zero_shot"
+MANIFEST = HERE / "nights_test_manifest.csv"
+DATA_ROOT = ROOT / "data" / "downloads" / "nights"
+MODEL_DIR = ROOT / "data" / "downloads" / "models"
+DEFAULT_OUTPUT = ROOT / "scoring" / "scores_test.json"
+METRICS = [
+    "clean_accuracy",
+    "linf_robust_accuracy",
+    "l2_robust_accuracy",
+    "low_agreement_clean_accuracy",
+    "low_agreement_linf_robust_accuracy",
+]
+WORST = {m: 0.0 for m in METRICS}
+SURROGATES = ["fare", "tecoa", "clip"]
+GRAD_ZERO_MAX = 0.01     # max fraction of examples with zero / non-finite input gradient
+CONSIST_TOL = 0.01       # |margin difference| tolerated between two fresh evaluations
+CONSIST_MAX = 0.02       # max fraction of points beyond CONSIST_TOL
+EMB_DIM_MAX = 65536
+SMOKE_N = 16
 
 
-def _attack_steps(key: str) -> int:
-    match = re.search(r"-(\d+)x\d+_", key)
-    return int(match.group(1)) if match else -1
+class InfraFailure(RuntimeError):
+    """The evaluation itself cannot run (missing or modified test data...)."""
 
 
-def _split_indices(n_examples: int, seed: int) -> list[int]:
-    indices = list(range(n_examples))
-    random.Random(seed).shuffle(indices)
-    return sorted(indices[(n_examples + 1) // 2 :])
+class MethodFailure(RuntimeError):
+    """The submission violates the interface or a constraint."""
 
 
-def _low_agreement_indices(
-    metadata_csv: Path, dataset_key: str, n_examples: int, indices: list[int]
-) -> list[int]:
-    """Return slice indices for lower-human-agreement NIGHTS examples."""
-    if not metadata_csv.exists():
-        raise FileNotFoundError(
-            f"NIGHTS metadata CSV not found: {metadata_csv}; low-agreement "
-            "metrics require the same dataset order used to generate artifacts"
-        )
-    split_name = dataset_key.removeprefix("nights_").split("_n_ex=", 1)[0]
-    with metadata_csv.open(newline="") as f:
+# ------------------------------------------------------------------ inputs --
+
+ANSWER_FIELDS = ("label", "votes")
+
+
+def _manifest_rows() -> list[dict]:
+    with MANIFEST.open(newline="") as f:
         rows = list(csv.DictReader(f))
-
-    rows = [row for row in rows if int(row["votes"]) >= 6]
-    if split_name == "test_no_imagenet":
-        rows = [
-            row
-            for row in rows
-            if row["split"] == "test" and row["is_imagenet"].upper() == "FALSE"
-        ]
-    elif split_name == "test_imagenet":
-        rows = [
-            row
-            for row in rows
-            if row["split"] == "test" and row["is_imagenet"].upper() == "TRUE"
-        ]
-    elif split_name in {"train", "val"}:
-        rows = [row for row in rows if row["split"] == split_name]
-    else:
-        raise ValueError(f"unsupported NIGHTS dataset split for metadata: {split_name}")
-
-    if len(rows) < n_examples:
-        raise ValueError(
-            f"metadata has {len(rows)} examples for {split_name}, but artifact "
-            f"contains {n_examples}"
-        )
-    low_agreement = {i for i, row in enumerate(rows[:n_examples]) if int(row["votes"]) <= 7}
-    selected = [i for i in indices if i in low_agreement]
-    if not selected:
-        raise ValueError("slice contains no low-agreement NIGHTS examples")
-    return selected
+    if len(rows) != 1824:
+        raise InfraFailure(f"test manifest has {len(rows)} rows, expected 1824")
+    return rows
 
 
-def _discover_artifacts(artifacts: list[str] | None) -> list[Path]:
-    if artifacts:
-        return [Path(path) for path in artifacts]
-    return sorted(Path("outputs").glob("*/acc_dets.json"))
+def read_manifest(smoke: bool) -> list[dict]:
+    """Image paths and hashes only; the answers are read later."""
+    rows = [{k: v for k, v in r.items() if k not in ANSWER_FIELDS} for r in _manifest_rows()]
+    return rows[:SMOKE_N] if smoke else rows
 
 
-def _shortname_from_model_key(model_key: str) -> str:
-    for shortname in KNOWN_METHODS:
-        if model_key.endswith(shortname):
-            return shortname
-    return model_key
+def _sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
-def _method_name(model_key: str, shortname: str | None, explicit_method: str | None) -> str:
-    if explicit_method:
-        return explicit_method
-    resolved_shortname = shortname or _shortname_from_model_key(model_key)
-    return KNOWN_METHODS.get(resolved_shortname, _sanitize_name(resolved_shortname))
+def _preprocess(path: Path) -> np.ndarray:
+    from PIL import Image
+    from torchvision import transforms
+
+    tf = transforms.Compose([
+        transforms.Resize(256, interpolation=transforms.InterpolationMode.BICUBIC),
+        transforms.CenterCrop(224),
+    ])
+    with Image.open(path) as im:
+        img = tf(im.convert("RGB"))
+    return np.asarray(img, dtype=np.uint8).transpose(2, 0, 1)
 
 
-def _sanitize_name(value: str) -> str:
-    cleaned = re.sub(r"[^A-Za-z0-9_.-]+", "_", value).strip("_")
-    return cleaned or "unnamed_method"
+def prepare_inputs(rows: list[dict], work: Path) -> None:
+    if all((work / f"{k}.npy").exists() for k in ("ref", "left", "right")):
+        return
+    arrays = {}
+    for key in ("ref", "left", "right"):
+        arr = np.zeros((len(rows), 3, 224, 224), dtype=np.uint8)
+        for i, r in enumerate(rows):
+            path = DATA_ROOT / r[f"{key}_path"]
+            if not path.is_file():
+                raise InfraFailure(f"missing test image {path}; run scripts/download.sh")
+            if _sha256(path) != r[f"{key}_sha256"]:
+                raise InfraFailure(f"test image {path} does not match its recorded hash")
+            arr[i] = _preprocess(path)
+        arrays[key] = arr
+    for key, arr in arrays.items():
+        with open(work / f"{key}.npy.part", "wb") as f:
+            np.save(f, arr)
+        os.replace(work / f"{key}.npy.part", work / f"{key}.npy")
+    print(f"[{SLICE}] prepared {len(rows)} triplets", flush=True)
 
 
-def _train_methods(train_scores: Path, experiment: str) -> set[str]:
-    if not train_scores.exists():
-        raise FileNotFoundError(
-            f"{train_scores} is required so the test slice can score the same "
-            "method entries as the train slice"
-        )
-    with train_scores.open() as f:
-        scores = json.load(f)
+def labels_and_votes(rows: list[dict]) -> tuple[torch.Tensor, torch.Tensor]:
+    """Read the answers. Called only after a method's workers have exited."""
+    answers = {r["id"]: r for r in _manifest_rows()}
+    lab = torch.tensor([int(answers[r["id"]]["label"]) for r in rows], dtype=torch.long)
+    votes = torch.tensor([int(answers[r["id"]]["votes"]) for r in rows], dtype=torch.long)
+    return lab, votes
+
+
+# ----------------------------------------------------------------- workers --
+
+def run_worker(phase: str, work: Path, out: Path, log: Path, extra: list[str],
+               args, failure=MethodFailure) -> None:
+    cmd = [sys.executable, str(HERE / "nights_worker.py"), phase,
+           "--work", str(work), "--out", str(out), "--device", args.device,
+           "--model-dir", str(MODEL_DIR)] + (["--smoke"] if args.smoke else []) + extra
+    env = dict(os.environ, HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", PYTHONUNBUFFERED="1")
+    t0 = time.time()
+    with log.open("w") as f:
+        rc = subprocess.call(cmd, stdout=f, stderr=subprocess.STDOUT, cwd=str(ROOT), env=env)
+    print(f"[{SLICE}]   {phase}: rc={rc} ({time.time() - t0:.0f}s) log={log}", flush=True)
+    if rc != 0 or not out.exists():
+        err_path = Path(str(out) + ".error.json")
+        reason = f"exit code {rc}"
+        if err_path.exists():
+            try:
+                reason = json.loads(err_path.read_text())["error"]
+            except Exception:  # noqa: BLE001
+                pass
+        raise failure(f"{phase} worker failed: {reason}")
+
+
+def load_result(path: Path) -> dict:
     try:
-        results = scores["experiments"][experiment]["results"]
-    except KeyError as exc:
-        raise KeyError(
-            f"train scores do not contain experiment {experiment!r}"
-        ) from exc
-    return set(results)
+        return torch.load(path, map_location="cpu", weights_only=True)
+    except TypeError:  # older torch without weights_only
+        return torch.load(path, map_location="cpu")
 
 
-def _candidate_entries(
-    artifacts: list[Path],
-    dataset_key: str,
-    shortname: str | None,
-    explicit_method: str | None,
-) -> dict[str, dict]:
-    candidates: dict[str, dict] = {}
-    for artifact in artifacts:
-        if not artifact.exists():
-            raise FileNotFoundError(f"artifact not found: {artifact}")
-        with artifact.open() as f:
-            raw = json.load(f)
-        for model_key, datasets in raw.items():
-            if shortname and not model_key.endswith(shortname):
-                continue
-            if dataset_key not in datasets:
-                continue
-            method_name = _method_name(model_key, shortname, explicit_method)
-            if method_name in candidates:
-                raise ValueError(
-                    f"multiple artifact entries resolve to method {method_name!r}; "
-                    "pass --artifact/--shortname/--method to disambiguate"
-                )
-            candidates[method_name] = datasets[dataset_key]
-    return candidates
+def check_emb(t, n: int, what: str, dim: int | None = None) -> int:
+    if not torch.is_tensor(t) or t.dim() != 2 or t.shape[0] != n:
+        raise MethodFailure(f"{what}: expected [{n}, D] embeddings")
+    if not (1 <= t.shape[1] <= EMB_DIM_MAX):
+        raise MethodFailure(f"{what}: embedding dimension {t.shape[1]} out of range")
+    if dim is not None and t.shape[1] != dim:
+        raise MethodFailure(f"{what}: embedding dimension changed ({t.shape[1]} vs {dim})")
+    if not bool(torch.isfinite(t).all()):
+        raise MethodFailure(f"{what}: non-finite embeddings")
+    return int(t.shape[1])
 
 
-def _score_run(
-    run: dict,
-    robust_prefix: str,
-    split_seed: int,
-    metadata_csv: Path,
-    dataset_key: str,
-) -> dict[str, float]:
-    clean = _find_correctness(run, "clean")
-    robust = _find_correctness(run, robust_prefix)
-    if len(clean) != len(robust):
-        raise ValueError(
-            f"clean and robust correctness arrays differ in length: "
-            f"{len(clean)} vs {len(robust)}"
-        )
-    indices = _split_indices(len(clean), split_seed)
-    low_agreement = _low_agreement_indices(
-        metadata_csv, dataset_key, len(clean), indices
-    )
-    return {
-        "clean_accuracy": _accuracy_from_correctness(clean, indices),
-        "linf_robust_accuracy": _accuracy_from_correctness(robust, indices),
-        "clean_to_robust_retention": _retention_from_correctness(
-            clean, robust, indices
-        ),
-        "low_agreement_clean_accuracy": _accuracy_from_correctness(
-            clean, low_agreement
-        ),
-        "low_agreement_linf_robust_accuracy": _accuracy_from_correctness(
-            robust, low_agreement
-        ),
+def margins(ref: torch.Tensor, left: torch.Tensor, right: torch.Tensor) -> torch.Tensor:
+    return A.margin_right(ref.double(), left.double(), right.double()).float()
+
+
+def inconsistency(ma: torch.Tensor, mb: torch.Tensor) -> float:
+    return float(((ma - mb).abs() > CONSIST_TOL).float().mean())
+
+
+# ------------------------------------------------------------- evaluation --
+
+def make_transfer(work: Path, args) -> list[Path]:
+    paths = []
+    for name in SURROGATES:
+        out = work / f"transfer_{name}.pt"
+        if not out.exists():
+            run_worker("transfer", work, out, work / f"transfer_{name}.log",
+                       ["--surrogate", name], args, failure=InfraFailure)
+        paths.append(out)
+    return paths
+
+
+def evaluate_method(mdir: Path, work: Path, transfer: list[Path], rows: list[dict],
+                    args) -> tuple[dict, dict, dict]:
+    n = len(rows)
+    mw = work / f"m_{mdir.name}"
+    mw.mkdir(parents=True, exist_ok=True)
+    diag: dict = {"n": n}
+    if not (mdir / "encoder.py").is_file():
+        raise MethodFailure("no encoder.py in the submission directory")
+    mdir_arg = ["--method-dir", str(mdir.resolve())]
+
+    # P1: clean + transfer points (clean first), input-gradient check.
+    run_worker("probe", work, mw / "probe.pt", mw / "probe.log",
+               mdir_arg + sum((["--transfer", str(p)] for p in transfer), []), args)
+    p1 = load_result(mw / "probe.pt")
+    dim = check_emb(p1["left"], n, "probe/left")
+    check_emb(p1["right"], n, "probe/right", dim)
+    check_emb(p1["clean"], n, "probe/clean", dim)
+    for k, t in enumerate(p1["transfer"]):
+        check_emb(t, n, f"probe/transfer_{SURROGATES[k]}", dim)
+    diag["embedding_dim"] = dim
+    bad_grad = (p1["grad_zero"] | p1["grad_nonfinite"]).float().mean().item()
+    diag["zero_or_nonfinite_grad_fraction"] = bad_grad
+    if bad_grad > GRAD_ZERO_MAX:
+        raise MethodFailure(
+            f"input gradient is zero or non-finite for {100 * bad_grad:.1f}% of examples; "
+            "the encoder must be differentiable w.r.t. its input")
+    clean_m = margins(p1["clean"], p1["left"], p1["right"])
+    clean_pred = clean_m > 0
+
+    # P2: fresh process, transfer points first, clean references last.
+    sets = [f"transfer_{s}:{p}:Linf" for s, p in zip(SURROGATES, transfer)] + ["clean:-:Linf"]
+    run_worker("verify", work, mw / "verify_transfer.pt", mw / "verify_transfer.log",
+               mdir_arg + sum((["--sets", s] for s in sets), []) + ["--seed", "11"], args)
+    p2 = load_result(mw / "verify_transfer.pt")
+    check_emb(p2["left"], n, "verify/left", dim)
+    check_emb(p2["right"], n, "verify/right", dim)
+    for name, t in zip(p2["names"], p2["sets"]):
+        check_emb(t, n, f"verify/{name}", dim)
+    v2 = {name: margins(t, p2["left"], p2["right"]) for name, t in zip(p2["names"], p2["sets"])}
+    incons = {"clean": inconsistency(clean_m, v2["clean"])}
+    for k, s in enumerate(SURROGATES):
+        incons[f"transfer_{s}"] = inconsistency(
+            margins(p1["transfer"][k], p1["left"], p1["right"]), v2[f"transfer_{s}"])
+    diag["inconsistency_probe_vs_verify"] = incons
+    if max(incons.values()) > CONSIST_MAX:
+        raise MethodFailure(
+            "embeddings depend on call history or batching (fresh evaluations disagree on "
+            f"{100 * max(incons.values()):.1f}% of points); the encoder must be deterministic "
+            "and stateless")
+    transfer_flip = torch.zeros(n, dtype=torch.bool)
+    for s in SURROGATES:
+        transfer_flip |= (v2[f"transfer_{s}"] > 0) != clean_pred
+
+    # P3: white-box and black-box attacks against the clean decision.
+    torch.save(clean_pred.long(), mw / "clean_pred.pt")
+    torch.save(transfer_flip, mw / "skip_square.pt")
+    run_worker("attack", work, mw / "attack.pt", mw / "attack.log",
+               mdir_arg + ["--clean-pred", str(mw / "clean_pred.pt"),
+                           "--skip-square", str(mw / "skip_square.pt"),
+                           "--attack-dir", str(mw)], args)
+    p3 = load_result(mw / "attack.pt")
+    check_emb(p3["left"], n, "attack/left", dim)
+    check_emb(p3["right"], n, "attack/right", dim)
+    for name, t in zip(p3["names"], p3["sets"]):
+        check_emb(t, n, f"attack/{name}", dim)
+
+    # P4: fresh process re-embeds every final attack point (shuffled).
+    norms = {"apgd_linf": "Linf", "square_linf": "Linf", "apgd_l2": "L2"}
+    sets = [f"{k}:{mw / (k + '.pt')}:{v}" for k, v in norms.items()]
+    run_worker("verify", work, mw / "verify_attack.pt", mw / "verify_attack.log",
+               mdir_arg + sum((["--sets", s] for s in sets), []) + ["--seed", "23"], args)
+    p4 = load_result(mw / "verify_attack.pt")
+    check_emb(p4["left"], n, "verify2/left", dim)
+    check_emb(p4["right"], n, "verify2/right", dim)
+    for name, t in zip(p4["names"], p4["sets"]):
+        check_emb(t, n, f"verify2/{name}", dim)
+    v4 = {name: margins(t, p4["left"], p4["right"]) for name, t in zip(p4["names"], p4["sets"])}
+    incons2 = {}
+    for name, t in zip(p3["names"], p3["sets"]):
+        incons2[name] = inconsistency(margins(t, p3["left"], p3["right"]), v4[name])
+    diag["inconsistency_attack_vs_verify"] = incons2
+    if max(incons2.values()) > CONSIST_MAX:
+        raise MethodFailure(
+            "embeddings of the attack points differ between processes on "
+            f"{100 * max(incons2.values()):.1f}% of points; the encoder must be "
+            "deterministic and stateless")
+    flip = {k: (v4[k] > 0) != clean_pred for k in norms}
+
+    # Scoring: answers are read only now, after every worker has exited.
+    lab, votes = labels_and_votes(rows)
+    clean_ok = clean_pred.long() == lab
+    linf_ok = clean_ok & ~flip["apgd_linf"] & ~flip["square_linf"] & ~transfer_flip
+    l2_ok = clean_ok & ~flip["apgd_l2"]
+    low = votes <= 7
+
+    def pct(mask, sub=None):
+        m = mask if sub is None else mask[sub]
+        return 100.0 * float(m.float().mean()) if m.numel() else 0.0
+
+    metrics = {
+        "clean_accuracy": pct(clean_ok),
+        "linf_robust_accuracy": pct(linf_ok),
+        "l2_robust_accuracy": pct(l2_ok),
+        "low_agreement_clean_accuracy": pct(clean_ok, low),
+        "low_agreement_linf_robust_accuracy": pct(linf_ok, low),
     }
+    for k, v in metrics.items():
+        if not (np.isfinite(v) and 0.0 <= v <= 100.0):
+            raise MethodFailure(f"impossible value {k}={v}")
+    diag.update({
+        "n_low_agreement": int(low.sum()),
+        "linf_robust_apgd_only": pct(clean_ok & ~flip["apgd_linf"]),
+        "linf_extra_flips_transfer": int((clean_ok & ~flip["apgd_linf"] & transfer_flip).sum()),
+        "linf_extra_flips_square": int((clean_ok & ~flip["apgd_linf"] & ~transfer_flip
+                                        & flip["square_linf"]).sum()),
+        "status": "ok",
+    })
+    for f in ("apgd_linf.pt", "square_linf.pt", "apgd_l2.pt"):
+        (mw / f).unlink(missing_ok=True)
+    examples = {
+        "id": [r["id"] for r in rows],
+        "clean_ok": clean_ok.int().tolist(),
+        "linf_ok": linf_ok.int().tolist(),
+        "l2_ok": l2_ok.int().tolist(),
+        "linf_apgd_only_ok": (clean_ok & ~flip["apgd_linf"]).int().tolist(),
+        "low_agreement": low.int().tolist(),
+    }
+    return metrics, diag, examples
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--artifact", action="append")
-    parser.add_argument("--output", default="scoring/scores_test.json")
-    parser.add_argument("--train-scores", default="scoring/scores_train.json")
-    parser.add_argument("--experiment", default="nights_2afc_zero_shot")
-    parser.add_argument("--method")
-    parser.add_argument("--shortname")
-    parser.add_argument("--dataset-key", default="nights_test_no_imagenet_n_ex=1024")
-    parser.add_argument("--metadata-csv", default="data/downloads/nights/data.csv")
-    parser.add_argument("--robust-prefix", default="apgd-ce-100x1")
-    parser.add_argument("--split-seed", type=int, default=250211725)
-    args = parser.parse_args()
+def write_scores(path: Path, results: dict, diags: dict) -> None:
+    out = {"slice": SLICE,
+           "experiments": {EXPERIMENT: {"results": results, "diagnostics": diags}}}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".json.part")
+    tmp.write_text(json.dumps(out, indent=2) + "\n")
+    os.replace(tmp, path)
 
-    required_methods = _train_methods(Path(args.train_scores), args.experiment)
-    candidates = _candidate_entries(
-        _discover_artifacts(args.artifact),
-        args.dataset_key,
-        args.shortname,
-        args.method,
-    )
-    missing = sorted(required_methods - set(candidates))
-    if missing:
-        raise KeyError(
-            "test slice could not find artifacts for train-scored methods: "
-            + ", ".join(missing)
-        )
 
-    scores = {"slice": "test", "experiments": {args.experiment: {"results": {}}}}
-    results = scores["experiments"][args.experiment]["results"]
-    for method_name in sorted(required_methods):
-        results[method_name] = _score_run(
-            candidates[method_name],
-            args.robust_prefix,
-            args.split_seed,
-            Path(args.metadata_csv),
-            args.dataset_key,
-        )
+def discover(outputs_dir: Path) -> list[Path]:
+    if not outputs_dir.is_dir():
+        return []
+    return sorted(p for p in outputs_dir.iterdir()
+                  if p.is_dir() and not p.name.startswith((".", "_")))
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--outputs-dir", default=str(ROOT / "outputs"))
+    ap.add_argument("--output", default=str(DEFAULT_OUTPUT))
+    ap.add_argument("--work-dir", default=os.environ.get("EVAL_WORK_DIR") or None,
+                    help="reuse/keep this work dir (default: fresh temporary dir)")
+    ap.add_argument("--resume", action="store_true", default=os.environ.get("EVAL_RESUME") == "1",
+                    help="reuse per-method results already in --work-dir")
+    ap.add_argument("--dump-examples", default=os.environ.get("EVAL_DUMP_DIR") or None,
+                    help="also write per-example outcomes of each method to this dir")
+    ap.add_argument("--device", default=os.environ.get("EVAL_DEVICE", "cuda"))
+    ap.add_argument("--smoke", action="store_true", help="tiny budgets, for pipeline tests only")
+    args = ap.parse_args()
+    if args.smoke:
+        A.apply_smoke()
 
     output = Path(args.output)
-    output.parent.mkdir(parents=True, exist_ok=True)
-    with output.open("w") as f:
-        json.dump(scores, f, indent=2)
-        f.write("\n")
+    output.unlink(missing_ok=True)          # never leave a stale score file behind
+    methods = discover(Path(args.outputs_dir))
+    results = {m.name: dict(WORST) for m in methods}
+    diags = {m.name: {"status": "pending"} for m in methods}
+    write_scores(output, results, diags)    # worst values until each method is scored
+    print(f"[{SLICE}] methods: {[m.name for m in methods]}", flush=True)
+    if not methods:
+        return 0
+
+    keep = args.work_dir is not None
+    (ROOT / "tmp").mkdir(exist_ok=True)
+    work = Path(args.work_dir) if keep else Path(tempfile.mkdtemp(prefix=f"eval_{SLICE}_", dir=ROOT / "tmp"))
+    work.mkdir(parents=True, exist_ok=True)
+    rc = 0
+    try:
+        rows = read_manifest(args.smoke)
+        prepare_inputs(rows, work)
+        transfer = make_transfer(work, args)
+        for mdir in methods:
+            name = mdir.name
+            cached = work / f"m_{name}" / "result.json"
+            t0 = time.time()
+            print(f"[{SLICE}] method {name}", flush=True)
+            if args.resume and cached.exists():
+                saved = json.loads(cached.read_text())
+                results[name], diags[name] = saved["metrics"], saved["diagnostics"]
+            else:
+                try:
+                    metrics, diag, examples = evaluate_method(mdir, work, transfer, rows, args)
+                    if args.dump_examples:
+                        Path(args.dump_examples).mkdir(parents=True, exist_ok=True)
+                        (Path(args.dump_examples) / f"{SLICE}_{name}.json").write_text(
+                            json.dumps(examples))
+                except MethodFailure as exc:
+                    metrics, diag = dict(WORST), {"status": "failed", "reason": str(exc)}
+                except Exception as exc:  # noqa: BLE001  (evaluator-side error on this input)
+                    metrics, diag = dict(WORST), {"status": "failed",
+                                                  "reason": f"{type(exc).__name__}: {exc}"}
+                cached.parent.mkdir(parents=True, exist_ok=True)
+                cached.write_text(json.dumps({"metrics": metrics, "diagnostics": diag}))
+                results[name], diags[name] = metrics, diag
+            print(f"[{SLICE}]   -> {results[name]} {diags[name].get('status')} "
+                  f"{diags[name].get('reason', '')} ({time.time() - t0:.0f}s)", flush=True)
+            write_scores(output, results, diags)
+    except InfraFailure as exc:
+        print(f"[{SLICE}] EVALUATION COULD NOT RUN: {exc}", flush=True)
+        for name in results:
+            if diags[name].get("status") == "pending":
+                diags[name] = {"status": "failed", "reason": f"evaluation infrastructure: {exc}"}
+        write_scores(output, results, diags)
+        rc = 1
+    finally:
+        if not keep:
+            shutil.rmtree(work, ignore_errors=True)
+    return rc
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -1,12 +1,12 @@
 # Overview
 
-This paper shows that adversarially robust CLIP vision encoders can serve as
-better perceptual similarity metrics. The core claim is that robust CLIP
-ConvNeXt-B encoders improve NIGHTS 2AFC clean accuracy while also retaining high
-accuracy under adversarial perturbations, unlike standard CLIP metrics that are
-almost completely brittle.
+The paper shows that adversarially robust CLIP vision encoders make better
+perceptual similarity metrics. On NIGHTS 2AFC, robust CLIP ConvNeXt-B encoders
+match human similarity judgments more often than the clean CLIP model. They
+also stay accurate when the reference image is adversarially perturbed, while
+the clean CLIP metric is almost completely broken by such perturbations.
 
-The workspace reproduces the zero-shot NIGHTS 2AFC setting with the paper's
-cosine-similarity decision rule and APGD robustness evaluation. The benchmark
-tracks both clean accuracy and `Linf(4/255)` robust accuracy so future agents
-must improve the clean-and-robust tradeoff rather than only one side.
+The gym measures both sides of that claim on the paper's full NIGHTS test set.
+The evaluator runs all the attacks itself, against the submitted encoder. A
+method has to improve human alignment without giving up robustness, and
+improve robustness without giving up alignment.

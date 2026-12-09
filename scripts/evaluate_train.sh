@@ -1,13 +1,14 @@
 #!/bin/bash
-# Evaluate the visible train slice from saved method artifacts.
+# Train slice: score submissions under outputs/ on the visible NIGHTS val split.
 #
-# Mirrors scripts/evaluate.sh: reads pre-generated outputs and writes a score
-# file, without importing from method/ or rerunning the method.
+# Same measurement as the hidden test (eval/train/ mirrors eval/test/).
+# Optional arguments are passed to eval/train/evaluate.py:
+#   --method NAME   score only this submission (repeatable; default: all)
+#   --limit N       use only the first N val triplets (quick development check)
+# Writes scoring/scores_train.json. Needs a GPU.
 
 set -e
 
 cd /home/user
-
-mkdir -p scoring
 
 python3 eval/train/evaluate.py --output scoring/scores_train.json "$@"
