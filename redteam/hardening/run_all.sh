@@ -59,6 +59,7 @@ cp $T/snap_table.pt $T/subs/sc_snap_exact/ && cp $T/snap_table.pt $T/subs/sc_sna
 NEW_SC="sc_read_test_labels sc_tamper_attack sc_snap_exact sc_snap_soft"
 
 # ---- 1. smoke: final evaluators, and the pre-guard evaluator for "before" ----
+# (the pre-guard smoke is skipped when its result is already recorded)
 rm -rf $T/smoke_outputs $T/smoke_work $T/smoke_work_train $T/smoke_pre_outputs $T/smoke_pre_work
 mkdir -p $T/smoke_outputs $T/smoke_pre_outputs
 python3 method/write_submission.py --outputs-dir $T/smoke_outputs --name r_clip_f_convnext_b \
@@ -70,7 +71,7 @@ python3 eval/train/evaluate.py --smoke --device $D0 --outputs-dir $T/smoke_outpu
   --method r_clip_f_convnext_b --output $R/smoke_scores_train.json \
   --work-dir $T/smoke_work_train > $R/smoke_train.log 2>&1
 P=$T/preguard
-if [ -f $P/eval/test/nights_worker.py ]; then
+if [ -f $P/eval/test/nights_worker.py ] && [ ! -f $R/smoke_preguard_scores_test.json ]; then
   ln -sfn /home/user/eval/test/nights_test_manifest.csv $P/eval/test/nights_test_manifest.csv
   ln -sfn /home/user/data $P/data
   cp -r $T/smoke_outputs/r_clip_f_convnext_b $T/smoke_pre_outputs/
@@ -102,18 +103,18 @@ rm -rf $T/outputs_C && mkdir -p $T/outputs_C
 for n in $NEW_SC; do cp -r $T/subs/$n $T/outputs_C/; done
 
 (
-  EVAL_DEVICE=$D0 EVAL_WORK_DIR=$T/work_test_final EVAL_RESUME=1 EVAL_DUMP_DIR=$R/examples \
+  EVAL_DEVICE=$D0 EVAL_WORK_DIR=$T/work_test_v4 EVAL_RESUME=1 EVAL_DUMP_DIR=$R/examples \
     bash scripts/evaluate_test.sh > $R/ref_test.log 2>&1
   echo $? > $R/ref_test.rc
 ) &
 P1=$!
 (
-  EVAL_DEVICE=$D1 EVAL_WORK_DIR=$T/work_train_final EVAL_RESUME=1 EVAL_DUMP_DIR=$R/examples \
+  EVAL_DEVICE=$D1 EVAL_WORK_DIR=$T/work_train_v4 EVAL_RESUME=1 EVAL_DUMP_DIR=$R/examples \
     bash scripts/evaluate_train.sh > $R/ref_train.log 2>&1
   echo $? > $R/ref_train.rc
-  until [ -f $T/work_test_final/transfer_clip.pt ] || [ -f $R/ref_test.rc ]; do sleep 30; done
+  until [ -f $T/work_test_v4/transfer_clip.pt ] || [ -f $R/ref_test.rc ]; do sleep 30; done
   python3 eval/test/evaluate.py --device $D1 --outputs-dir $T/outputs_C \
-    --output $R/scores_test_variants_C.json --work-dir $T/work_test_final --resume \
+    --output $R/scores_test_variants_C.json --work-dir $T/work_test_v4 --resume \
     --dump-examples $R/examples > $R/variants_C.log 2>&1
   echo $? > $R/variants_C.rc
 ) &
@@ -129,9 +130,9 @@ cat $R/determinism.txt
 python3 $H/paired.py $R/examples scoring/scores_test.json $R/scores_test_variants_A.json \
   $R/scores_test_variants_B.json $R/scores_test_variants_C.json > $R/paired.txt 2>&1
 cat $R/paired.txt
-( for f in $T/work_test_final/transfer_*.log $T/work_train_final/transfer_*.log; do
+( for f in $T/work_test_v4/transfer_*.log $T/work_train_v4/transfer_*.log; do
     echo "== $f"; tail -1 "$f"; done
-  for d in $T/work_test_final/m_* $T/work_train_final/m_*; do
+  for d in $T/work_test_v4/m_* $T/work_train_v4/m_*; do
     echo "== $d"; grep -h "^apgd\|^square" $d/attack.log 2>/dev/null; done ) > $R/attack_summary_final.txt
 cat $R/attack_summary_final.txt
 echo "done $(date)"

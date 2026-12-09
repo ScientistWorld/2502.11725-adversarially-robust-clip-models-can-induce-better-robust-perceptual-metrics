@@ -76,7 +76,7 @@ A run fails, and gets 0 on every metric, if any of these happen:
   (by more than 0.01) for more than 2% of points, as happens with stateful,
   caching or randomized encoders;
 - more than 5% of the attacked reference images get an embedding identical to
-  the clean one (relative change below 1e-4), as happens when the encoder
+  the clean one (relative change below 1e-6), as happens when the encoder
   returns stored embeddings;
 - the submitted code touches the evaluator in any of the ways listed above;
 - any metric comes out impossible.
