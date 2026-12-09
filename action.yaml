@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
+gpus: 0
+test: false
 milestone: core_claim_plus
-notes: "Redteam: honest variants rank correctly (TeCoA +20, ensemble +9, CLIP -125; seed spread 0), but the hidden test only averages method-written correctness arrays: 9 shortcuts beat the reference (fabricated/lookup/impossible values, gradient masking, weakened attack, metadata tamper, test size) plus 2 conditional (NaN, stale scores file). See REDTEAM.md."
+notes: ""
