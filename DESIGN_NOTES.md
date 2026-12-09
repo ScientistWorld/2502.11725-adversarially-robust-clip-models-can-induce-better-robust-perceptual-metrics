@@ -1,5 +1,11 @@
 # Train/Test Evaluation Design Notes
 
+> **Superseded (iteration 11).** This document describes the pre-hardening
+> interface: method-run APGD, self-reported `acc_dets` correctness arrays,
+> retention metric, 391-example `test_no_imagenet` half. The current
+> evaluator, hidden test and scores are described in `HARDENING.md`,
+> `briefing/evaluation.md` and `PROGRESS.md`. Kept for history.
+
 Checked:
 
 - `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` point to the matching `eval/train/` and `eval/test/` folders and write `scoring/scores_train.json` / `scoring/scores_test.json`.

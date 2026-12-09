@@ -1,5 +1,11 @@
 # Verification Report
 
+> **Superseded (iteration 11).** This document describes the pre-hardening
+> interface: method-run APGD, self-reported `acc_dets` correctness arrays,
+> retention metric, 391-example `test_no_imagenet` half. The current
+> evaluator, hidden test and scores are described in `HARDENING.md`,
+> `briefing/evaluation.md` and `PROGRESS.md`. Kept for history.
+
 ## Initial Assessment
 
 The workspace started this final verification pass at `core_claim_plus`. That

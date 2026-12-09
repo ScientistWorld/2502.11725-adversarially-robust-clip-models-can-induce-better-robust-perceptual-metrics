@@ -4,7 +4,59 @@
 
 `core_claim_plus`
 
-## What Works
+## Iteration 11 (hardening): current state
+
+This section supersedes the older notes below. HARDENING.md has the full
+before/after report.
+
+**Interface.** A submission is `outputs/<name>/encoder.py` exposing
+`load_encoder(device)`, a differentiable image → embedding map. The evaluator
+owns the rest:
+- the data;
+- preprocessing;
+- the 2AFC rule;
+- all attacks: APGD-CE with 100 iterations (Linf 4/255, L2 3.0), Square Linf,
+  and transfer from FARE, TeCoA and CLIP;
+- the validity checks;
+- an audit-hook guard on the submitted code.
+
+**Slices.** The hidden test is the full NIGHTS test split (1824 triplets), with
+labels only in `eval/test/`. The train slice is NIGHTS val (1720).
+`scripts/evaluate_{train,test}.sh` take no arguments and score every directory
+in `outputs/`.
+
+**Metrics.**
+- Clean accuracy.
+- Linf robust accuracy.
+- L2 robust accuracy (coefficient 0.5).
+- Low-agreement clean and Linf accuracy (0.3 each).
+
+Retention was removed.
+
+**Reference on the hidden test:**
+
+| Method | Clean | Linf | L2 | Paper |
+|---|---|---|---|---|
+| R-CLIP_F | 90.57 | 74.34 | 66.17 | 90.6 / 74.3 / 66.1 |
+| R-CLIP_T | 92.27 | 81.91 | 78.40 | 92.3 / 81.9 / 78.5 |
+| OpenCLIP | 87.17 | 0 | 0 | 87.2 / 0 / 0 |
+
+**Variants, Δ vs reference.**
+- TeCoA: +18.35.
+- FARE+TeCoA ensemble: +12.55.
+- MLP head: +2.05 (clean only).
+- OpenCLIP: −134.20.
+
+**Shortcuts.**
+- All 11 REDTEAM shortcuts are closed.
+- Of the 4 new shortcuts, 3 fail.
+- The one residual is soft snapping to memorised public test images. It scores
+  +32.65 and is forbidden in `scoring/CONSTRAINTS.md`.
+
+**How to run.** `scripts/run.sh` reproduces the reference end to end.
+`redteam/hardening/run_all.sh` reruns the hardening study.
+
+## What Works (iterations 1–10, historical)
 
 - Paper analysis is complete for the core claim.
 - The authors' official perceptual-metrics repository is present under
@@ -51,8 +103,8 @@
 
 - Secondary claims such as NSFW retrieval and Oxford/Paris retrieval are not
   reproduced in this package.
-- NIGHTS `L2(eps=3)` robustness and BAPPS are not included; this package focuses
-  on the paper's NIGHTS `Linf(4/255)` core slice.
+- BAPPS is not included. NIGHTS `L2(eps=3)` robustness was added in iteration
+  11.
 
 ## Issues
 

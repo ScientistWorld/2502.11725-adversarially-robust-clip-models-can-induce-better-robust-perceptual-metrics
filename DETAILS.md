@@ -1,5 +1,11 @@
 # Overview
 
+> **Superseded (iteration 11).** This document describes the pre-hardening
+> interface: method-run APGD, self-reported `acc_dets` correctness arrays,
+> retention metric, 391-example `test_no_imagenet` half. The current
+> evaluator, hidden test and scores are described in `HARDENING.md`,
+> `briefing/evaluation.md` and `PROGRESS.md`. Kept for history.
+
 This paper shows that adversarially robust CLIP vision encoders can serve as
 better perceptual similarity metrics. The core claim is that robust CLIP
 ConvNeXt-B encoders improve NIGHTS 2AFC clean accuracy while also retaining high
