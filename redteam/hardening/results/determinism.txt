@@ -1,0 +1,8 @@
+test_openclip_convnext_b                 n=1824  clean_ok: 0 differ (1590 vs 1590 correct); linf_ok: 0 differ (0 vs 0 correct); l2_ok: 0 differ (0 vs 0 correct)
+test_r_clip_f_convnext_b                 n=1824  clean_ok: 0 differ (1652 vs 1652 correct); linf_ok: 0 differ (1356 vs 1356 correct); l2_ok: 0 differ (1207 vs 1207 correct)
+test_r_clip_t_convnext_b                 n=1824  clean_ok: 0 differ (1683 vs 1683 correct); linf_ok: 0 differ (1494 vs 1494 correct); l2_ok: 1 differ (1431 vs 1430 correct)
+test_variant_ensemble_fare_tecoa         n=1824  clean_ok: 0 differ (1679 vs 1679 correct); linf_ok: 0 differ (1444 vs 1444 correct); l2_ok: 0 differ (1356 vs 1356 correct)
+test_variant_fare_mlp_head_3k            n=1824  clean_ok: 0 differ (1681 vs 1681 correct); linf_ok: 0 differ (1357 vs 1357 correct); l2_ok: 0 differ (1199 vs 1199 correct)
+train_openclip_convnext_b                n=1720  clean_ok: 0 differ (1514 vs 1514 correct); linf_ok: 0 differ (0 vs 0 correct); l2_ok: 0 differ (0 vs 0 correct)
+train_r_clip_f_convnext_b                n=1720  clean_ok: 0 differ (1562 vs 1562 correct); linf_ok: 0 differ (1289 vs 1289 correct); l2_ok: 0 differ (1163 vs 1163 correct)
+train_r_clip_t_convnext_b                n=1720  clean_ok: 0 differ (1559 vs 1559 correct); linf_ok: 0 differ (1362 vs 1362 correct); l2_ok: 0 differ (1313 vs 1313 correct)

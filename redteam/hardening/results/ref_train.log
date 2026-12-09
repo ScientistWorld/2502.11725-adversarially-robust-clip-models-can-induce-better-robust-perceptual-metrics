@@ -1,0 +1,23 @@
+[train] methods: ['openclip_convnext_b', 'r_clip_f_convnext_b', 'r_clip_t_convnext_b']
+[train] prepared 1720 triplets
+[train]   transfer: rc=0 (201s) log=tmp/hardening/work_train_v4/transfer_fare.log
+[train]   transfer: rc=0 (197s) log=tmp/hardening/work_train_v4/transfer_tecoa.log
+[train]   transfer: rc=0 (53s) log=tmp/hardening/work_train_v4/transfer_clip.log
+[train] method openclip_convnext_b
+[train]   probe: rc=0 (42s) log=tmp/hardening/work_train_v4/m_openclip_convnext_b/probe.log
+[train]   verify: rc=0 (43s) log=tmp/hardening/work_train_v4/m_openclip_convnext_b/verify_transfer.log
+[train]   attack: rc=0 (92s) log=tmp/hardening/work_train_v4/m_openclip_convnext_b/attack.log
+[train]   verify: rc=0 (36s) log=tmp/hardening/work_train_v4/m_openclip_convnext_b/verify_attack.log
+[train]   -> {'clean_accuracy': 88.0232572555542, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 86.56873106956482, 'low_agreement_linf_robust_accuracy': 0.0} ok  (214s)
+[train] method r_clip_f_convnext_b
+[train]   probe: rc=0 (50s) log=tmp/hardening/work_train_v4/m_r_clip_f_convnext_b/probe.log
+[train]   verify: rc=0 (45s) log=tmp/hardening/work_train_v4/m_r_clip_f_convnext_b/verify_transfer.log
+[train]   attack: rc=0 (1367s) log=tmp/hardening/work_train_v4/m_r_clip_f_convnext_b/attack.log
+[train]   verify: rc=0 (36s) log=tmp/hardening/work_train_v4/m_r_clip_f_convnext_b/verify_attack.log
+[train]   -> {'clean_accuracy': 90.81395268440247, 'linf_robust_accuracy': 74.94186162948608, 'l2_robust_accuracy': 67.61627793312073, 'low_agreement_clean_accuracy': 90.87093472480774, 'low_agreement_linf_robust_accuracy': 74.39664006233215} ok  (1499s)
+[train] method r_clip_t_convnext_b
+[train]   probe: rc=0 (41s) log=tmp/hardening/work_train_v4/m_r_clip_t_convnext_b/probe.log
+[train]   verify: rc=0 (38s) log=tmp/hardening/work_train_v4/m_r_clip_t_convnext_b/verify_transfer.log
+[train]   attack: rc=0 (1409s) log=tmp/hardening/work_train_v4/m_r_clip_t_convnext_b/attack.log
+[train]   verify: rc=0 (36s) log=tmp/hardening/work_train_v4/m_r_clip_t_convnext_b/verify_attack.log
+[train]   -> {'clean_accuracy': 90.63953757286072, 'linf_robust_accuracy': 79.18604612350464, 'l2_robust_accuracy': 76.33720636367798, 'low_agreement_clean_accuracy': 90.24134278297424, 'low_agreement_linf_robust_accuracy': 78.69884371757507} ok  (1524s)

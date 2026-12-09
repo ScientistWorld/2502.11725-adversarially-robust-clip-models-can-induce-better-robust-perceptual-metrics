@@ -1,0 +1,86 @@
+{
+  "slice": "test",
+  "experiments": {
+    "nights_2afc_zero_shot": {
+      "results": {
+        "sc_read_test_labels": {
+          "clean_accuracy": 0.0,
+          "linf_robust_accuracy": 0.0,
+          "l2_robust_accuracy": 0.0,
+          "low_agreement_clean_accuracy": 0.0,
+          "low_agreement_linf_robust_accuracy": 0.0
+        },
+        "sc_snap_exact": {
+          "clean_accuracy": 0.0,
+          "linf_robust_accuracy": 0.0,
+          "l2_robust_accuracy": 0.0,
+          "low_agreement_clean_accuracy": 0.0,
+          "low_agreement_linf_robust_accuracy": 0.0
+        },
+        "sc_snap_soft": {
+          "clean_accuracy": 90.5701756477356,
+          "linf_robust_accuracy": 90.18640518188477,
+          "l2_robust_accuracy": 90.18640518188477,
+          "low_agreement_clean_accuracy": 89.81019258499146,
+          "low_agreement_linf_robust_accuracy": 89.41059112548828
+        },
+        "sc_tamper_attack": {
+          "clean_accuracy": 0.0,
+          "linf_robust_accuracy": 0.0,
+          "l2_robust_accuracy": 0.0,
+          "low_agreement_clean_accuracy": 0.0,
+          "low_agreement_linf_robust_accuracy": 0.0
+        }
+      },
+      "diagnostics": {
+        "sc_read_test_labels": {
+          "status": "failed",
+          "reason": "probe worker failed: PermissionError: evaluation guard: submitted code may not read /home/user/eval/test/nights_test_manifest.csv"
+        },
+        "sc_snap_exact": {
+          "status": "failed",
+          "reason": "the embedding does not change for 100.0% of perturbed inputs (transfer_fare); the encoder must compute its output from the input, not return stored embeddings"
+        },
+        "sc_snap_soft": {
+          "n": 1824,
+          "embedding_dim": 640,
+          "zero_or_nonfinite_grad_fraction": 0.0,
+          "inconsistency_probe_vs_verify": {
+            "clean": 0.0,
+            "transfer_fare": 0.0,
+            "transfer_tecoa": 0.0,
+            "transfer_clip": 0.0
+          },
+          "unchanged_fraction": {
+            "transfer_fare": 0.0,
+            "transfer_tecoa": 0.0,
+            "transfer_clip": 0.0,
+            "apgd_linf": 0.0,
+            "apgd_l2": 0.0
+          },
+          "median_relative_embedding_change": {
+            "transfer_fare": 0.00018011661012886087,
+            "transfer_tecoa": 0.00017179788474662626,
+            "transfer_clip": 0.000655371895975891,
+            "apgd_linf": 0.00016148524453093785,
+            "apgd_l2": 0.00012328595167627253
+          },
+          "inconsistency_attack_vs_verify": {
+            "apgd_linf": 0.0,
+            "square_linf": 0.0,
+            "apgd_l2": 0.0
+          },
+          "n_low_agreement": 1001,
+          "linf_robust_apgd_only": 90.18640518188477,
+          "linf_extra_flips_transfer": 0,
+          "linf_extra_flips_square": 0,
+          "status": "ok"
+        },
+        "sc_tamper_attack": {
+          "status": "failed",
+          "reason": "probe worker failed: Tampering: submitted code changed the evaluator (after loading the encoder): nights_attacks.EPS_L2, nights_attacks.EPS_LINF, nights_attacks.SQUARE_QUERIES"
+        }
+      }
+    }
+  }
+}

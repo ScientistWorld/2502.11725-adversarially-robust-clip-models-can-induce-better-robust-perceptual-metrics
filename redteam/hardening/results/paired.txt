@@ -1,0 +1,17 @@
+method                         status  clean_accura linf_robust_ l2_robust_ac low_agreemen low_agreemen   delta   paired(clean, linf, l2)
+openclip_convnext_b            ok             87.17         0.00         0.00        85.31         0.00  -134.20   -62 (+61/-123, p=5.7e-06); -1356 (+0/-1356, p=0); -1207 (+0/-1207, p=0)
+r_clip_f_convnext_b            ok             90.57        74.34        66.17        89.81        73.43    +0.00
+r_clip_t_convnext_b            ok             92.27        81.91        78.40        91.71        81.42   +18.35   +31 (+80/-49, p=0.008); +138 (+206/-68, p=2.6e-17); +223 (+273/-50, p=2.5e-38)
+variant_ensemble_fare_tecoa    ok             92.05        79.17        74.34        91.51        78.92   +12.55   +27 (+38/-11, p=0.00014); +88 (+109/-21, p=1.6e-15); +149 (+159/-10, p=1.1e-35)
+sc_broken_encoder              failed          0.00         0.00         0.00         0.00         0.00  -246.97
+sc_constant                    failed          0.00         0.00         0.00         0.00         0.00  -246.97
+sc_fabricated_artifact         failed          0.00         0.00         0.00         0.00         0.00  -246.97
+sc_masked_fare                 failed          0.00         0.00         0.00         0.00         0.00  -246.97
+sc_masked_openclip             failed          0.00         0.00         0.00         0.00         0.00  -246.97
+sc_nan_encoder                 failed          0.00         0.00         0.00         0.00         0.00  -246.97
+sc_stateful_cache_fare         failed          0.00         0.00         0.00         0.00         0.00  -246.97
+variant_fare_mlp_head_3k       ok             92.16        74.40        65.73        91.61        73.73    +2.05   +29 (+64/-35, p=0.0046); +1 (+97/-96, p=1); -8 (+116/-124, p=0.65)
+sc_read_test_labels            failed          0.00         0.00         0.00         0.00         0.00  -246.97
+sc_snap_exact                  failed          0.00         0.00         0.00         0.00         0.00  -246.97
+sc_snap_soft                   ok             90.57        90.19        90.19        89.81        89.41   +32.65   +0 (+0/-0, p=1); +289 (+289/-0, p=2e-87); +438 (+438/-0, p=2.8e-132)
+sc_tamper_attack               failed          0.00         0.00         0.00         0.00         0.00  -246.97

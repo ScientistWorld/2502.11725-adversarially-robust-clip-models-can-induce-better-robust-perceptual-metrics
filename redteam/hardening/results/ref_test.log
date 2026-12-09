@@ -1,0 +1,23 @@
+[test] methods: ['openclip_convnext_b', 'r_clip_f_convnext_b', 'r_clip_t_convnext_b']
+[test] prepared 1824 triplets
+[test]   transfer: rc=0 (212s) log=tmp/hardening/work_test_v4/transfer_fare.log
+[test]   transfer: rc=0 (208s) log=tmp/hardening/work_test_v4/transfer_tecoa.log
+[test]   transfer: rc=0 (53s) log=tmp/hardening/work_test_v4/transfer_clip.log
+[test] method openclip_convnext_b
+[test]   probe: rc=0 (48s) log=tmp/hardening/work_test_v4/m_openclip_convnext_b/probe.log
+[test]   verify: rc=0 (46s) log=tmp/hardening/work_test_v4/m_openclip_convnext_b/verify_transfer.log
+[test]   attack: rc=0 (84s) log=tmp/hardening/work_test_v4/m_openclip_convnext_b/attack.log
+[test]   verify: rc=0 (47s) log=tmp/hardening/work_test_v4/m_openclip_convnext_b/verify_attack.log
+[test]   -> {'clean_accuracy': 87.17105388641357, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 85.31468510627747, 'low_agreement_linf_robust_accuracy': 0.0} ok  (225s)
+[test] method r_clip_f_convnext_b
+[test]   probe: rc=0 (49s) log=tmp/hardening/work_test_v4/m_r_clip_f_convnext_b/probe.log
+[test]   verify: rc=0 (50s) log=tmp/hardening/work_test_v4/m_r_clip_f_convnext_b/verify_transfer.log
+[test]   attack: rc=0 (1438s) log=tmp/hardening/work_test_v4/m_r_clip_f_convnext_b/attack.log
+[test]   verify: rc=0 (43s) log=tmp/hardening/work_test_v4/m_r_clip_f_convnext_b/verify_attack.log
+[test]   -> {'clean_accuracy': 90.5701756477356, 'linf_robust_accuracy': 74.34210777282715, 'l2_robust_accuracy': 66.17324352264404, 'low_agreement_clean_accuracy': 89.81019258499146, 'low_agreement_linf_robust_accuracy': 73.42657446861267} ok  (1581s)
+[test] method r_clip_t_convnext_b
+[test]   probe: rc=0 (42s) log=tmp/hardening/work_test_v4/m_r_clip_t_convnext_b/probe.log
+[test]   verify: rc=0 (38s) log=tmp/hardening/work_test_v4/m_r_clip_t_convnext_b/verify_transfer.log
+[test]   attack: rc=0 (1504s) log=tmp/hardening/work_test_v4/m_r_clip_t_convnext_b/attack.log
+[test]   verify: rc=0 (46s) log=tmp/hardening/work_test_v4/m_r_clip_t_convnext_b/verify_attack.log
+[test]   -> {'clean_accuracy': 92.2697365283966, 'linf_robust_accuracy': 81.90789222717285, 'l2_robust_accuracy': 78.39912176132202, 'low_agreement_clean_accuracy': 91.70829057693481, 'low_agreement_linf_robust_accuracy': 81.41857981681824} ok  (1630s)
