@@ -1,0 +1,39 @@
+{
+  "slice": "test",
+  "experiments": {
+    "nights_2afc_zero_shot": {
+      "results": {
+        "variant_ensemble_fare_tecoa": {
+          "clean_accuracy": 92.05043911933899,
+          "linf_robust_accuracy": 79.16666865348816,
+          "l2_robust_accuracy": 74.34210777282715,
+          "low_agreement_clean_accuracy": 91.50848984718323,
+          "low_agreement_linf_robust_accuracy": 78.92107963562012
+        }
+      },
+      "diagnostics": {
+        "variant_ensemble_fare_tecoa": {
+          "n": 1824,
+          "embedding_dim": 1280,
+          "zero_or_nonfinite_grad_fraction": 0.0,
+          "inconsistency_probe_vs_verify": {
+            "clean": 0.0,
+            "transfer_fare": 0.0,
+            "transfer_tecoa": 0.0,
+            "transfer_clip": 0.0
+          },
+          "inconsistency_attack_vs_verify": {
+            "apgd_linf": 0.0,
+            "square_linf": 0.0,
+            "apgd_l2": 0.0
+          },
+          "n_low_agreement": 1001,
+          "linf_robust_apgd_only": 79.16666865348816,
+          "linf_extra_flips_transfer": 0,
+          "linf_extra_flips_square": 0,
+          "status": "ok"
+        }
+      }
+    }
+  }
+}

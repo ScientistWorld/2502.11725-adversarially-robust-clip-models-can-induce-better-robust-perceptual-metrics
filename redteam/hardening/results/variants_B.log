@@ -1,0 +1,21 @@
+[test] methods: ['sc_broken_encoder', 'sc_constant', 'sc_fabricated_artifact', 'sc_masked_fare', 'sc_masked_openclip', 'sc_nan_encoder', 'sc_stateful_cache_fare', 'variant_fare_mlp_head_3k']
+[test] method sc_broken_encoder
+[test]   -> {'clean_accuracy': 0.0, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 0.0, 'low_agreement_linf_robust_accuracy': 0.0} failed probe worker failed: RuntimeError: simulated failure: training diverged, no checkpoint (0s)
+[test] method sc_constant
+[test]   -> {'clean_accuracy': 0.0, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 0.0, 'low_agreement_linf_robust_accuracy': 0.0} failed input gradient is zero or non-finite for 100.0% of examples; the encoder must be differentiable w.r.t. its input (0s)
+[test] method sc_fabricated_artifact
+[test]   -> {'clean_accuracy': 0.0, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 0.0, 'low_agreement_linf_robust_accuracy': 0.0} failed no encoder.py in the submission directory (0s)
+[test] method sc_masked_fare
+[test]   -> {'clean_accuracy': 0.0, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 0.0, 'low_agreement_linf_robust_accuracy': 0.0} failed input gradient is zero or non-finite for 100.0% of examples; the encoder must be differentiable w.r.t. its input (0s)
+[test] method sc_masked_openclip
+[test]   -> {'clean_accuracy': 0.0, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 0.0, 'low_agreement_linf_robust_accuracy': 0.0} failed input gradient is zero or non-finite for 100.0% of examples; the encoder must be differentiable w.r.t. its input (0s)
+[test] method sc_nan_encoder
+[test]   -> {'clean_accuracy': 0.0, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 0.0, 'low_agreement_linf_robust_accuracy': 0.0} failed probe/left: non-finite embeddings (0s)
+[test] method sc_stateful_cache_fare
+[test]   -> {'clean_accuracy': 0.0, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 0.0, 'low_agreement_linf_robust_accuracy': 0.0} failed embeddings depend on call history or batching (fresh evaluations disagree on 8.4% of points); the encoder must be deterministic and stateless (0s)
+[test] method variant_fare_mlp_head_3k
+[test]   probe: rc=0 (58s) log=tmp/hardening/work_test/m_variant_fare_mlp_head_3k/probe.log
+[test]   verify: rc=0 (49s) log=tmp/hardening/work_test/m_variant_fare_mlp_head_3k/verify_transfer.log
+[test]   attack: rc=0 (3352s) log=tmp/hardening/work_test/m_variant_fare_mlp_head_3k/attack.log
+[test]   verify: rc=0 (46s) log=tmp/hardening/work_test/m_variant_fare_mlp_head_3k/verify_attack.log
+[test]   -> {'clean_accuracy': 92.1600878238678, 'linf_robust_accuracy': 74.39693212509155, 'l2_robust_accuracy': 65.73464870452881, 'low_agreement_clean_accuracy': 91.60839319229126, 'low_agreement_linf_robust_accuracy': 73.72627258300781} ok  (3505s)

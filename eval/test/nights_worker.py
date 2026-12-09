@@ -19,6 +19,11 @@ Phases
             clean decision (given by the parent); writes the perturbations and
             this process's embeddings of the final points.
 
+Submitted code runs under nights_guard: from the moment it is imported it may
+not read the evaluator's files, answers or prepared inputs, write where the
+evaluator reads back, start programs, or change the attack code; the worker
+checks the attack code's fingerprint before it saves anything.
+
 Submission interface: the method output directory outputs/<name>/ holds
 encoder.py, which defines load_encoder(device)
 returning a callable (usually a torch.nn.Module) that maps a float tensor
@@ -41,6 +46,9 @@ import torch
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import nights_attacks as A  # noqa: E402
+import nights_guard as G  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(HERE))
 
 CLIP_MEAN = (0.48145466, 0.4578275, 0.40821073)
 CLIP_STD = (0.26862954, 0.26130258, 0.27577711)
@@ -181,7 +189,7 @@ def embed_points(enc, inp: Inputs, sets, device, seed=None):
 
 # ------------------------------------------------------------------ phases --
 
-def phase_transfer(args, device):
+def phase_transfer(args, device, guard):
     enc = load_surrogate(args.surrogate, device, args.model_dir)
     inp = Inputs(args.work)
     left = A.normalized(embed_images(enc, inp.left, device))
@@ -201,14 +209,17 @@ def phase_transfer(args, device):
     print(f"transfer[{args.surrogate}]: decision flipped on {flipped}/{inp.n}", flush=True)
 
 
-def phase_probe(args, device):
-    enc = load_method(args.method_dir, device)
+def phase_probe(args, device, guard):
+    arm, trusted, check = guard
     inp = Inputs(args.work)
+    sets = [(load_delta(p), "Linf", A.EPS_LINF) for p in args.transfer]
+    arm()
+    enc = load_method(args.method_dir, device)
+    check("after loading the encoder")
     res = {}
     res["left"] = embed_images(enc, inp.left, device)
     res["right"] = embed_images(enc, inp.right, device)
     res["clean"] = embed_images(enc, inp.ref, device)
-    sets = [(load_delta(p), "Linf", A.EPS_LINF) for p in args.transfer]
     res["transfer"] = embed_points(enc, inp, sets, device) if sets else []
     del sets
 
@@ -237,31 +248,41 @@ def phase_probe(args, device):
         zero[ti(idx)] = (g.abs().amax(1) == 0).cpu()
     res["grad_zero"] = zero
     res["grad_nonfinite"] = nonfinite
-    save_atomic(res, args.out)
+    check("before saving")
+    with trusted():
+        save_atomic(res, args.out)
 
 
-def phase_verify(args, device):
-    enc = load_method(args.method_dir, device)
+def phase_verify(args, device, guard):
+    arm, trusted, check = guard
     inp = Inputs(args.work)
-    res = {}
-    rng = np.random.RandomState(args.seed)
-    res["left"] = embed_images(enc, inp.left, device, order=rng.permutation(inp.n))
-    res["right"] = embed_images(enc, inp.right, device, order=rng.permutation(inp.n))
     sets = []
     for spec in args.sets:
         name, path, norm = spec.split(":", 2)
         eps = A.EPS_LINF if norm == "Linf" else A.EPS_L2
         sets.append((None if path == "-" else load_delta(path), norm, eps))
+    arm()
+    enc = load_method(args.method_dir, device)
+    check("after loading the encoder")
+    res = {}
+    rng = np.random.RandomState(args.seed)
+    res["left"] = embed_images(enc, inp.left, device, order=rng.permutation(inp.n))
+    res["right"] = embed_images(enc, inp.right, device, order=rng.permutation(inp.n))
     res["sets"] = embed_points(enc, inp, sets, device, seed=args.seed + 1)
     res["names"] = [s.split(":", 1)[0] for s in args.sets]
-    save_atomic(res, args.out)
+    check("before saving")
+    with trusted():
+        save_atomic(res, args.out)
 
 
-def phase_attack(args, device):
-    enc = load_method(args.method_dir, device)
+def phase_attack(args, device, guard):
+    arm, trusted, check = guard
     inp = Inputs(args.work)
     y_all = torch.load(args.clean_pred).long()
     skip_square = torch.load(args.skip_square).bool()
+    arm()
+    enc = load_method(args.method_dir, device)
+    check("after loading the encoder")
     left_n = A.normalized(embed_images(enc, inp.left, device))
     right_n = A.normalized(embed_images(enc, inp.right, device))
 
@@ -280,6 +301,7 @@ def phase_attack(args, device):
         d_linf[ti(idx)] = (x_adv - x).cpu()
         apgd_flip[ti(idx)] = (~acc).cpu()
     print(f"apgd-linf: flipped {int(apgd_flip.sum())}/{inp.n}", flush=True)
+    check("after APGD-Linf")
 
     todo = np.nonzero((~apgd_flip & ~skip_square).numpy())[0]
     sq_flip = 0
@@ -302,6 +324,7 @@ def phase_attack(args, device):
         d_sq[ti(idx)] = (x_sq - x).cpu()
         sq_flip += int((m < 0).sum())
     print(f"square-linf: ran on {len(todo)}, flipped {sq_flip}", flush=True)
+    check("after Square")
 
     l2_flip = 0
     for bi, idx in enumerate(batches(inp.n, A.BATCH)):
@@ -311,16 +334,20 @@ def phase_attack(args, device):
         d_l2[ti(idx)] = (x_adv - x).cpu()
         l2_flip += int((~acc).sum())
     print(f"apgd-l2: flipped {l2_flip}/{inp.n}", flush=True)
+    check("after APGD-L2")
 
-    save_atomic(d_linf, os.path.join(args.attack_dir, "apgd_linf.pt"))
-    save_atomic(d_sq, os.path.join(args.attack_dir, "square_linf.pt"))
-    save_atomic(d_l2, os.path.join(args.attack_dir, "apgd_l2.pt"))
+    with trusted():
+        save_atomic(d_linf, os.path.join(args.attack_dir, "apgd_linf.pt"))
+        save_atomic(d_sq, os.path.join(args.attack_dir, "square_linf.pt"))
+        save_atomic(d_l2, os.path.join(args.attack_dir, "apgd_l2.pt"))
     sets = [(d_linf, "Linf", A.EPS_LINF), (d_sq, "Linf", A.EPS_LINF), (d_l2, "L2", A.EPS_L2)]
     res = {"names": ["apgd_linf", "square_linf", "apgd_l2"]}
     res["left"] = embed_images(enc, inp.left, device)
     res["right"] = embed_images(enc, inp.right, device)
     res["sets"] = embed_points(enc, inp, sets, device)
-    save_atomic(res, args.out)
+    check("before saving")
+    with trusted():
+        save_atomic(res, args.out)
 
 
 def main() -> None:
@@ -343,13 +370,23 @@ def main() -> None:
     if args.smoke:
         A.apply_smoke()
     device = args.device if torch.cuda.is_available() else "cpu"
+    eval_dir = os.path.dirname(HERE)
+    guard = G.install(
+        read_protected=[eval_dir, args.work, os.path.join(ROOT, "data", "downloads", "nights"),
+                        os.path.join(ROOT, "redteam")],
+        write_protected=[eval_dir, args.work, os.path.join(ROOT, "data", "downloads", "nights"),
+                         os.path.join(ROOT, "scoring"), os.path.join(ROOT, "redteam")],
+        watch_modules=[A, G, sys.modules[__name__]],
+        watch_attrs=G.library_watch(torch, np))
+    trusted = guard[1]
     try:
         {"transfer": phase_transfer, "probe": phase_probe,
-         "verify": phase_verify, "attack": phase_attack}[args.phase](args, device)
+         "verify": phase_verify, "attack": phase_attack}[args.phase](args, device, guard)
     except Exception as exc:  # noqa: BLE001
         traceback.print_exc()
-        with open(args.out + ".error.json", "w") as f:
-            json.dump({"phase": args.phase, "error": f"{type(exc).__name__}: {exc}"[:2000]}, f)
+        with trusted():
+            with open(args.out + ".error.json", "w") as f:
+                json.dump({"phase": args.phase, "error": f"{type(exc).__name__}: {exc}"[:2000]}, f)
         sys.exit(3)
 
 

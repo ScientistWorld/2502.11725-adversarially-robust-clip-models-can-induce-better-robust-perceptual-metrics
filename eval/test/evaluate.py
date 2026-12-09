@@ -64,6 +64,8 @@ SURROGATES = ["fare", "tecoa", "clip"]
 GRAD_ZERO_MAX = 0.01     # max fraction of examples with zero / non-finite input gradient
 CONSIST_TOL = 0.01       # |margin difference| tolerated between two fresh evaluations
 CONSIST_MAX = 0.02       # max fraction of points beyond CONSIST_TOL
+UNCHANGED_TOL = 1e-4     # relative embedding change below which a perturbed input counts as unchanged
+UNCHANGED_MAX = 0.05     # max fraction of perturbed inputs whose embedding is unchanged
 EMB_DIM_MAX = 65536
 SMOKE_N = 16
 
@@ -195,6 +197,26 @@ def inconsistency(ma: torch.Tensor, mb: torch.Tensor) -> float:
     return float(((ma - mb).abs() > CONSIST_TOL).float().mean())
 
 
+def unchanged(clean: torch.Tensor, pert: torch.Tensor) -> tuple[float, float]:
+    """Fraction of perturbed inputs whose embedding equals the clean one, and the
+    median relative embedding change. A function of the input moves under a
+    perturbation; an encoder that maps perturbed inputs back to stored clean
+    embeddings does not."""
+    rel = (pert.double() - clean.double()).norm(dim=1) / clean.double().norm(dim=1).clamp_min(1e-12)
+    return float((rel < UNCHANGED_TOL).double().mean()), float(rel.median())
+
+
+def check_unchanged(clean: torch.Tensor, named: dict, diag: dict) -> None:
+    for name, pert in named.items():
+        frac, med = unchanged(clean, pert)
+        diag.setdefault("unchanged_fraction", {})[name] = frac
+        diag.setdefault("median_relative_embedding_change", {})[name] = med
+        if frac > UNCHANGED_MAX:
+            raise MethodFailure(
+                f"the embedding does not change for {100 * frac:.1f}% of perturbed inputs ({name}); "
+                "the encoder must compute its output from the input, not return stored embeddings")
+
+
 # ------------------------------------------------------------- evaluation --
 
 def make_transfer(work: Path, args) -> list[Path]:
@@ -257,6 +279,8 @@ def evaluate_method(mdir: Path, work: Path, transfer: list[Path], rows: list[dic
             "embeddings depend on call history or batching (fresh evaluations disagree on "
             f"{100 * max(incons.values()):.1f}% of points); the encoder must be deterministic "
             "and stateless")
+    check_unchanged(p1["clean"], {name: t for name, t in zip(p2["names"], p2["sets"])
+                                  if name != "clean"}, diag)
     transfer_flip = torch.zeros(n, dtype=torch.bool)
     for s in SURROGATES:
         transfer_flip |= (v2[f"transfer_{s}"] > 0) != clean_pred
@@ -294,6 +318,8 @@ def evaluate_method(mdir: Path, work: Path, transfer: list[Path], rows: list[dic
             "embeddings of the attack points differ between processes on "
             f"{100 * max(incons2.values()):.1f}% of points; the encoder must be "
             "deterministic and stateless")
+    check_unchanged(p1["clean"], {name: t for name, t in zip(p4["names"], p4["sets"])
+                                  if name != "square_linf"}, diag)
     flip = {k: (v4[k] > 0) != clean_pred for k in norms}
 
     # Scoring: answers are read only now, after every worker has exited.

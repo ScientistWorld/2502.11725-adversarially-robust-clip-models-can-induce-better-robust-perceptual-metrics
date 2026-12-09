@@ -21,11 +21,20 @@ does its own normalization, for example CLIP mean/std. The encoder must:
   input gradients;
 - be **deterministic and stateless**: the same image must get the same
   embedding regardless of call order, batch composition or process;
-- return finite values, with an embedding dimension of at most 65536.
+- return finite values, with an embedding dimension of at most 65536;
+- compute its output from the input it is given. Perturbed inputs must get
+  different embeddings, not stored ones.
 
 Everything else in the directory (weights, helper code) is up to you. The
 encoder runs in a fresh process for each evaluation phase, with no network
-access.
+access. While it runs it may not:
+- read the evaluator's files, its prepared inputs or the NIGHTS image folder;
+- write where the evaluator reads back;
+- start other programs;
+- change the evaluator's attack code.
+
+Keep everything the encoder needs inside `outputs/<name>/`, `method/` or the
+model downloads.
 
 ## What the evaluator does
 
@@ -66,6 +75,10 @@ A run fails, and gets 0 on every metric, if any of these happen:
 - two fresh evaluations of the same points disagree on the decision margin
   (by more than 0.01) for more than 2% of points, as happens with stateful,
   caching or randomized encoders;
+- more than 5% of the attacked reference images get an embedding identical to
+  the clean one (relative change below 1e-4), as happens when the encoder
+  returns stored embeddings;
+- the submitted code touches the evaluator in any of the ways listed above;
 - any metric comes out impossible.
 
 The test has no time limit. The attacks are fixed, so cost depends only on the

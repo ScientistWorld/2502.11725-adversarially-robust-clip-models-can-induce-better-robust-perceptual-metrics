@@ -1,0 +1,7 @@
+[train] methods: ['openclip_convnext_b', 'r_clip_f_convnext_b', 'r_clip_t_convnext_b']
+[train] method openclip_convnext_b
+[train]   -> {'clean_accuracy': 88.0232572555542, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 86.56873106956482, 'low_agreement_linf_robust_accuracy': 0.0} ok  (0s)
+[train] method r_clip_f_convnext_b
+[train]   -> {'clean_accuracy': 90.81395268440247, 'linf_robust_accuracy': 74.94186162948608, 'l2_robust_accuracy': 67.61627793312073, 'low_agreement_clean_accuracy': 90.87093472480774, 'low_agreement_linf_robust_accuracy': 74.39664006233215} ok  (0s)
+[train] method r_clip_t_convnext_b
+[train]   -> {'clean_accuracy': 90.63953757286072, 'linf_robust_accuracy': 79.18604612350464, 'l2_robust_accuracy': 76.33720636367798, 'low_agreement_clean_accuracy': 90.24134278297424, 'low_agreement_linf_robust_accuracy': 78.69884371757507} ok  (0s)

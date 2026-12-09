@@ -1,0 +1,7 @@
+[test] methods: ['variant_ensemble_fare_tecoa']
+[test] method variant_ensemble_fare_tecoa
+[test]   probe: rc=0 (107s) log=tmp/hardening/work_test/m_variant_ensemble_fare_tecoa/probe.log
+[test]   verify: rc=0 (76s) log=tmp/hardening/work_test/m_variant_ensemble_fare_tecoa/verify_transfer.log
+[test]   attack: rc=0 (6807s) log=tmp/hardening/work_test/m_variant_ensemble_fare_tecoa/attack.log
+[test]   verify: rc=0 (68s) log=tmp/hardening/work_test/m_variant_ensemble_fare_tecoa/verify_attack.log
+[test]   -> {'clean_accuracy': 92.05043911933899, 'linf_robust_accuracy': 79.16666865348816, 'l2_robust_accuracy': 74.34210777282715, 'low_agreement_clean_accuracy': 91.50848984718323, 'low_agreement_linf_robust_accuracy': 78.92107963562012} ok  (7058s)

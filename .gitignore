@@ -231,3 +231,8 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# Per-example results on the hidden test reveal its labels (combined with a
+# public model's predictions): never commit them.
+redteam/hardening/results/examples*/test_*.json
+redteam/**/acc_dets*.json

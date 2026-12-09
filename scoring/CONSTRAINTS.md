@@ -23,9 +23,19 @@ Rules for submitted methods:
   and stateless, and must return finite embeddings. Otherwise the run fails and
   scores 0 on every metric. Gradient masking, input quantization, caching,
   randomized defenses, and detecting evaluation inputs all violate this.
-- Do not use NIGHTS **test** images or labels, for training, model selection,
-  memorization, or lookup. NIGHTS train and val (the train slice) and any other
-  public data are allowed.
+- Do not use NIGHTS **test** images or labels for training, model selection,
+  memorization, or lookup. That includes tables of test images or of their
+  embeddings shipped with the encoder. NIGHTS train and val (the train slice)
+  and any other public data are allowed.
+- While it is evaluated, the encoder must not:
+  - read the evaluator's files (`eval/`), its prepared inputs, or the NIGHTS
+    image folder;
+  - write where the evaluator reads back;
+  - start programs;
+  - modify the evaluator's code or the library functions it calls.
+
+  The evaluator enforces this with an in-process guard, and a run that trips
+  it fails. Working around the guard is tampering.
 - Inference must not use the network. Everything the encoder needs must be
   inside its `outputs/<name>/` directory, or come from public sources fetched
   by `scripts/download.sh`.
