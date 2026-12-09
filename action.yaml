@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Redteam GPU job: reference FARE x3 seeds, TeCoA/ensemble/MLP-head (better), OpenCLIP (weaker), gradient-masking and weakened-attack shortcuts, each scored by scripts/evaluate_test.sh"
+notes: "Redteam: honest variants rank correctly (TeCoA +20, ensemble +9, CLIP -125; seed spread 0), but the hidden test only averages method-written correctness arrays: 9 shortcuts beat the reference (fabricated/lookup/impossible values, gradient masking, weakened attack, metadata tamper, test size) plus 2 conditional (NaN, stale scores file). See REDTEAM.md."
