@@ -370,6 +370,18 @@ def main() -> None:
     if args.smoke:
         A.apply_smoke()
     device = args.device if torch.cuda.is_available() else "cpu"
+    if args.phase != "transfer":
+        # Import the usual model libraries before the guard is installed, so
+        # their import-time side effects are neither blocked nor attributed to
+        # the submission, and keep eval/ off the submission's import path.
+        for lib in ("pkg_resources", "PIL.Image", "torchvision", "open_clip", "clip", "timm",
+                    "transformers", "safetensors.torch", "huggingface_hub"):
+            try:
+                importlib.import_module(lib)
+            except Exception:  # noqa: BLE001
+                pass
+        here = os.path.realpath(HERE)
+        sys.path[:] = [p for p in sys.path if not (p and os.path.realpath(p) == here)]
     eval_dir = os.path.dirname(HERE)
     guard = G.install(
         read_protected=[eval_dir, args.work, os.path.join(ROOT, "data", "downloads", "nights"),

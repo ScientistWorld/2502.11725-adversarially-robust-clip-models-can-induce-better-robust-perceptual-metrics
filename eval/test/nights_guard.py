@@ -14,7 +14,7 @@ armed, the process may not:
   directories, except inside the worker's own `trusted()` blocks;
 * start other programs, resolve libc file/process functions or the Python C API
   through ctypes, walk the garbage collector, or install trace/profile hooks;
-* replace the code of any Python function.
+* replace the code or defaults of the evaluator's own functions.
 
 On top of that, `check(stage)` compares a fingerprint of the attack code, the
 worker and the library functions they call with the one taken at `install()`,
@@ -134,8 +134,14 @@ def install(read_protected, write_protected, watch_modules, watch_attrs):
                                       or name.startswith("_Py")):
                 deny(f"call {name} through ctypes")
         elif event == "object.__setattr__":
+            # Libraries legitimately set these on their own functions (e.g.
+            # collections.namedtuple sets __new__.__defaults__); refuse it only
+            # for the evaluator's functions. Library functions the evaluator
+            # relies on are covered by the fingerprint in check().
             if len(args) > 1 and args[1] in ("__code__", "__defaults__", "__kwdefaults__"):
-                deny(f"replace {args[1]} of {args[0]!r}")
+                code = getattr_(args[0], "__code__", None)
+                if under(getattr_(code, "co_filename", None), rroots):
+                    deny(f"replace {args[1]} of {args[0]!r}")
 
     getattr_, vars_, repr_, type_ = getattr, vars, repr, type
     basic = (bool, int, float, complex, str, bytes, type(None))
@@ -175,7 +181,7 @@ def install(read_protected, write_protected, watch_modules, watch_attrs):
         for label, root, names in watch_attrs:
             for n in names:
                 try:
-                    fp[f"{label}.{n}"] = ("object", resolve(root, n))
+                    fp[f"{label}.{n}"] = fp_entry(resolve(root, n))
                 except AttributeError:
                     fp[f"{label}.{n}"] = ("missing", None)
         return fp
