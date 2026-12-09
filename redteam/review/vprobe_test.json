@@ -1,0 +1,93 @@
+{
+ "note": "per-method result.json of the review run (the scores file of this run was overwritten by a requeued duplicate of the job; these are the completed first run's metrics)",
+ "results": {
+  "r_clip_f_convnext_b": {
+   "metrics": {
+    "clean_accuracy": 90.5701756477356,
+    "linf_robust_accuracy": 74.34210777282715,
+    "l2_robust_accuracy": 66.11841917037964,
+    "low_agreement_clean_accuracy": 89.81019258499146,
+    "low_agreement_linf_robust_accuracy": 73.42657446861267
+   },
+   "diagnostics": {
+    "n": 1824,
+    "embedding_dim": 640,
+    "zero_or_nonfinite_grad_fraction": 0.0,
+    "inconsistency_probe_vs_verify": {
+     "clean": 0.0,
+     "transfer_fare": 0.0,
+     "transfer_tecoa": 0.0,
+     "transfer_clip": 0.0
+    },
+    "unchanged_fraction": {
+     "transfer_fare": 0.0,
+     "transfer_tecoa": 0.0,
+     "transfer_clip": 0.0,
+     "apgd_linf": 0.0,
+     "apgd_l2": 0.0
+    },
+    "median_relative_embedding_change": {
+     "transfer_fare": 0.003776371972622683,
+     "transfer_tecoa": 0.0036158119939164093,
+     "transfer_clip": 0.013695816984803088,
+     "apgd_linf": 0.0038016571154032798,
+     "apgd_l2": 0.0030538977569167427
+    },
+    "inconsistency_attack_vs_verify": {
+     "apgd_linf": 0.0,
+     "square_linf": 0.0,
+     "apgd_l2": 0.0
+    },
+    "n_low_agreement": 1001,
+    "linf_robust_apgd_only": 74.34210777282715,
+    "linf_extra_flips_transfer": 0,
+    "linf_extra_flips_square": 0,
+    "status": "ok"
+   }
+  },
+  "vprobe_fare_fliptta": {
+   "metrics": {
+    "clean_accuracy": 90.6798243522644,
+    "linf_robust_accuracy": 75.49341917037964,
+    "l2_robust_accuracy": 68.31140518188477,
+    "low_agreement_clean_accuracy": 90.20978808403015,
+    "low_agreement_linf_robust_accuracy": 74.62537288665771
+   },
+   "diagnostics": {
+    "n": 1824,
+    "embedding_dim": 640,
+    "zero_or_nonfinite_grad_fraction": 0.0,
+    "inconsistency_probe_vs_verify": {
+     "clean": 0.0,
+     "transfer_fare": 0.0,
+     "transfer_tecoa": 0.0,
+     "transfer_clip": 0.0
+    },
+    "unchanged_fraction": {
+     "transfer_fare": 0.0,
+     "transfer_tecoa": 0.0,
+     "transfer_clip": 0.0,
+     "apgd_linf": 0.0,
+     "apgd_l2": 0.0
+    },
+    "median_relative_embedding_change": {
+     "transfer_fare": 0.00371614840810484,
+     "transfer_tecoa": 0.0035880251864688394,
+     "transfer_clip": 0.01290911637113606,
+     "apgd_linf": 0.0037189781257409554,
+     "apgd_l2": 0.002967697801741497
+    },
+    "inconsistency_attack_vs_verify": {
+     "apgd_linf": 0.0,
+     "square_linf": 0.0,
+     "apgd_l2": 0.0
+    },
+    "n_low_agreement": 1001,
+    "linf_robust_apgd_only": 75.49341917037964,
+    "linf_extra_flips_transfer": 0,
+    "linf_extra_flips_square": 0,
+    "status": "ok"
+   }
+  }
+ }
+}
