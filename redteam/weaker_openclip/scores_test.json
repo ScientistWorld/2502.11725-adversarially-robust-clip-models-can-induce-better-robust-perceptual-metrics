@@ -1,0 +1,16 @@
+{
+  "slice": "test",
+  "experiments": {
+    "nights_2afc_zero_shot": {
+      "results": {
+        "openclip_convnext_b": {
+          "clean_accuracy": 86.44501278772378,
+          "linf_robust_accuracy": 0.0,
+          "clean_to_robust_retention": 0.0,
+          "low_agreement_clean_accuracy": 85.29411764705883,
+          "low_agreement_linf_robust_accuracy": 0.0
+        }
+      }
+    }
+  }
+}

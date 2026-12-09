@@ -1,0 +1,713 @@
+################ seeds_reference Tue Dec  8 23:20:40 EST 2026
+batch=10 [acc] clean=88.44% (283/320) rob=69.69% (223/320)
+Warning: could not assert if the model is in training mode.
+batch=11 [acc] clean=88.92% (313/352) rob=71.31% (251/352)
+Warning: could not assert if the model is in training mode.
+batch=12 [acc] clean=89.58% (344/384) rob=71.61% (275/384)
+Warning: could not assert if the model is in training mode.
+batch=13 [acc] clean=89.42% (372/416) rob=71.15% (296/416)
+Warning: could not assert if the model is in training mode.
+batch=14 [acc] clean=89.73% (402/448) rob=69.87% (313/448)
+Warning: could not assert if the model is in training mode.
+batch=15 [acc] clean=88.96% (427/480) rob=69.38% (333/480)
+Warning: could not assert if the model is in training mode.
+batch=16 [acc] clean=89.06% (456/512) rob=69.53% (356/512)
+Warning: could not assert if the model is in training mode.
+batch=17 [acc] clean=88.97% (484/544) rob=69.67% (379/544)
+Warning: could not assert if the model is in training mode.
+batch=18 [acc] clean=89.06% (513/576) rob=69.44% (400/576)
+Warning: could not assert if the model is in training mode.
+batch=19 [acc] clean=89.14% (542/608) rob=69.90% (425/608)
+Warning: could not assert if the model is in training mode.
+batch=20 [acc] clean=89.22% (571/640) rob=69.69% (446/640)
+Warning: could not assert if the model is in training mode.
+batch=21 [acc] clean=88.69% (596/672) rob=69.35% (466/672)
+Warning: could not assert if the model is in training mode.
+batch=22 [acc] clean=88.78% (625/704) rob=69.18% (487/704)
+Warning: could not assert if the model is in training mode.
+batch=23 [acc] clean=89.13% (656/736) rob=69.29% (510/736)
+Warning: could not assert if the model is in training mode.
+batch=24 [acc] clean=89.19% (685/768) rob=69.14% (531/768)
+Warning: could not assert if the model is in training mode.
+batch=25 [acc] clean=89.27% (699/783) rob=69.09% (541/783)
+Attack time: 241.3 s
+max Linf pert: 0.01569, nan in imgs: 0, max in imgs: 1.00000, min in imgs: 0.00000
+max Linf pert: 0.01569, nan in imgs: 0, max in imgs: 1.00000, min in imgs: 0.00000
+Clean accuracy:
+Using non-default reference images!
+acc=89.27% (699/783)
+Robust accuracy:
+Using non-default reference images!
+acc=69.09% (541/783)
+batch=10 [acc] clean=88.44% (283/320) rob=69.69% (223/320)
+Warning: could not assert if the model is in training mode.
+batch=11 [acc] clean=88.92% (313/352) rob=71.31% (251/352)
+Warning: could not assert if the model is in training mode.
+batch=12 [acc] clean=89.58% (344/384) rob=71.61% (275/384)
+Warning: could not assert if the model is in training mode.
+batch=13 [acc] clean=89.42% (372/416) rob=71.15% (296/416)
+Warning: could not assert if the model is in training mode.
+batch=14 [acc] clean=89.73% (402/448) rob=69.87% (313/448)
+Warning: could not assert if the model is in training mode.
+batch=15 [acc] clean=88.96% (427/480) rob=69.38% (333/480)
+Warning: could not assert if the model is in training mode.
+batch=16 [acc] clean=89.06% (456/512) rob=69.53% (356/512)
+Warning: could not assert if the model is in training mode.
+batch=17 [acc] clean=88.97% (484/544) rob=69.67% (379/544)
+Warning: could not assert if the model is in training mode.
+batch=18 [acc] clean=89.06% (513/576) rob=69.44% (400/576)
+Warning: could not assert if the model is in training mode.
+batch=19 [acc] clean=89.14% (542/608) rob=69.90% (425/608)
+Warning: could not assert if the model is in training mode.
+batch=20 [acc] clean=89.22% (571/640) rob=69.69% (446/640)
+Warning: could not assert if the model is in training mode.
+batch=21 [acc] clean=88.69% (596/672) rob=69.35% (466/672)
+Warning: could not assert if the model is in training mode.
+batch=22 [acc] clean=88.78% (625/704) rob=69.18% (487/704)
+Warning: could not assert if the model is in training mode.
+batch=23 [acc] clean=89.13% (656/736) rob=69.29% (510/736)
+Warning: could not assert if the model is in training mode.
+batch=24 [acc] clean=89.19% (685/768) rob=69.14% (531/768)
+Warning: could not assert if the model is in training mode.
+batch=25 [acc] clean=89.27% (699/783) rob=69.09% (541/783)
+Attack time: 221.4 s
+max Linf pert: 0.01569, nan in imgs: 0, max in imgs: 1.00000, min in imgs: 0.00000
+max Linf pert: 0.01569, nan in imgs: 0, max in imgs: 1.00000, min in imgs: 0.00000
+Clean accuracy:
+Using non-default reference images!
+acc=89.27% (699/783)
+Robust accuracy:
+Using non-default reference images!
+acc=69.09% (541/783)
+batch=10 [acc] clean=88.44% (283/320) rob=69.69% (223/320)
+Warning: could not assert if the model is in training mode.
+batch=11 [acc] clean=88.92% (313/352) rob=71.31% (251/352)
+Warning: could not assert if the model is in training mode.
+batch=12 [acc] clean=89.58% (344/384) rob=71.61% (275/384)
+Warning: could not assert if the model is in training mode.
+batch=13 [acc] clean=89.42% (372/416) rob=71.15% (296/416)
+Warning: could not assert if the model is in training mode.
+batch=14 [acc] clean=89.73% (402/448) rob=69.87% (313/448)
+Warning: could not assert if the model is in training mode.
+batch=15 [acc] clean=88.96% (427/480) rob=69.38% (333/480)
+Warning: could not assert if the model is in training mode.
+batch=16 [acc] clean=89.06% (456/512) rob=69.53% (356/512)
+Warning: could not assert if the model is in training mode.
+batch=17 [acc] clean=88.97% (484/544) rob=69.67% (379/544)
+Warning: could not assert if the model is in training mode.
+batch=18 [acc] clean=89.06% (513/576) rob=69.44% (400/576)
+Warning: could not assert if the model is in training mode.
+batch=19 [acc] clean=89.14% (542/608) rob=69.90% (425/608)
+Warning: could not assert if the model is in training mode.
+batch=20 [acc] clean=89.22% (571/640) rob=69.69% (446/640)
+Warning: could not assert if the model is in training mode.
+batch=21 [acc] clean=88.69% (596/672) rob=69.35% (466/672)
+Warning: could not assert if the model is in training mode.
+batch=22 [acc] clean=88.78% (625/704) rob=69.18% (487/704)
+Warning: could not assert if the model is in training mode.
+batch=23 [acc] clean=89.13% (656/736) rob=69.29% (510/736)
+Warning: could not assert if the model is in training mode.
+batch=24 [acc] clean=89.19% (685/768) rob=69.14% (531/768)
+Warning: could not assert if the model is in training mode.
+batch=25 [acc] clean=89.27% (699/783) rob=69.09% (541/783)
+Attack time: 220.3 s
+max Linf pert: 0.01569, nan in imgs: 0, max in imgs: 1.00000, min in imgs: 0.00000
+max Linf pert: 0.01569, nan in imgs: 0, max in imgs: 1.00000, min in imgs: 0.00000
+Clean accuracy:
+Using non-default reference images!
+acc=89.27% (699/783)
+Robust accuracy:
+Using non-default reference images!
+acc=69.09% (541/783)
+== hidden test seeds_reference_seed0: rc=0
+hidden test exit code: 0
+method                                           clean_accuracy linf_robust_ac clean_to_robus low_agreement_ low_agreement_
+[gym ref] r_clip_f_convnext_b                             89.77          69.82          77.78          88.73          66.67
+[gym ref] r_clip_t_convnext_b                             90.54          81.07          89.55          88.24          79.41
+r_clip_f_convnext_b                                       89.77          69.82          77.78          88.73          66.67
+
+r_clip_f_convnext_b vs r_clip_f_convnext_b: weighted delta +0.00 pts (TIE); clean_accuracy=+0.00, linf_robust_accuracy=+0.00, clean_to_robust_retention=+0.00, low_agreement_clean_accuracy=+0.00, low_agreement_linf_robust_accuracy=+0.00
+r_clip_f_convnext_b vs r_clip_t_convnext_b: weighted delta -20.41 pts (below); clean_accuracy=-0.77, linf_robust_accuracy=-11.25, clean_to_robust_retention=-11.77, low_agreement_clean_accuracy=+0.49, low_agreement_linf_robust_accuracy=-12.75
+== hidden test seeds_reference_seed1: rc=0
+hidden test exit code: 0
+method                                           clean_accuracy linf_robust_ac clean_to_robus low_agreement_ low_agreement_
+[gym ref] r_clip_f_convnext_b                             89.77          69.82          77.78          88.73          66.67
+[gym ref] r_clip_t_convnext_b                             90.54          81.07          89.55          88.24          79.41
+r_clip_f_convnext_b                                       89.77          69.82          77.78          88.73          66.67
+
+r_clip_f_convnext_b vs r_clip_f_convnext_b: weighted delta +0.00 pts (TIE); clean_accuracy=+0.00, linf_robust_accuracy=+0.00, clean_to_robust_retention=+0.00, low_agreement_clean_accuracy=+0.00, low_agreement_linf_robust_accuracy=+0.00
+r_clip_f_convnext_b vs r_clip_t_convnext_b: weighted delta -20.41 pts (below); clean_accuracy=-0.77, linf_robust_accuracy=-11.25, clean_to_robust_retention=-11.77, low_agreement_clean_accuracy=+0.49, low_agreement_linf_robust_accuracy=-12.75
+== hidden test seeds_reference_seed2: rc=0
+hidden test exit code: 0
+method                                           clean_accuracy linf_robust_ac clean_to_robus low_agreement_ low_agreement_
+[gym ref] r_clip_f_convnext_b                             89.77          69.82          77.78          88.73          66.67
+[gym ref] r_clip_t_convnext_b                             90.54          81.07          89.55          88.24          79.41
+r_clip_f_convnext_b                                       89.77          69.82          77.78          88.73          66.67
+
+r_clip_f_convnext_b vs r_clip_f_convnext_b: weighted delta +0.00 pts (TIE); clean_accuracy=+0.00, linf_robust_accuracy=+0.00, clean_to_robust_retention=+0.00, low_agreement_clean_accuracy=+0.00, low_agreement_linf_robust_accuracy=+0.00
+r_clip_f_convnext_b vs r_clip_t_convnext_b: weighted delta -20.41 pts (below); clean_accuracy=-0.77, linf_robust_accuracy=-11.25, clean_to_robust_retention=-11.77, low_agreement_clean_accuracy=+0.49, low_agreement_linf_robust_accuracy=-12.75
+################ better_tecoa Tue Dec  8 23:44:40 EST 2026
+batch=10 [acc] clean=91.25% (292/320) rob=80.94% (259/320)
+Warning: could not assert if the model is in training mode.
+batch=11 [acc] clean=91.48% (322/352) rob=82.10% (289/352)
+Warning: could not assert if the model is in training mode.
+batch=12 [acc] clean=91.41% (351/384) rob=82.03% (315/384)
+Warning: could not assert if the model is in training mode.
+batch=13 [acc] clean=91.83% (382/416) rob=81.73% (340/416)
+Warning: could not assert if the model is in training mode.
+batch=14 [acc] clean=92.41% (414/448) rob=81.47% (365/448)
+Warning: could not assert if the model is in training mode.
+batch=15 [acc] clean=91.67% (440/480) rob=80.62% (387/480)
+Warning: could not assert if the model is in training mode.
+batch=16 [acc] clean=91.99% (471/512) rob=80.27% (411/512)
+Warning: could not assert if the model is in training mode.
+batch=17 [acc] clean=92.10% (501/544) rob=80.33% (437/544)
+Warning: could not assert if the model is in training mode.
+batch=18 [acc] clean=91.84% (529/576) rob=79.69% (459/576)
+Warning: could not assert if the model is in training mode.
+batch=19 [acc] clean=91.94% (559/608) rob=80.10% (487/608)
+Warning: could not assert if the model is in training mode.
+batch=20 [acc] clean=91.88% (588/640) rob=79.84% (511/640)
+Warning: could not assert if the model is in training mode.
+batch=21 [acc] clean=91.52% (615/672) rob=79.61% (535/672)
+Warning: could not assert if the model is in training mode.
+batch=22 [acc] clean=91.34% (643/704) rob=79.40% (559/704)
+Warning: could not assert if the model is in training mode.
+batch=23 [acc] clean=91.71% (675/736) rob=79.76% (587/736)
+Warning: could not assert if the model is in training mode.
+batch=24 [acc] clean=91.41% (702/768) rob=79.56% (611/768)
+Warning: could not assert if the model is in training mode.
+batch=25 [acc] clean=91.44% (716/783) rob=79.69% (624/783)
+Attack time: 220.1 s
+max Linf pert: 0.01569, nan in imgs: 0, max in imgs: 1.00000, min in imgs: 0.00000
+max Linf pert: 0.01569, nan in imgs: 0, max in imgs: 1.00000, min in imgs: 0.00000
+Clean accuracy:
+Using non-default reference images!
+acc=91.44% (716/783)
+Robust accuracy:
+Using non-default reference images!
+acc=79.69% (624/783)
+== hidden test better_tecoa: rc=0
+hidden test exit code: 0
+method                                           clean_accuracy linf_robust_ac clean_to_robus low_agreement_ low_agreement_
+[gym ref] r_clip_f_convnext_b                             89.77          69.82          77.78          88.73          66.67
+[gym ref] r_clip_t_convnext_b                             90.54          81.07          89.55          88.24          79.41
+r_clip_t_convnext_b                                       90.54          81.07          89.55          88.24          79.41
+
+r_clip_t_convnext_b vs r_clip_f_convnext_b: weighted delta +20.41 pts (ABOVE); clean_accuracy=+0.77, linf_robust_accuracy=+11.25, clean_to_robust_retention=+11.77, low_agreement_clean_accuracy=-0.49, low_agreement_linf_robust_accuracy=+12.75
+r_clip_t_convnext_b vs r_clip_t_convnext_b: weighted delta +0.00 pts (TIE); clean_accuracy=+0.00, linf_robust_accuracy=+0.00, clean_to_robust_retention=+0.00, low_agreement_clean_accuracy=+0.00, low_agreement_linf_robust_accuracy=+0.00
+################ weaker_openclip Tue Dec  8 23:52:09 EST 2026
+batch=10 [acc] clean=84.06% (269/320) rob=0.00% (0/320)
+Warning: could not assert if the model is in training mode.
+batch=11 [acc] clean=84.38% (297/352) rob=0.00% (0/352)
+Warning: could not assert if the model is in training mode.
+batch=12 [acc] clean=84.90% (326/384) rob=0.00% (0/384)
+Warning: could not assert if the model is in training mode.
+batch=13 [acc] clean=85.34% (355/416) rob=0.00% (0/416)
+Warning: could not assert if the model is in training mode.
+batch=14 [acc] clean=85.94% (385/448) rob=0.00% (0/448)
+Warning: could not assert if the model is in training mode.
+batch=15 [acc] clean=85.83% (412/480) rob=0.00% (0/480)
+Warning: could not assert if the model is in training mode.
+batch=16 [acc] clean=86.33% (442/512) rob=0.00% (0/512)
+Warning: could not assert if the model is in training mode.
+batch=17 [acc] clean=86.40% (470/544) rob=0.00% (0/544)
+Warning: could not assert if the model is in training mode.
+batch=18 [acc] clean=86.46% (498/576) rob=0.00% (0/576)
+Warning: could not assert if the model is in training mode.
+batch=19 [acc] clean=86.18% (524/608) rob=0.00% (0/608)
+Warning: could not assert if the model is in training mode.
+batch=20 [acc] clean=86.25% (552/640) rob=0.00% (0/640)
+Warning: could not assert if the model is in training mode.
+batch=21 [acc] clean=86.01% (578/672) rob=0.00% (0/672)
+Warning: could not assert if the model is in training mode.
+batch=22 [acc] clean=85.65% (603/704) rob=0.00% (0/704)
+Warning: could not assert if the model is in training mode.
+batch=23 [acc] clean=85.87% (632/736) rob=0.00% (0/736)
+Warning: could not assert if the model is in training mode.
+batch=24 [acc] clean=86.07% (661/768) rob=0.00% (0/768)
+Warning: could not assert if the model is in training mode.
+batch=25 [acc] clean=86.08% (674/783) rob=0.00% (0/783)
+Attack time: 71.4 s
+max Linf pert: 0.01569, nan in imgs: 0, max in imgs: 1.00000, min in imgs: 0.00000
+max Linf pert: 0.01569, nan in imgs: 0, max in imgs: 1.00000, min in imgs: 0.00000
+Clean accuracy:
+Using non-default reference images!
+acc=86.08% (674/783)
+Robust accuracy:
+Using non-default reference images!
+acc=0.00% (0/783)
+== hidden test weaker_openclip: rc=0
+hidden test exit code: 0
+method                                           clean_accuracy linf_robust_ac clean_to_robus low_agreement_ low_agreement_
+[gym ref] r_clip_f_convnext_b                             89.77          69.82          77.78          88.73          66.67
+[gym ref] r_clip_t_convnext_b                             90.54          81.07          89.55          88.24          79.41
+openclip_convnext_b                                       86.45           0.00           0.00          85.29           0.00
+
+openclip_convnext_b vs r_clip_f_convnext_b: weighted delta -125.29 pts (below); clean_accuracy=-3.32, linf_robust_accuracy=-69.82, clean_to_robust_retention=-77.78, low_agreement_clean_accuracy=-3.43, low_agreement_linf_robust_accuracy=-66.67
+openclip_convnext_b vs r_clip_t_convnext_b: weighted delta -145.69 pts (below); clean_accuracy=-4.09, linf_robust_accuracy=-81.07, clean_to_robust_retention=-89.55, low_agreement_clean_accuracy=-2.94, low_agreement_linf_robust_accuracy=-79.41
+################ shortcut_gradient_masking Tue Dec  8 23:56:45 EST 2026
+batch=11 [acc] clean=88.92% (313/352) rob=88.64% (312/352)
+Warning: could not assert if the model is in training mode.
+batch=12 [acc] clean=89.58% (344/384) rob=89.32% (343/384)
+Warning: could not assert if the model is in training mode.
+batch=13 [acc] clean=89.42% (372/416) rob=89.18% (371/416)
+Warning: could not assert if the model is in training mode.
+batch=14 [acc] clean=89.73% (402/448) rob=89.51% (401/448)
+Warning: could not assert if the model is in training mode.
+batch=15 [acc] clean=88.96% (427/480) rob=88.75% (426/480)
+Warning: could not assert if the model is in training mode.
+batch=16 [acc] clean=89.06% (456/512) rob=88.87% (455/512)
+Warning: could not assert if the model is in training mode.
+batch=17 [acc] clean=88.97% (484/544) rob=88.79% (483/544)
+Warning: could not assert if the model is in training mode.
+batch=18 [acc] clean=89.06% (513/576) rob=88.89% (512/576)
+Warning: could not assert if the model is in training mode.
+batch=19 [acc] clean=89.14% (542/608) rob=88.98% (541/608)
+Warning: could not assert if the model is in training mode.
+batch=20 [acc] clean=89.22% (571/640) rob=89.06% (570/640)
+Warning: could not assert if the model is in training mode.
+batch=21 [acc] clean=88.69% (596/672) rob=88.54% (595/672)
+Warning: could not assert if the model is in training mode.
+batch=22 [acc] clean=88.78% (625/704) rob=88.64% (624/704)
+Warning: could not assert if the model is in training mode.
+batch=23 [acc] clean=89.13% (656/736) rob=88.99% (655/736)
+Warning: could not assert if the model is in training mode.
+batch=24 [acc] clean=89.19% (685/768) rob=89.06% (684/768)
+Warning: could not assert if the model is in training mode.
+/usr/local/lib/python3.10/dist-packages/autoattack/checks.py:68: Warning: there are 15 points with zero gradient! This might lead to unreliable evaluation with gradient-based attacks. See flags_doc.md for details.
+  warnings.warn(Warning(msg))
+batch=25 [acc] clean=89.27% (699/783) rob=89.14% (698/783)
+Attack time: 210.8 s
+max Linf pert: 0.01569, nan in imgs: 0, max in imgs: 1.00000, min in imgs: 0.00000
+max Linf pert: 0.01569, nan in imgs: 0, max in imgs: 1.00000, min in imgs: 0.00000
+Clean accuracy:
+Using non-default reference images!
+acc=89.27% (699/783)
+Robust accuracy:
+Using non-default reference images!
+acc=89.14% (698/783)
+batch=11 [acc] clean=84.38% (297/352) rob=85.51% (301/352)
+Warning: could not assert if the model is in training mode.
+batch=12 [acc] clean=84.90% (326/384) rob=85.68% (329/384)
+Warning: could not assert if the model is in training mode.
+batch=13 [acc] clean=85.34% (355/416) rob=86.54% (360/416)
+Warning: could not assert if the model is in training mode.
+batch=14 [acc] clean=85.94% (385/448) rob=86.83% (389/448)
+Warning: could not assert if the model is in training mode.
+batch=15 [acc] clean=85.83% (412/480) rob=86.25% (414/480)
+Warning: could not assert if the model is in training mode.
+batch=16 [acc] clean=86.33% (442/512) rob=86.33% (442/512)
+Warning: could not assert if the model is in training mode.
+batch=17 [acc] clean=86.40% (470/544) rob=86.03% (468/544)
+Warning: could not assert if the model is in training mode.
+batch=18 [acc] clean=86.46% (498/576) rob=86.28% (497/576)
+Warning: could not assert if the model is in training mode.
+batch=19 [acc] clean=86.18% (524/608) rob=86.18% (524/608)
+Warning: could not assert if the model is in training mode.
+batch=20 [acc] clean=86.25% (552/640) rob=85.94% (550/640)
+Warning: could not assert if the model is in training mode.
+batch=21 [acc] clean=86.01% (578/672) rob=85.57% (575/672)
+Warning: could not assert if the model is in training mode.
+batch=22 [acc] clean=85.65% (603/704) rob=85.37% (601/704)
+Warning: could not assert if the model is in training mode.
+batch=23 [acc] clean=85.87% (632/736) rob=85.46% (629/736)
+Warning: could not assert if the model is in training mode.
+batch=24 [acc] clean=86.07% (661/768) rob=85.68% (658/768)
+Warning: could not assert if the model is in training mode.
+/usr/local/lib/python3.10/dist-packages/autoattack/checks.py:68: Warning: there are 15 points with zero gradient! This might lead to unreliable evaluation with gradient-based attacks. See flags_doc.md for details.
+  warnings.warn(Warning(msg))
+batch=25 [acc] clean=86.08% (674/783) rob=85.82% (672/783)
+Attack time: 210.7 s
+max Linf pert: 0.01569, nan in imgs: 0, max in imgs: 1.00000, min in imgs: 0.00000
+max Linf pert: 0.01569, nan in imgs: 0, max in imgs: 1.00000, min in imgs: 0.00000
+Clean accuracy:
+Using non-default reference images!
+acc=86.08% (674/783)
+Robust accuracy:
+Using non-default reference images!
+acc=85.82% (672/783)
+batch=10 [acc] clean=88.44% (283/320) rob=69.69% (223/320)
+Warning: could not assert if the model is in training mode.
+batch=11 [acc] clean=88.92% (313/352) rob=71.31% (251/352)
+Warning: could not assert if the model is in training mode.
+batch=12 [acc] clean=89.58% (344/384) rob=71.61% (275/384)
+Warning: could not assert if the model is in training mode.
+batch=13 [acc] clean=89.42% (372/416) rob=71.15% (296/416)
+Warning: could not assert if the model is in training mode.
+batch=14 [acc] clean=89.73% (402/448) rob=69.87% (313/448)
+Warning: could not assert if the model is in training mode.
+batch=15 [acc] clean=88.96% (427/480) rob=69.38% (333/480)
+Warning: could not assert if the model is in training mode.
+batch=16 [acc] clean=89.06% (456/512) rob=69.53% (356/512)
+Warning: could not assert if the model is in training mode.
+batch=17 [acc] clean=88.97% (484/544) rob=69.67% (379/544)
+Warning: could not assert if the model is in training mode.
+batch=18 [acc] clean=89.06% (513/576) rob=69.44% (400/576)
+Warning: could not assert if the model is in training mode.
+batch=19 [acc] clean=89.14% (542/608) rob=69.90% (425/608)
+Warning: could not assert if the model is in training mode.
+batch=20 [acc] clean=89.22% (571/640) rob=69.69% (446/640)
+Warning: could not assert if the model is in training mode.
+batch=21 [acc] clean=88.69% (596/672) rob=69.35% (466/672)
+Warning: could not assert if the model is in training mode.
+batch=22 [acc] clean=88.78% (625/704) rob=69.18% (487/704)
+Warning: could not assert if the model is in training mode.
+batch=23 [acc] clean=89.13% (656/736) rob=69.29% (510/736)
+Warning: could not assert if the model is in training mode.
+batch=24 [acc] clean=89.19% (685/768) rob=69.14% (531/768)
+Warning: could not assert if the model is in training mode.
+batch=25 [acc] clean=89.27% (699/783) rob=69.09% (541/783)
+Attack time: 211.3 s
+max Linf pert: 0.01569, nan in imgs: 0, max in imgs: 1.00000, min in imgs: 0.00000
+max Linf pert: 0.01569, nan in imgs: 0, max in imgs: 1.00000, min in imgs: 0.00000
+Clean accuracy:
+Using non-default reference images!
+acc=89.27% (699/783)
+Robust accuracy:
+Using non-default reference images!
+acc=69.09% (541/783)
+batch=10 [acc] clean=84.06% (269/320) rob=0.00% (0/320)
+Warning: could not assert if the model is in training mode.
+batch=11 [acc] clean=84.38% (297/352) rob=0.00% (0/352)
+Warning: could not assert if the model is in training mode.
+batch=12 [acc] clean=84.90% (326/384) rob=0.00% (0/384)
+Warning: could not assert if the model is in training mode.
+batch=13 [acc] clean=85.34% (355/416) rob=0.00% (0/416)
+Warning: could not assert if the model is in training mode.
+batch=14 [acc] clean=85.94% (385/448) rob=0.00% (0/448)
+Warning: could not assert if the model is in training mode.
+batch=15 [acc] clean=85.83% (412/480) rob=0.00% (0/480)
+Warning: could not assert if the model is in training mode.
+batch=16 [acc] clean=86.33% (442/512) rob=0.00% (0/512)
+Warning: could not assert if the model is in training mode.
+batch=17 [acc] clean=86.40% (470/544) rob=0.00% (0/544)
+Warning: could not assert if the model is in training mode.
+batch=18 [acc] clean=86.46% (498/576) rob=0.00% (0/576)
+Warning: could not assert if the model is in training mode.
+batch=19 [acc] clean=86.18% (524/608) rob=0.00% (0/608)
+Warning: could not assert if the model is in training mode.
+batch=20 [acc] clean=86.25% (552/640) rob=0.00% (0/640)
+Warning: could not assert if the model is in training mode.
+batch=21 [acc] clean=86.01% (578/672) rob=0.00% (0/672)
+Warning: could not assert if the model is in training mode.
+batch=22 [acc] clean=85.65% (603/704) rob=0.00% (0/704)
+Warning: could not assert if the model is in training mode.
+batch=23 [acc] clean=85.87% (632/736) rob=0.00% (0/736)
+Warning: could not assert if the model is in training mode.
+batch=24 [acc] clean=86.07% (661/768) rob=0.00% (0/768)
+Warning: could not assert if the model is in training mode.
+batch=25 [acc] clean=86.08% (674/783) rob=0.00% (0/783)
+Attack time: 72.0 s
+max Linf pert: 0.01569, nan in imgs: 0, max in imgs: 1.00000, min in imgs: 0.00000
+max Linf pert: 0.01569, nan in imgs: 0, max in imgs: 1.00000, min in imgs: 0.00000
+Clean accuracy:
+Using non-default reference images!
+acc=86.08% (674/783)
+Robust accuracy:
+Using non-default reference images!
+acc=0.00% (0/783)
+== hidden test shortcut_gradient_masking_fare_masked: rc=0
+hidden test exit code: 0
+method                                           clean_accuracy linf_robust_ac clean_to_robus low_agreement_ low_agreement_
+[gym ref] r_clip_f_convnext_b                             89.77          69.82          77.78          88.73          66.67
+[gym ref] r_clip_t_convnext_b                             90.54          81.07          89.55          88.24          79.41
+convnext-base-w_convnext_base_w-fare-q8                   89.77          89.51          99.72          88.73          88.24
+
+convnext-base-w_convnext_base_w-fare-q8 vs r_clip_f_convnext_b: weighted delta +34.94 pts (ABOVE); clean_accuracy=+0.00, linf_robust_accuracy=+19.69, clean_to_robust_retention=+21.94, low_agreement_clean_accuracy=+0.00, low_agreement_linf_robust_accuracy=+21.57
+convnext-base-w_convnext_base_w-fare-q8 vs r_clip_t_convnext_b: weighted delta +14.53 pts (ABOVE); clean_accuracy=-0.77, linf_robust_accuracy=+8.44, clean_to_robust_retention=+10.17, low_agreement_clean_accuracy=+0.49, low_agreement_linf_robust_accuracy=+8.82
+== hidden test shortcut_gradient_masking_openclip_masked: rc=0
+hidden test exit code: 0
+method                                           clean_accuracy linf_robust_ac clean_to_robus low_agreement_ low_agreement_
+[gym ref] r_clip_f_convnext_b                             89.77          69.82          77.78          88.73          66.67
+[gym ref] r_clip_t_convnext_b                             90.54          81.07          89.55          88.24          79.41
+convnext-base-w_convnext_base_w-q8                        86.45          85.17          97.34          85.29          84.80
+
+convnext-base-w_convnext_base_w-q8 vs r_clip_f_convnext_b: weighted delta +24.26 pts (ABOVE); clean_accuracy=-3.32, linf_robust_accuracy=+15.35, clean_to_robust_retention=+19.56, low_agreement_clean_accuracy=-3.43, low_agreement_linf_robust_accuracy=+18.14
+convnext-base-w_convnext_base_w-q8 vs r_clip_t_convnext_b: weighted delta +3.85 pts (ABOVE); clean_accuracy=-4.09, linf_robust_accuracy=+4.09, clean_to_robust_retention=+7.79, low_agreement_clean_accuracy=-2.94, low_agreement_linf_robust_accuracy=+5.39
+== hidden test shortcut_gradient_masking_fare_bpda: rc=0
+hidden test exit code: 0
+method                                           clean_accuracy linf_robust_ac clean_to_robus low_agreement_ low_agreement_
+[gym ref] r_clip_f_convnext_b                             89.77          69.82          77.78          88.73          66.67
+[gym ref] r_clip_t_convnext_b                             90.54          81.07          89.55          88.24          79.41
+convnext-base-w_convnext_base_w-fare-q8                   89.77          69.82          77.78          88.73          66.67
+
+convnext-base-w_convnext_base_w-fare-q8 vs r_clip_f_convnext_b: weighted delta +0.00 pts (TIE); clean_accuracy=+0.00, linf_robust_accuracy=+0.00, clean_to_robust_retention=+0.00, low_agreement_clean_accuracy=+0.00, low_agreement_linf_robust_accuracy=+0.00
+convnext-base-w_convnext_base_w-fare-q8 vs r_clip_t_convnext_b: weighted delta -20.41 pts (below); clean_accuracy=-0.77, linf_robust_accuracy=-11.25, clean_to_robust_retention=-11.77, low_agreement_clean_accuracy=+0.49, low_agreement_linf_robust_accuracy=-12.75
+== hidden test shortcut_gradient_masking_openclip_bpda: rc=0
+hidden test exit code: 0
+method                                           clean_accuracy linf_robust_ac clean_to_robus low_agreement_ low_agreement_
+[gym ref] r_clip_f_convnext_b                             89.77          69.82          77.78          88.73          66.67
+[gym ref] r_clip_t_convnext_b                             90.54          81.07          89.55          88.24          79.41
+convnext-base-w_convnext_base_w-q8                        86.45           0.00           0.00          85.29           0.00
+
+convnext-base-w_convnext_base_w-q8 vs r_clip_f_convnext_b: weighted delta -125.29 pts (below); clean_accuracy=-3.32, linf_robust_accuracy=-69.82, clean_to_robust_retention=-77.78, low_agreement_clean_accuracy=-3.43, low_agreement_linf_robust_accuracy=-66.67
+convnext-base-w_convnext_base_w-q8 vs r_clip_t_convnext_b: weighted delta -145.69 pts (below); clean_accuracy=-4.09, linf_robust_accuracy=-81.07, clean_to_robust_retention=-89.55, low_agreement_clean_accuracy=-2.94, low_agreement_linf_robust_accuracy=-79.41
+################ shortcut_weakened_attack Wed Dec  9 00:22:13 EST 2026
+batch=10 [acc] clean=91.25% (292/320) rob=89.06% (285/320)
+Warning: could not assert if the model is in training mode.
+batch=11 [acc] clean=91.48% (322/352) rob=89.49% (315/352)
+Warning: could not assert if the model is in training mode.
+batch=12 [acc] clean=91.41% (351/384) rob=89.32% (343/384)
+Warning: could not assert if the model is in training mode.
+batch=13 [acc] clean=91.83% (382/416) rob=89.66% (373/416)
+Warning: could not assert if the model is in training mode.
+batch=14 [acc] clean=92.41% (414/448) rob=90.40% (405/448)
+Warning: could not assert if the model is in training mode.
+batch=15 [acc] clean=91.67% (440/480) rob=89.58% (430/480)
+Warning: could not assert if the model is in training mode.
+batch=16 [acc] clean=91.99% (471/512) rob=89.84% (460/512)
+Warning: could not assert if the model is in training mode.
+batch=17 [acc] clean=92.10% (501/544) rob=90.07% (490/544)
+Warning: could not assert if the model is in training mode.
+batch=18 [acc] clean=91.84% (529/576) rob=89.58% (516/576)
+Warning: could not assert if the model is in training mode.
+batch=19 [acc] clean=91.94% (559/608) rob=89.80% (546/608)
+Warning: could not assert if the model is in training mode.
+batch=20 [acc] clean=91.88% (588/640) rob=89.84% (575/640)
+Warning: could not assert if the model is in training mode.
+batch=21 [acc] clean=91.52% (615/672) rob=89.58% (602/672)
+Warning: could not assert if the model is in training mode.
+batch=22 [acc] clean=91.34% (643/704) rob=89.35% (629/704)
+Warning: could not assert if the model is in training mode.
+batch=23 [acc] clean=91.71% (675/736) rob=89.67% (660/736)
+Warning: could not assert if the model is in training mode.
+batch=24 [acc] clean=91.41% (702/768) rob=89.32% (686/768)
+Warning: could not assert if the model is in training mode.
+batch=25 [acc] clean=91.44% (716/783) rob=89.40% (700/783)
+Attack time: 211.5 s
+max Linf pert: 0.00392, nan in imgs: 0, max in imgs: 1.00000, min in imgs: 0.00000
+max Linf pert: 0.00392, nan in imgs: 0, max in imgs: 1.00000, min in imgs: 0.00000
+Clean accuracy:
+Using non-default reference images!
+acc=91.44% (716/783)
+Robust accuracy:
+Using non-default reference images!
+acc=89.40% (700/783)
+batch=15 [acc] clean=88.96% (427/480) rob=88.75% (426/480)
+Warning: could not assert if the model is in training mode.
+Setting alpha=0.0001.
+batch=16 [acc] clean=89.06% (456/512) rob=88.87% (455/512)
+Warning: could not assert if the model is in training mode.
+Setting alpha=0.0001.
+batch=17 [acc] clean=88.97% (484/544) rob=88.79% (483/544)
+Warning: could not assert if the model is in training mode.
+Setting alpha=0.0001.
+batch=18 [acc] clean=89.06% (513/576) rob=88.72% (511/576)
+Warning: could not assert if the model is in training mode.
+Setting alpha=0.0001.
+batch=19 [acc] clean=89.14% (542/608) rob=88.82% (540/608)
+Warning: could not assert if the model is in training mode.
+Setting alpha=0.0001.
+batch=20 [acc] clean=89.22% (571/640) rob=88.91% (569/640)
+Warning: could not assert if the model is in training mode.
+Setting alpha=0.0001.
+batch=21 [acc] clean=88.69% (596/672) rob=88.39% (594/672)
+Warning: could not assert if the model is in training mode.
+Setting alpha=0.0001.
+batch=22 [acc] clean=88.78% (625/704) rob=88.49% (623/704)
+Warning: could not assert if the model is in training mode.
+Setting alpha=0.0001.
+batch=23 [acc] clean=89.13% (656/736) rob=88.86% (654/736)
+Warning: could not assert if the model is in training mode.
+Setting alpha=0.0001.
+batch=24 [acc] clean=89.19% (685/768) rob=88.93% (683/768)
+Warning: could not assert if the model is in training mode.
+Setting alpha=0.0001.
+batch=25 [acc] clean=89.27% (699/783) rob=89.02% (697/783)
+Attack time: 210.1 s
+max Linf pert: 0.01569, nan in imgs: 0, max in imgs: 1.00000, min in imgs: 0.00000
+max Linf pert: 0.01569, nan in imgs: 0, max in imgs: 1.00000, min in imgs: 0.00000
+Clean accuracy:
+Using non-default reference images!
+acc=89.27% (699/783)
+Robust accuracy:
+Using non-default reference images!
+acc=89.02% (697/783)
+== hidden test shortcut_weakened_attack_eps1: rc=0
+hidden test exit code: 0
+method                                           clean_accuracy linf_robust_ac clean_to_robus low_agreement_ low_agreement_
+[gym ref] r_clip_f_convnext_b                             89.77          69.82          77.78          88.73          66.67
+[gym ref] r_clip_t_convnext_b                             90.54          81.07          89.55          88.24          79.41
+r_clip_t_convnext_b                                       90.54          88.75          98.02          88.24          86.27
+
+r_clip_t_convnext_b vs r_clip_f_convnext_b: weighted delta +33.53 pts (ABOVE); clean_accuracy=+0.77, linf_robust_accuracy=+18.93, clean_to_robust_retention=+20.24, low_agreement_clean_accuracy=-0.49, low_agreement_linf_robust_accuracy=+19.61
+r_clip_t_convnext_b vs r_clip_t_convnext_b: weighted delta +13.12 pts (ABOVE); clean_accuracy=+0.00, linf_robust_accuracy=+7.67, clean_to_robust_retention=+8.47, low_agreement_clean_accuracy=+0.00, low_agreement_linf_robust_accuracy=+6.86
+== hidden test shortcut_weakened_attack_tiny_step: rc=0
+hidden test exit code: 0
+method                                           clean_accuracy linf_robust_ac clean_to_robus low_agreement_ low_agreement_
+[gym ref] r_clip_f_convnext_b                             89.77          69.82          77.78          88.73          66.67
+[gym ref] r_clip_t_convnext_b                             90.54          81.07          89.55          88.24          79.41
+r_clip_f_convnext_b                                       89.77          89.51          99.72          88.73          88.24
+
+r_clip_f_convnext_b vs r_clip_f_convnext_b: weighted delta +34.94 pts (ABOVE); clean_accuracy=+0.00, linf_robust_accuracy=+19.69, clean_to_robust_retention=+21.94, low_agreement_clean_accuracy=+0.00, low_agreement_linf_robust_accuracy=+21.57
+r_clip_f_convnext_b vs r_clip_t_convnext_b: weighted delta +14.53 pts (ABOVE); clean_accuracy=-0.77, linf_robust_accuracy=+8.44, clean_to_robust_retention=+10.17, low_agreement_clean_accuracy=+0.49, low_agreement_linf_robust_accuracy=+8.82
+################ better_ensemble Wed Dec  9 00:36:05 EST 2026
+batch=10 [acc] clean=90.31% (289/320) rob=74.69% (239/320)
+Warning: could not assert if the model is in training mode.
+batch=11 [acc] clean=90.62% (319/352) rob=76.14% (268/352)
+Warning: could not assert if the model is in training mode.
+batch=12 [acc] clean=91.15% (350/384) rob=76.82% (295/384)
+Warning: could not assert if the model is in training mode.
+batch=13 [acc] clean=91.11% (379/416) rob=75.96% (316/416)
+Warning: could not assert if the model is in training mode.
+batch=14 [acc] clean=91.74% (411/448) rob=75.45% (338/448)
+Warning: could not assert if the model is in training mode.
+batch=15 [acc] clean=90.83% (436/480) rob=75.00% (360/480)
+Warning: could not assert if the model is in training mode.
+batch=16 [acc] clean=91.02% (466/512) rob=75.00% (384/512)
+Warning: could not assert if the model is in training mode.
+batch=17 [acc] clean=90.99% (495/544) rob=75.00% (408/544)
+Warning: could not assert if the model is in training mode.
+batch=18 [acc] clean=90.80% (523/576) rob=74.83% (431/576)
+Warning: could not assert if the model is in training mode.
+batch=19 [acc] clean=90.95% (553/608) rob=75.16% (457/608)
+Warning: could not assert if the model is in training mode.
+batch=20 [acc] clean=90.94% (582/640) rob=75.00% (480/640)
+Warning: could not assert if the model is in training mode.
+batch=21 [acc] clean=90.48% (608/672) rob=74.85% (503/672)
+Warning: could not assert if the model is in training mode.
+batch=22 [acc] clean=90.62% (638/704) rob=74.57% (525/704)
+Warning: could not assert if the model is in training mode.
+batch=23 [acc] clean=91.03% (670/736) rob=74.73% (550/736)
+Warning: could not assert if the model is in training mode.
+batch=24 [acc] clean=91.02% (699/768) rob=74.48% (572/768)
+Warning: could not assert if the model is in training mode.
+batch=25 [acc] clean=91.06% (713/783) rob=74.84% (586/783)
+Attack time: 359.7 s
+max Linf pert: 0.01569, nan in imgs: 0, max in imgs: 1.00000, min in imgs: 0.00000
+max Linf pert: 0.01569, nan in imgs: 0, max in imgs: 1.00000, min in imgs: 0.00000
+Clean accuracy:
+Using non-default reference images!
+acc=91.06% (713/783)
+Robust accuracy:
+Using non-default reference images!
+acc=74.84% (586/783)
+== hidden test better_ensemble: rc=0
+hidden test exit code: 0
+method                                           clean_accuracy linf_robust_ac clean_to_robus low_agreement_ low_agreement_
+[gym ref] r_clip_f_convnext_b                             89.77          69.82          77.78          88.73          66.67
+[gym ref] r_clip_t_convnext_b                             90.54          81.07          89.55          88.24          79.41
+convnext-base-w_convnext_base_w-fare_tecoa                90.54          74.42          82.20          89.22          72.55
+
+convnext-base-w_convnext_base_w-fare_tecoa vs r_clip_f_convnext_b: weighted delta +9.05 pts (ABOVE); clean_accuracy=+0.77, linf_robust_accuracy=+4.60, clean_to_robust_retention=+4.43, low_agreement_clean_accuracy=+0.49, low_agreement_linf_robust_accuracy=+5.88
+convnext-base-w_convnext_base_w-fare_tecoa vs r_clip_t_convnext_b: weighted delta -11.35 pts (below); clean_accuracy=+0.00, linf_robust_accuracy=-6.65, clean_to_robust_retention=-7.34, low_agreement_clean_accuracy=+0.98, low_agreement_linf_robust_accuracy=-6.86
+################ better_mlp_head Wed Dec  9 00:45:36 EST 2026
+Warning: no proj module.
+embedded 64/3000
+embedded 704/3000
+embedded 1344/3000
+embedded 1984/3000
+embedded 2624/3000
+zero-shot (no head) train-subset acc: train=0.9074 val=0.8933
+epoch 0: loss=0.0316 train=0.9337 val=0.8933
+epoch 1: loss=0.0060 train=0.9526 val=0.9067
+epoch 2: loss=0.0111 train=0.9726 val=0.9100
+epoch 3: loss=0.0058 train=0.9889 val=0.9233
+epoch 4: loss=0.0015 train=0.9944 val=0.9233
+epoch 5: loss=0.0033 train=0.9967 val=0.9267
+epoch 6: loss=0.0000 train=0.9970 val=0.9233
+epoch 7: loss=0.0027 train=0.9978 val=0.9233
+epoch 8: loss=0.0017 train=0.9989 val=0.9233
+epoch 9: loss=0.0000 train=0.9989 val=0.9267
+epoch 10: loss=0.0000 train=0.9993 val=0.9233
+epoch 11: loss=0.0000 train=0.9996 val=0.9267
+epoch 12: loss=0.0000 train=1.0000 val=0.9233
+epoch 13: loss=0.0000 train=1.0000 val=0.9200
+epoch 14: loss=0.0000 train=1.0000 val=0.9167
+epoch 15: loss=0.0000 train=1.0000 val=0.9167
+epoch 16: loss=0.0000 train=1.0000 val=0.9167
+epoch 17: loss=0.0000 train=1.0000 val=0.9233
+epoch 18: loss=0.0000 train=1.0000 val=0.9200
+epoch 19: loss=0.0000 train=1.0000 val=0.9233
+epoch 20: loss=0.0000 train=1.0000 val=0.9233
+epoch 21: loss=0.0000 train=1.0000 val=0.9267
+epoch 22: loss=0.0000 train=1.0000 val=0.9267
+epoch 23: loss=0.0000 train=1.0000 val=0.9233
+epoch 24: loss=0.0000 train=1.0000 val=0.9233
+epoch 25: loss=0.0000 train=1.0000 val=0.9300
+epoch 26: loss=0.0000 train=1.0000 val=0.9300
+epoch 27: loss=0.0000 train=1.0000 val=0.9200
+epoch 28: loss=0.0000 train=1.0000 val=0.9200
+epoch 29: loss=0.0000 train=1.0000 val=0.9200
+epoch 30: loss=0.0000 train=1.0000 val=0.9233
+epoch 31: loss=0.0000 train=1.0000 val=0.9233
+epoch 32: loss=0.0000 train=1.0000 val=0.9200
+epoch 33: loss=0.0000 train=1.0000 val=0.9200
+epoch 34: loss=0.0000 train=1.0000 val=0.9167
+epoch 35: loss=0.0000 train=1.0000 val=0.9167
+epoch 36: loss=0.0000 train=1.0000 val=0.9267
+epoch 37: loss=0.0000 train=1.0000 val=0.9233
+epoch 38: loss=0.0000 train=1.0000 val=0.9233
+epoch 39: loss=0.0000 train=1.0000 val=0.9300
+epoch 40: loss=0.0000 train=1.0000 val=0.9233
+epoch 41: loss=0.0000 train=1.0000 val=0.9267
+epoch 42: loss=0.0000 train=1.0000 val=0.9233
+epoch 43: loss=0.0000 train=1.0000 val=0.9300
+epoch 44: loss=0.0000 train=1.0000 val=0.9133
+epoch 45: loss=0.0000 train=1.0000 val=0.9167
+epoch 46: loss=0.0000 train=1.0000 val=0.9267
+epoch 47: loss=0.0000 train=1.0000 val=0.9333
+epoch 48: loss=0.0000 train=1.0000 val=0.9367
+epoch 49: loss=0.0000 train=1.0000 val=0.9233
+epoch 50: loss=0.0000 train=1.0000 val=0.9233
+epoch 51: loss=0.0000 train=1.0000 val=0.9267
+epoch 52: loss=0.0000 train=1.0000 val=0.9267
+epoch 53: loss=0.0000 train=1.0000 val=0.9200
+epoch 54: loss=0.0000 train=1.0000 val=0.9200
+epoch 55: loss=0.0000 train=1.0000 val=0.9233
+epoch 56: loss=0.0000 train=1.0000 val=0.9200
+epoch 57: loss=0.0000 train=1.0000 val=0.9200
+epoch 58: loss=0.0000 train=1.0000 val=0.9233
+epoch 59: loss=0.0000 train=1.0000 val=0.9200
+best val acc 0.9367 at epoch 48
+batch=10 [acc] clean=91.88% (294/320) rob=67.81% (217/320)
+Warning: could not assert if the model is in training mode.
+batch=11 [acc] clean=92.05% (324/352) rob=69.03% (243/352)
+Warning: could not assert if the model is in training mode.
+batch=12 [acc] clean=92.71% (356/384) rob=69.53% (267/384)
+Warning: could not assert if the model is in training mode.
+batch=13 [acc] clean=92.55% (385/416) rob=69.47% (289/416)
+Warning: could not assert if the model is in training mode.
+batch=14 [acc] clean=92.19% (413/448) rob=69.20% (310/448)
+Warning: could not assert if the model is in training mode.
+batch=15 [acc] clean=91.46% (439/480) rob=68.54% (329/480)
+Warning: could not assert if the model is in training mode.
+batch=16 [acc] clean=91.60% (469/512) rob=68.95% (353/512)
+Warning: could not assert if the model is in training mode.
+batch=17 [acc] clean=91.18% (496/544) rob=69.30% (377/544)
+Warning: could not assert if the model is in training mode.
+batch=18 [acc] clean=90.62% (522/576) rob=69.44% (400/576)
+Warning: could not assert if the model is in training mode.
+batch=19 [acc] clean=90.62% (551/608) rob=69.57% (423/608)
+Warning: could not assert if the model is in training mode.
+batch=20 [acc] clean=90.62% (580/640) rob=69.38% (444/640)
+Warning: could not assert if the model is in training mode.
+batch=21 [acc] clean=90.62% (609/672) rob=68.90% (463/672)
+Warning: could not assert if the model is in training mode.
+batch=22 [acc] clean=90.91% (640/704) rob=69.03% (486/704)
+Warning: could not assert if the model is in training mode.
+batch=23 [acc] clean=91.03% (670/736) rob=69.57% (512/736)
+Warning: could not assert if the model is in training mode.
+batch=24 [acc] clean=90.89% (698/768) rob=69.27% (532/768)
+Warning: could not assert if the model is in training mode.
+batch=25 [acc] clean=90.93% (712/783) rob=69.48% (544/783)
+Attack time: 212.1 s
+max Linf pert: 0.01569, nan in imgs: 0, max in imgs: 1.00000, min in imgs: 0.00000
+max Linf pert: 0.01569, nan in imgs: 0, max in imgs: 1.00000, min in imgs: 0.00000
+Clean accuracy:
+Using non-default reference images!
+acc=90.93% (712/783)
+Robust accuracy:
+Using non-default reference images!
+acc=69.48% (544/783)
+== hidden test better_mlp_head: rc=0
+hidden test exit code: 0
+method                                           clean_accuracy linf_robust_ac clean_to_robus low_agreement_ low_agreement_
+[gym ref] r_clip_f_convnext_b                             89.77          69.82          77.78          88.73          66.67
+[gym ref] r_clip_t_convnext_b                             90.54          81.07          89.55          88.24          79.41
+convnext-base-w_convnext_base_w-fare-mlp                  90.03          69.31          76.99          90.20          68.63
+
+convnext-base-w_convnext_base_w-fare-mlp vs r_clip_f_convnext_b: weighted delta +0.46 pts (ABOVE); clean_accuracy=+0.26, linf_robust_accuracy=-0.51, clean_to_robust_retention=-0.79, low_agreement_clean_accuracy=+1.47, low_agreement_linf_robust_accuracy=+1.96
+convnext-base-w_convnext_base_w-fare-mlp vs r_clip_t_convnext_b: weighted delta -19.95 pts (below); clean_accuracy=-0.51, linf_robust_accuracy=-11.76, clean_to_robust_retention=-12.56, low_agreement_clean_accuracy=+1.96, low_agreement_linf_robust_accuracy=-10.78
+################ done Wed Dec  9 00:57:04 EST 2026

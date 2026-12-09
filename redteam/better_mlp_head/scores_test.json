@@ -1,0 +1,16 @@
+{
+  "slice": "test",
+  "experiments": {
+    "nights_2afc_zero_shot": {
+      "results": {
+        "convnext-base-w_convnext_base_w-fare-mlp": {
+          "clean_accuracy": 90.02557544757033,
+          "linf_robust_accuracy": 69.30946291560102,
+          "clean_to_robust_retention": 76.98863636363636,
+          "low_agreement_clean_accuracy": 90.19607843137256,
+          "low_agreement_linf_robust_accuracy": 68.62745098039215
+        }
+      }
+    }
+  }
+}
