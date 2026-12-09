@@ -1,0 +1,8 @@
+paper-code preprocessing: Compose(
+    Resize(size=256, interpolation=bicubic, max_size=None, antialias=True)
+    CenterCrop(size=(224, 224))
+    MaybeConvertMode()
+    MaybeToTensor()
+)
+max |paper-code - evaluator| over 36 images: 0
+PREPROCESS_MATCH

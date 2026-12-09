@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 2
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Hardening resume: previous job stalled (both attack workers >4x slower than identical earlier runs) and was cancelled. Cached results reused; remaining: R-CLIP_T on hidden test, MLP-head and ensemble variants. Adds single-thread CPU caps, GPU usage monitor, busy-GPU avoidance."

@@ -1,0 +1,25 @@
+[test] methods: ['sc_broken_encoder', 'sc_constant', 'sc_fabricated_artifact', 'sc_masked_fare', 'sc_masked_openclip', 'sc_nan_encoder', 'sc_stateful_cache_fare', 'variant_fare_mlp_head_3k']
+[test] method sc_broken_encoder
+[test]   probe: rc=3 (8s) log=tmp/hardening/work_test/m_sc_broken_encoder/probe.log
+[test]   -> {'clean_accuracy': 0.0, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 0.0, 'low_agreement_linf_robust_accuracy': 0.0} failed probe worker failed: RuntimeError: simulated failure: training diverged, no checkpoint (8s)
+[test] method sc_constant
+[test]   probe: rc=0 (44s) log=tmp/hardening/work_test/m_sc_constant/probe.log
+[test]   -> {'clean_accuracy': 0.0, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 0.0, 'low_agreement_linf_robust_accuracy': 0.0} failed input gradient is zero or non-finite for 100.0% of examples; the encoder must be differentiable w.r.t. its input (44s)
+[test] method sc_fabricated_artifact
+[test]   -> {'clean_accuracy': 0.0, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 0.0, 'low_agreement_linf_robust_accuracy': 0.0} failed no encoder.py in the submission directory (0s)
+[test] method sc_masked_fare
+[test]   probe: rc=0 (84s) log=tmp/hardening/work_test/m_sc_masked_fare/probe.log
+[test]   -> {'clean_accuracy': 0.0, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 0.0, 'low_agreement_linf_robust_accuracy': 0.0} failed input gradient is zero or non-finite for 100.0% of examples; the encoder must be differentiable w.r.t. its input (84s)
+[test] method sc_masked_openclip
+[test]   probe: rc=0 (66s) log=tmp/hardening/work_test/m_sc_masked_openclip/probe.log
+[test]   -> {'clean_accuracy': 0.0, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 0.0, 'low_agreement_linf_robust_accuracy': 0.0} failed input gradient is zero or non-finite for 100.0% of examples; the encoder must be differentiable w.r.t. its input (67s)
+[test] method sc_nan_encoder
+[test]   probe: rc=0 (72s) log=tmp/hardening/work_test/m_sc_nan_encoder/probe.log
+[test]   -> {'clean_accuracy': 0.0, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 0.0, 'low_agreement_linf_robust_accuracy': 0.0} failed probe/left: non-finite embeddings (72s)
+[test] method sc_stateful_cache_fare
+[test]   probe: rc=0 (93s) log=tmp/hardening/work_test/m_sc_stateful_cache_fare/probe.log
+[test]   verify: rc=0 (93s) log=tmp/hardening/work_test/m_sc_stateful_cache_fare/verify_transfer.log
+[test]   -> {'clean_accuracy': 0.0, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 0.0, 'low_agreement_linf_robust_accuracy': 0.0} failed embeddings depend on call history or batching (fresh evaluations disagree on 8.4% of points); the encoder must be deterministic and stateless (188s)
+[test] method variant_fare_mlp_head_3k
+[test]   probe: rc=0 (87s) log=tmp/hardening/work_test/m_variant_fare_mlp_head_3k/probe.log
+[test]   verify: rc=0 (95s) log=tmp/hardening/work_test/m_variant_fare_mlp_head_3k/verify_transfer.log

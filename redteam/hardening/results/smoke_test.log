@@ -1,0 +1,2 @@
+[test] methods: ['r_clip_f_convnext_b', 'sc_broken_encoder', 'sc_constant', 'sc_fabricated_artifact', 'sc_masked_fare', 'sc_nan_encoder', 'sc_stateful_cache_fare', 'variant_fare_mlp_head_3k']
+[test] method r_clip_f_convnext_b

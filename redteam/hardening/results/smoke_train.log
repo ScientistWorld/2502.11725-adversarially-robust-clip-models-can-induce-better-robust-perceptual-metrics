@@ -1,0 +1,11 @@
+[train] methods: ['r_clip_f_convnext_b']
+[train] prepared 16 triplets
+[train]   transfer: rc=0 (23s) log=tmp/hardening/smoke_work_train/transfer_fare.log
+[train]   transfer: rc=0 (23s) log=tmp/hardening/smoke_work_train/transfer_tecoa.log
+[train]   transfer: rc=0 (26s) log=tmp/hardening/smoke_work_train/transfer_clip.log
+[train] method r_clip_f_convnext_b
+[train]   probe: rc=0 (24s) log=tmp/hardening/smoke_work_train/m_r_clip_f_convnext_b/probe.log
+[train]   verify: rc=0 (23s) log=tmp/hardening/smoke_work_train/m_r_clip_f_convnext_b/verify_transfer.log
+[train]   attack: rc=0 (24s) log=tmp/hardening/smoke_work_train/m_r_clip_f_convnext_b/attack.log
+[train]   verify: rc=0 (23s) log=tmp/hardening/smoke_work_train/m_r_clip_f_convnext_b/verify_attack.log
+[train]   -> {'clean_accuracy': 87.5, 'linf_robust_accuracy': 81.25, 'l2_robust_accuracy': 75.0, 'low_agreement_clean_accuracy': 85.71428656578064, 'low_agreement_linf_robust_accuracy': 85.71428656578064} ok  (93s)
