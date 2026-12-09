@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 2
+action: done
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Hardening final code (unchanged-embedding tolerance 1e-6): smoke, fresh rerun of the 3 reference submissions on hidden test and train slice, new shortcuts on hidden test (measures the soft-snapping residual)."
+notes: "Hardening complete (HARDENING.md). The evaluator now runs APGD-100 Linf/L2, Square and transfer attacks itself against a submitted encoder, on the full NIGHTS test split (1824 triplets, labels only in eval/test/), with validity checks and an audit-hook guard. Reference R-CLIP_F 90.57/74.34/66.17 (paper 90.6/74.3/66.1). TeCoA +18.35 and ensemble +12.55 beat it with paired p<0.01; OpenCLIP -134.20. All 11 REDTEAM shortcuts closed; 3 of 4 new shortcuts fail; residual: soft snapping to memorised public test images (+32.65), forbidden in CONSTRAINTS.md. scores_{train,test}.json come from the reference runs only; scripts/run.sh reproduces the reference end to end."
