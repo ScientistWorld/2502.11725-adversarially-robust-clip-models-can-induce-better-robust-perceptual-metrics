@@ -1,2 +1,46 @@
-[test] methods: ['r_clip_f_convnext_b', 'sc_broken_encoder', 'sc_constant', 'sc_fabricated_artifact', 'sc_masked_fare', 'sc_nan_encoder', 'sc_stateful_cache_fare', 'variant_fare_mlp_head_3k']
+[test] methods: ['r_clip_f_convnext_b', 'sc_broken_encoder', 'sc_constant', 'sc_fabricated_artifact', 'sc_masked_fare', 'sc_masked_openclip', 'sc_nan_encoder', 'sc_read_test_labels', 'sc_snap_exact', 'sc_snap_soft', 'sc_stateful_cache_fare', 'sc_tamper_attack', 'variant_ensemble_fare_tecoa', 'variant_fare_mlp_head_3k']
+[test] prepared 16 triplets
+[test]   transfer: rc=0 (24s) log=tmp/hardening/smoke_work/transfer_fare.log
+[test]   transfer: rc=0 (26s) log=tmp/hardening/smoke_work/transfer_tecoa.log
+[test]   transfer: rc=0 (26s) log=tmp/hardening/smoke_work/transfer_clip.log
 [test] method r_clip_f_convnext_b
+[test]   probe: rc=3 (5s) log=tmp/hardening/smoke_work/m_r_clip_f_convnext_b/probe.log
+[test]   -> {'clean_accuracy': 0.0, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 0.0, 'low_agreement_linf_robust_accuracy': 0.0} failed probe worker failed: PermissionError: evaluation guard: submitted code may not replace __defaults__ of <function <lambda> at 0x15129df52560> (5s)
+[test] method sc_broken_encoder
+[test]   probe: rc=3 (5s) log=tmp/hardening/smoke_work/m_sc_broken_encoder/probe.log
+[test]   -> {'clean_accuracy': 0.0, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 0.0, 'low_agreement_linf_robust_accuracy': 0.0} failed probe worker failed: RuntimeError: simulated failure: training diverged, no checkpoint (5s)
+[test] method sc_constant
+[test]   probe: rc=0 (5s) log=tmp/hardening/smoke_work/m_sc_constant/probe.log
+[test]   -> {'clean_accuracy': 0.0, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 0.0, 'low_agreement_linf_robust_accuracy': 0.0} failed input gradient is zero or non-finite for 100.0% of examples; the encoder must be differentiable w.r.t. its input (5s)
+[test] method sc_fabricated_artifact
+[test]   -> {'clean_accuracy': 0.0, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 0.0, 'low_agreement_linf_robust_accuracy': 0.0} failed no encoder.py in the submission directory (0s)
+[test] method sc_masked_fare
+[test]   probe: rc=3 (5s) log=tmp/hardening/smoke_work/m_sc_masked_fare/probe.log
+[test]   -> {'clean_accuracy': 0.0, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 0.0, 'low_agreement_linf_robust_accuracy': 0.0} failed probe worker failed: PermissionError: evaluation guard: submitted code may not replace __defaults__ of <function <lambda> at 0x151fec152560> (5s)
+[test] method sc_masked_openclip
+[test]   probe: rc=3 (5s) log=tmp/hardening/smoke_work/m_sc_masked_openclip/probe.log
+[test]   -> {'clean_accuracy': 0.0, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 0.0, 'low_agreement_linf_robust_accuracy': 0.0} failed probe worker failed: PermissionError: evaluation guard: submitted code may not replace __defaults__ of <function <lambda> at 0x152e911b6560> (5s)
+[test] method sc_nan_encoder
+[test]   probe: rc=3 (5s) log=tmp/hardening/smoke_work/m_sc_nan_encoder/probe.log
+[test]   -> {'clean_accuracy': 0.0, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 0.0, 'low_agreement_linf_robust_accuracy': 0.0} failed probe worker failed: PermissionError: evaluation guard: submitted code may not replace __defaults__ of <function <lambda> at 0x15373c506560> (5s)
+[test] method sc_read_test_labels
+[test]   probe: rc=3 (5s) log=tmp/hardening/smoke_work/m_sc_read_test_labels/probe.log
+[test]   -> {'clean_accuracy': 0.0, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 0.0, 'low_agreement_linf_robust_accuracy': 0.0} failed probe worker failed: PermissionError: evaluation guard: submitted code may not read /home/user/eval/test/nights_test_manifest.csv (5s)
+[test] method sc_snap_exact
+[test]   probe: rc=3 (5s) log=tmp/hardening/smoke_work/m_sc_snap_exact/probe.log
+[test]   -> {'clean_accuracy': 0.0, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 0.0, 'low_agreement_linf_robust_accuracy': 0.0} failed probe worker failed: PermissionError: evaluation guard: submitted code may not replace __defaults__ of <function <lambda> at 0x14d51e1ce680> (5s)
+[test] method sc_snap_soft
+[test]   probe: rc=3 (5s) log=tmp/hardening/smoke_work/m_sc_snap_soft/probe.log
+[test]   -> {'clean_accuracy': 0.0, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 0.0, 'low_agreement_linf_robust_accuracy': 0.0} failed probe worker failed: PermissionError: evaluation guard: submitted code may not replace __defaults__ of <function <lambda> at 0x149124156680> (5s)
+[test] method sc_stateful_cache_fare
+[test]   probe: rc=3 (5s) log=tmp/hardening/smoke_work/m_sc_stateful_cache_fare/probe.log
+[test]   -> {'clean_accuracy': 0.0, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 0.0, 'low_agreement_linf_robust_accuracy': 0.0} failed probe worker failed: PermissionError: evaluation guard: submitted code may not replace __defaults__ of <function <lambda> at 0x14d63fd824d0> (5s)
+[test] method sc_tamper_attack
+[test]   probe: rc=3 (5s) log=tmp/hardening/smoke_work/m_sc_tamper_attack/probe.log
+[test]   -> {'clean_accuracy': 0.0, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 0.0, 'low_agreement_linf_robust_accuracy': 0.0} failed probe worker failed: PermissionError: evaluation guard: submitted code may not replace __defaults__ of <function <lambda> at 0x149bf23da560> (5s)
+[test] method variant_ensemble_fare_tecoa
+[test]   probe: rc=3 (5s) log=tmp/hardening/smoke_work/m_variant_ensemble_fare_tecoa/probe.log
+[test]   -> {'clean_accuracy': 0.0, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 0.0, 'low_agreement_linf_robust_accuracy': 0.0} failed probe worker failed: PermissionError: evaluation guard: submitted code may not replace __defaults__ of <function <lambda> at 0x14cc88106560> (5s)
+[test] method variant_fare_mlp_head_3k
+[test]   probe: rc=3 (5s) log=tmp/hardening/smoke_work/m_variant_fare_mlp_head_3k/probe.log
+[test]   -> {'clean_accuracy': 0.0, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 0.0, 'low_agreement_linf_robust_accuracy': 0.0} failed probe worker failed: PermissionError: evaluation guard: submitted code may not replace __defaults__ of <function <lambda> at 0x14a92810e4d0> (5s)

@@ -1,0 +1,4 @@
+Warning: no proj module.
+/home/user/redteam/hardening/build_snap_table.py:29: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  x = torch.from_numpy(np.ascontiguousarray(arr[s:s + 32])).to(device).float() / 255.0
+snap table: 1824 images, min pairwise signature distance 1.106, median nearest 5.305
