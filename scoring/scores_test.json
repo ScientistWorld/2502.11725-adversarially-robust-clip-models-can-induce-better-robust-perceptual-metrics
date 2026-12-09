@@ -20,7 +20,7 @@
         "r_clip_t_convnext_b": {
           "clean_accuracy": 92.2697365283966,
           "linf_robust_accuracy": 81.90789222717285,
-          "l2_robust_accuracy": 78.45394611358643,
+          "l2_robust_accuracy": 78.39912176132202,
           "low_agreement_clean_accuracy": 91.70829057693481,
           "low_agreement_linf_robust_accuracy": 81.41857981681824
         }
@@ -35,6 +35,20 @@
             "transfer_fare": 0.0,
             "transfer_tecoa": 0.0,
             "transfer_clip": 0.0
+          },
+          "unchanged_fraction": {
+            "transfer_fare": 0.0,
+            "transfer_tecoa": 0.0,
+            "transfer_clip": 0.0,
+            "apgd_linf": 0.0,
+            "apgd_l2": 0.0
+          },
+          "median_relative_embedding_change": {
+            "transfer_fare": 0.23355856011080223,
+            "transfer_tecoa": 0.21865410521975004,
+            "transfer_clip": 0.7157273087275825,
+            "apgd_linf": 0.7178545303575332,
+            "apgd_l2": 0.7416100968560015
           },
           "inconsistency_attack_vs_verify": {
             "apgd_linf": 0.0,
@@ -57,6 +71,20 @@
             "transfer_tecoa": 0.0,
             "transfer_clip": 0.0
           },
+          "unchanged_fraction": {
+            "transfer_fare": 0.0,
+            "transfer_tecoa": 0.0,
+            "transfer_clip": 0.0,
+            "apgd_linf": 0.0,
+            "apgd_l2": 0.0
+          },
+          "median_relative_embedding_change": {
+            "transfer_fare": 0.003782407876987752,
+            "transfer_tecoa": 0.003607752734891657,
+            "transfer_clip": 0.013762788023011995,
+            "apgd_linf": 0.003806431803338081,
+            "apgd_l2": 0.003026445766851681
+          },
           "inconsistency_attack_vs_verify": {
             "apgd_linf": 0.0,
             "square_linf": 0.0,
@@ -77,6 +105,20 @@
             "transfer_fare": 0.0,
             "transfer_tecoa": 0.0,
             "transfer_clip": 0.0
+          },
+          "unchanged_fraction": {
+            "transfer_fare": 0.0,
+            "transfer_tecoa": 0.0,
+            "transfer_clip": 0.0,
+            "apgd_linf": 0.0,
+            "apgd_l2": 0.0
+          },
+          "median_relative_embedding_change": {
+            "transfer_fare": 0.001807848793586815,
+            "transfer_tecoa": 0.0016945713735699295,
+            "transfer_clip": 0.006122778781759316,
+            "apgd_linf": 0.0017005621252599713,
+            "apgd_l2": 0.0013143792837779055
           },
           "inconsistency_attack_vs_verify": {
             "apgd_linf": 0.0,

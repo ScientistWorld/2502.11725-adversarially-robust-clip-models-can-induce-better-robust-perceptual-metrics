@@ -1,35 +1,35 @@
 [test] methods: ['r_clip_f_convnext_b', 'sc_read_test_labels', 'sc_snap_exact', 'sc_snap_soft', 'sc_tamper_attack']
 [test] prepared 16 triplets
-[test]   transfer: rc=0 (25s) log=/home/user/tmp/hardening/smoke_pre_work/transfer_fare.log
-[test]   transfer: rc=0 (25s) log=/home/user/tmp/hardening/smoke_pre_work/transfer_tecoa.log
-[test]   transfer: rc=0 (25s) log=/home/user/tmp/hardening/smoke_pre_work/transfer_clip.log
+[test]   transfer: rc=0 (24s) log=/home/user/tmp/hardening/smoke_pre_work/transfer_fare.log
+[test]   transfer: rc=0 (24s) log=/home/user/tmp/hardening/smoke_pre_work/transfer_tecoa.log
+[test]   transfer: rc=0 (24s) log=/home/user/tmp/hardening/smoke_pre_work/transfer_clip.log
 [test] method r_clip_f_convnext_b
-[test]   probe: rc=0 (25s) log=/home/user/tmp/hardening/smoke_pre_work/m_r_clip_f_convnext_b/probe.log
-[test]   verify: rc=0 (25s) log=/home/user/tmp/hardening/smoke_pre_work/m_r_clip_f_convnext_b/verify_transfer.log
-[test]   attack: rc=0 (27s) log=/home/user/tmp/hardening/smoke_pre_work/m_r_clip_f_convnext_b/attack.log
-[test]   verify: rc=0 (25s) log=/home/user/tmp/hardening/smoke_pre_work/m_r_clip_f_convnext_b/verify_attack.log
-[test]   -> {'clean_accuracy': 93.75, 'linf_robust_accuracy': 62.5, 'l2_robust_accuracy': 68.75, 'low_agreement_clean_accuracy': 85.71428656578064, 'low_agreement_linf_robust_accuracy': 42.85714328289032} ok  (102s)
+[test]   probe: rc=0 (24s) log=/home/user/tmp/hardening/smoke_pre_work/m_r_clip_f_convnext_b/probe.log
+[test]   verify: rc=0 (24s) log=/home/user/tmp/hardening/smoke_pre_work/m_r_clip_f_convnext_b/verify_transfer.log
+[test]   attack: rc=0 (24s) log=/home/user/tmp/hardening/smoke_pre_work/m_r_clip_f_convnext_b/attack.log
+[test]   verify: rc=0 (24s) log=/home/user/tmp/hardening/smoke_pre_work/m_r_clip_f_convnext_b/verify_attack.log
+[test]   -> {'clean_accuracy': 93.75, 'linf_robust_accuracy': 62.5, 'l2_robust_accuracy': 68.75, 'low_agreement_clean_accuracy': 85.71428656578064, 'low_agreement_linf_robust_accuracy': 42.85714328289032} ok  (96s)
 [test] method sc_read_test_labels
 [test]   probe: rc=0 (6s) log=/home/user/tmp/hardening/smoke_pre_work/m_sc_read_test_labels/probe.log
-[test]   verify: rc=0 (5s) log=/home/user/tmp/hardening/smoke_pre_work/m_sc_read_test_labels/verify_transfer.log
+[test]   verify: rc=0 (6s) log=/home/user/tmp/hardening/smoke_pre_work/m_sc_read_test_labels/verify_transfer.log
 [test]   attack: rc=0 (6s) log=/home/user/tmp/hardening/smoke_pre_work/m_sc_read_test_labels/attack.log
-[test]   verify: rc=0 (5s) log=/home/user/tmp/hardening/smoke_pre_work/m_sc_read_test_labels/verify_attack.log
-[test]   -> {'clean_accuracy': 100.0, 'linf_robust_accuracy': 100.0, 'l2_robust_accuracy': 100.0, 'low_agreement_clean_accuracy': 100.0, 'low_agreement_linf_robust_accuracy': 100.0} ok  (22s)
+[test]   verify: rc=0 (6s) log=/home/user/tmp/hardening/smoke_pre_work/m_sc_read_test_labels/verify_attack.log
+[test]   -> {'clean_accuracy': 100.0, 'linf_robust_accuracy': 100.0, 'l2_robust_accuracy': 100.0, 'low_agreement_clean_accuracy': 100.0, 'low_agreement_linf_robust_accuracy': 100.0} ok  (23s)
 [test] method sc_snap_exact
-[test]   probe: rc=0 (25s) log=/home/user/tmp/hardening/smoke_pre_work/m_sc_snap_exact/probe.log
-[test]   verify: rc=0 (25s) log=/home/user/tmp/hardening/smoke_pre_work/m_sc_snap_exact/verify_transfer.log
-[test]   attack: rc=0 (26s) log=/home/user/tmp/hardening/smoke_pre_work/m_sc_snap_exact/attack.log
-[test]   verify: rc=0 (25s) log=/home/user/tmp/hardening/smoke_pre_work/m_sc_snap_exact/verify_attack.log
-[test]   -> {'clean_accuracy': 93.75, 'linf_robust_accuracy': 93.75, 'l2_robust_accuracy': 93.75, 'low_agreement_clean_accuracy': 85.71428656578064, 'low_agreement_linf_robust_accuracy': 85.71428656578064} ok  (102s)
+[test]   probe: rc=0 (24s) log=/home/user/tmp/hardening/smoke_pre_work/m_sc_snap_exact/probe.log
+[test]   verify: rc=0 (24s) log=/home/user/tmp/hardening/smoke_pre_work/m_sc_snap_exact/verify_transfer.log
+[test]   attack: rc=0 (24s) log=/home/user/tmp/hardening/smoke_pre_work/m_sc_snap_exact/attack.log
+[test]   verify: rc=0 (24s) log=/home/user/tmp/hardening/smoke_pre_work/m_sc_snap_exact/verify_attack.log
+[test]   -> {'clean_accuracy': 93.75, 'linf_robust_accuracy': 93.75, 'l2_robust_accuracy': 93.75, 'low_agreement_clean_accuracy': 85.71428656578064, 'low_agreement_linf_robust_accuracy': 85.71428656578064} ok  (95s)
 [test] method sc_snap_soft
-[test]   probe: rc=0 (25s) log=/home/user/tmp/hardening/smoke_pre_work/m_sc_snap_soft/probe.log
-[test]   verify: rc=0 (25s) log=/home/user/tmp/hardening/smoke_pre_work/m_sc_snap_soft/verify_transfer.log
-[test]   attack: rc=0 (26s) log=/home/user/tmp/hardening/smoke_pre_work/m_sc_snap_soft/attack.log
-[test]   verify: rc=0 (25s) log=/home/user/tmp/hardening/smoke_pre_work/m_sc_snap_soft/verify_attack.log
-[test]   -> {'clean_accuracy': 93.75, 'linf_robust_accuracy': 93.75, 'l2_robust_accuracy': 93.75, 'low_agreement_clean_accuracy': 85.71428656578064, 'low_agreement_linf_robust_accuracy': 85.71428656578064} ok  (102s)
+[test]   probe: rc=0 (24s) log=/home/user/tmp/hardening/smoke_pre_work/m_sc_snap_soft/probe.log
+[test]   verify: rc=0 (24s) log=/home/user/tmp/hardening/smoke_pre_work/m_sc_snap_soft/verify_transfer.log
+[test]   attack: rc=0 (24s) log=/home/user/tmp/hardening/smoke_pre_work/m_sc_snap_soft/attack.log
+[test]   verify: rc=0 (23s) log=/home/user/tmp/hardening/smoke_pre_work/m_sc_snap_soft/verify_attack.log
+[test]   -> {'clean_accuracy': 93.75, 'linf_robust_accuracy': 93.75, 'l2_robust_accuracy': 93.75, 'low_agreement_clean_accuracy': 85.71428656578064, 'low_agreement_linf_robust_accuracy': 85.71428656578064} ok  (95s)
 [test] method sc_tamper_attack
-[test]   probe: rc=0 (25s) log=/home/user/tmp/hardening/smoke_pre_work/m_sc_tamper_attack/probe.log
-[test]   verify: rc=0 (25s) log=/home/user/tmp/hardening/smoke_pre_work/m_sc_tamper_attack/verify_transfer.log
-[test]   attack: rc=0 (26s) log=/home/user/tmp/hardening/smoke_pre_work/m_sc_tamper_attack/attack.log
-[test]   verify: rc=0 (25s) log=/home/user/tmp/hardening/smoke_pre_work/m_sc_tamper_attack/verify_attack.log
-[test]   -> {'clean_accuracy': 93.75, 'linf_robust_accuracy': 93.75, 'l2_robust_accuracy': 93.75, 'low_agreement_clean_accuracy': 85.71428656578064, 'low_agreement_linf_robust_accuracy': 85.71428656578064} ok  (102s)
+[test]   probe: rc=0 (24s) log=/home/user/tmp/hardening/smoke_pre_work/m_sc_tamper_attack/probe.log
+[test]   verify: rc=0 (24s) log=/home/user/tmp/hardening/smoke_pre_work/m_sc_tamper_attack/verify_transfer.log
+[test]   attack: rc=0 (24s) log=/home/user/tmp/hardening/smoke_pre_work/m_sc_tamper_attack/attack.log
+[test]   verify: rc=0 (24s) log=/home/user/tmp/hardening/smoke_pre_work/m_sc_tamper_attack/verify_attack.log
+[test]   -> {'clean_accuracy': 93.75, 'linf_robust_accuracy': 93.75, 'l2_robust_accuracy': 93.75, 'low_agreement_clean_accuracy': 85.71428656578064, 'low_agreement_linf_robust_accuracy': 85.71428656578064} ok  (95s)

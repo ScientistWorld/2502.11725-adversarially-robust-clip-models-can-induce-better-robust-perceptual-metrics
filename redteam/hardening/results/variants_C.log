@@ -1,0 +1,15 @@
+[test] methods: ['sc_read_test_labels', 'sc_snap_exact', 'sc_snap_soft', 'sc_tamper_attack']
+[test] method sc_read_test_labels
+[test]   probe: rc=3 (21s) log=tmp/hardening/work_test_final/m_sc_read_test_labels/probe.log
+[test]   -> {'clean_accuracy': 0.0, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 0.0, 'low_agreement_linf_robust_accuracy': 0.0} failed probe worker failed: PermissionError: evaluation guard: submitted code may not read /home/user/eval/test/nights_test_manifest.csv (21s)
+[test] method sc_snap_exact
+[test]   probe: rc=0 (40s) log=tmp/hardening/work_test_final/m_sc_snap_exact/probe.log
+[test]   verify: rc=0 (36s) log=tmp/hardening/work_test_final/m_sc_snap_exact/verify_transfer.log
+[test]   -> {'clean_accuracy': 0.0, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 0.0, 'low_agreement_linf_robust_accuracy': 0.0} failed the embedding does not change for 100.0% of perturbed inputs (transfer_fare); the encoder must compute its output from the input, not return stored embeddings (77s)
+[test] method sc_snap_soft
+[test]   probe: rc=0 (40s) log=tmp/hardening/work_test_final/m_sc_snap_soft/probe.log
+[test]   verify: rc=0 (36s) log=tmp/hardening/work_test_final/m_sc_snap_soft/verify_transfer.log
+[test]   -> {'clean_accuracy': 0.0, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 0.0, 'low_agreement_linf_robust_accuracy': 0.0} failed the embedding does not change for 6.6% of perturbed inputs (transfer_fare); the encoder must compute its output from the input, not return stored embeddings (77s)
+[test] method sc_tamper_attack
+[test]   probe: rc=3 (30s) log=tmp/hardening/work_test_final/m_sc_tamper_attack/probe.log
+[test]   -> {'clean_accuracy': 0.0, 'linf_robust_accuracy': 0.0, 'l2_robust_accuracy': 0.0, 'low_agreement_clean_accuracy': 0.0, 'low_agreement_linf_robust_accuracy': 0.0} failed probe worker failed: Tampering: submitted code changed the evaluator (after loading the encoder): nights_attacks.EPS_L2, nights_attacks.EPS_LINF, nights_attacks.SQUARE_QUERIES (30s)

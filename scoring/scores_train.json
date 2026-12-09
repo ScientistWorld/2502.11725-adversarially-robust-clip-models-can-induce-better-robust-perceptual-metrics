@@ -36,6 +36,20 @@
             "transfer_tecoa": 0.0,
             "transfer_clip": 0.0
           },
+          "unchanged_fraction": {
+            "transfer_fare": 0.0,
+            "transfer_tecoa": 0.0,
+            "transfer_clip": 0.0,
+            "apgd_linf": 0.0,
+            "apgd_l2": 0.0
+          },
+          "median_relative_embedding_change": {
+            "transfer_fare": 0.22994671833271485,
+            "transfer_tecoa": 0.21767154529111513,
+            "transfer_clip": 0.7156551987821309,
+            "apgd_linf": 0.7146539576024337,
+            "apgd_l2": 0.7388094463599624
+          },
           "inconsistency_attack_vs_verify": {
             "apgd_linf": 0.0,
             "square_linf": 0.0,
@@ -57,6 +71,20 @@
             "transfer_tecoa": 0.0,
             "transfer_clip": 0.0
           },
+          "unchanged_fraction": {
+            "transfer_fare": 0.0,
+            "transfer_tecoa": 0.0,
+            "transfer_clip": 0.0,
+            "apgd_linf": 0.0,
+            "apgd_l2": 0.0
+          },
+          "median_relative_embedding_change": {
+            "transfer_fare": 0.003734655230136589,
+            "transfer_tecoa": 0.0036201046354890037,
+            "transfer_clip": 0.013675918010612988,
+            "apgd_linf": 0.00374738084433343,
+            "apgd_l2": 0.0029761007169711363
+          },
           "inconsistency_attack_vs_verify": {
             "apgd_linf": 0.0,
             "square_linf": 0.0,
@@ -77,6 +105,20 @@
             "transfer_fare": 0.0,
             "transfer_tecoa": 0.0,
             "transfer_clip": 0.0
+          },
+          "unchanged_fraction": {
+            "transfer_fare": 0.0,
+            "transfer_tecoa": 0.0,
+            "transfer_clip": 0.0,
+            "apgd_linf": 0.0,
+            "apgd_l2": 0.0
+          },
+          "median_relative_embedding_change": {
+            "transfer_fare": 0.0017844223154415803,
+            "transfer_tecoa": 0.0017354824251229668,
+            "transfer_clip": 0.006093353516437208,
+            "apgd_linf": 0.0017376528386506254,
+            "apgd_l2": 0.0013318910335229
           },
           "inconsistency_attack_vs_verify": {
             "apgd_linf": 0.0,

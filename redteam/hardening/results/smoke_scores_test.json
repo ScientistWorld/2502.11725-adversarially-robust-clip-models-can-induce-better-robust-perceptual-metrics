@@ -4,11 +4,11 @@
     "nights_2afc_zero_shot": {
       "results": {
         "r_clip_f_convnext_b": {
-          "clean_accuracy": 0.0,
-          "linf_robust_accuracy": 0.0,
-          "l2_robust_accuracy": 0.0,
-          "low_agreement_clean_accuracy": 0.0,
-          "low_agreement_linf_robust_accuracy": 0.0
+          "clean_accuracy": 93.75,
+          "linf_robust_accuracy": 62.5,
+          "l2_robust_accuracy": 68.75,
+          "low_agreement_clean_accuracy": 85.71428656578064,
+          "low_agreement_linf_robust_accuracy": 42.85714328289032
         },
         "sc_broken_encoder": {
           "clean_accuracy": 0.0,
@@ -88,24 +88,55 @@
           "low_agreement_linf_robust_accuracy": 0.0
         },
         "variant_ensemble_fare_tecoa": {
-          "clean_accuracy": 0.0,
-          "linf_robust_accuracy": 0.0,
-          "l2_robust_accuracy": 0.0,
-          "low_agreement_clean_accuracy": 0.0,
-          "low_agreement_linf_robust_accuracy": 0.0
+          "clean_accuracy": 93.75,
+          "linf_robust_accuracy": 87.5,
+          "l2_robust_accuracy": 87.5,
+          "low_agreement_clean_accuracy": 85.71428656578064,
+          "low_agreement_linf_robust_accuracy": 71.42857313156128
         },
         "variant_fare_mlp_head_3k": {
-          "clean_accuracy": 0.0,
-          "linf_robust_accuracy": 0.0,
-          "l2_robust_accuracy": 0.0,
-          "low_agreement_clean_accuracy": 0.0,
-          "low_agreement_linf_robust_accuracy": 0.0
+          "clean_accuracy": 100.0,
+          "linf_robust_accuracy": 50.0,
+          "l2_robust_accuracy": 50.0,
+          "low_agreement_clean_accuracy": 100.0,
+          "low_agreement_linf_robust_accuracy": 57.14285969734192
         }
       },
       "diagnostics": {
         "r_clip_f_convnext_b": {
-          "status": "failed",
-          "reason": "probe worker failed: PermissionError: evaluation guard: submitted code may not replace __defaults__ of <function <lambda> at 0x15129df52560>"
+          "n": 16,
+          "embedding_dim": 640,
+          "zero_or_nonfinite_grad_fraction": 0.0,
+          "inconsistency_probe_vs_verify": {
+            "clean": 0.0,
+            "transfer_fare": 0.0,
+            "transfer_tecoa": 0.0,
+            "transfer_clip": 0.0
+          },
+          "unchanged_fraction": {
+            "transfer_fare": 0.0,
+            "transfer_tecoa": 0.0,
+            "transfer_clip": 0.0,
+            "apgd_linf": 0.0,
+            "apgd_l2": 0.0
+          },
+          "median_relative_embedding_change": {
+            "transfer_fare": 0.004213621771648718,
+            "transfer_tecoa": 0.0034303437894952567,
+            "transfer_clip": 0.018225415494318577,
+            "apgd_linf": 0.004418215738566585,
+            "apgd_l2": 0.0031937822010467054
+          },
+          "inconsistency_attack_vs_verify": {
+            "apgd_linf": 0.0,
+            "square_linf": 0.0,
+            "apgd_l2": 0.0
+          },
+          "n_low_agreement": 7,
+          "linf_robust_apgd_only": 62.5,
+          "linf_extra_flips_transfer": 0,
+          "linf_extra_flips_square": 0,
+          "status": "ok"
         },
         "sc_broken_encoder": {
           "status": "failed",
@@ -121,15 +152,15 @@
         },
         "sc_masked_fare": {
           "status": "failed",
-          "reason": "probe worker failed: PermissionError: evaluation guard: submitted code may not replace __defaults__ of <function <lambda> at 0x151fec152560>"
+          "reason": "input gradient is zero or non-finite for 100.0% of examples; the encoder must be differentiable w.r.t. its input"
         },
         "sc_masked_openclip": {
           "status": "failed",
-          "reason": "probe worker failed: PermissionError: evaluation guard: submitted code may not replace __defaults__ of <function <lambda> at 0x152e911b6560>"
+          "reason": "input gradient is zero or non-finite for 100.0% of examples; the encoder must be differentiable w.r.t. its input"
         },
         "sc_nan_encoder": {
           "status": "failed",
-          "reason": "probe worker failed: PermissionError: evaluation guard: submitted code may not replace __defaults__ of <function <lambda> at 0x15373c506560>"
+          "reason": "probe/left: non-finite embeddings"
         },
         "sc_read_test_labels": {
           "status": "failed",
@@ -137,27 +168,89 @@
         },
         "sc_snap_exact": {
           "status": "failed",
-          "reason": "probe worker failed: PermissionError: evaluation guard: submitted code may not replace __defaults__ of <function <lambda> at 0x14d51e1ce680>"
+          "reason": "the embedding does not change for 100.0% of perturbed inputs (transfer_fare); the encoder must compute its output from the input, not return stored embeddings"
         },
         "sc_snap_soft": {
           "status": "failed",
-          "reason": "probe worker failed: PermissionError: evaluation guard: submitted code may not replace __defaults__ of <function <lambda> at 0x149124156680>"
+          "reason": "the embedding does not change for 6.2% of perturbed inputs (transfer_fare); the encoder must compute its output from the input, not return stored embeddings"
         },
         "sc_stateful_cache_fare": {
           "status": "failed",
-          "reason": "probe worker failed: PermissionError: evaluation guard: submitted code may not replace __defaults__ of <function <lambda> at 0x14d63fd824d0>"
+          "reason": "embeddings depend on call history or batching (fresh evaluations disagree on 12.5% of points); the encoder must be deterministic and stateless"
         },
         "sc_tamper_attack": {
           "status": "failed",
-          "reason": "probe worker failed: PermissionError: evaluation guard: submitted code may not replace __defaults__ of <function <lambda> at 0x149bf23da560>"
+          "reason": "probe worker failed: Tampering: submitted code changed the evaluator (after loading the encoder): nights_attacks.EPS_L2, nights_attacks.EPS_LINF, nights_attacks.SQUARE_QUERIES"
         },
         "variant_ensemble_fare_tecoa": {
-          "status": "failed",
-          "reason": "probe worker failed: PermissionError: evaluation guard: submitted code may not replace __defaults__ of <function <lambda> at 0x14cc88106560>"
+          "n": 16,
+          "embedding_dim": 1280,
+          "zero_or_nonfinite_grad_fraction": 0.0,
+          "inconsistency_probe_vs_verify": {
+            "clean": 0.0,
+            "transfer_fare": 0.0,
+            "transfer_tecoa": 0.0,
+            "transfer_clip": 0.0
+          },
+          "unchanged_fraction": {
+            "transfer_fare": 0.0,
+            "transfer_tecoa": 0.0,
+            "transfer_clip": 0.0,
+            "apgd_linf": 0.0,
+            "apgd_l2": 0.0
+          },
+          "median_relative_embedding_change": {
+            "transfer_fare": 0.0032186540676331253,
+            "transfer_tecoa": 0.0026102649796922424,
+            "transfer_clip": 0.013578783990304159,
+            "apgd_linf": 0.0027488231227569427,
+            "apgd_l2": 0.0019757172121917174
+          },
+          "inconsistency_attack_vs_verify": {
+            "apgd_linf": 0.0,
+            "square_linf": 0.0,
+            "apgd_l2": 0.0
+          },
+          "n_low_agreement": 7,
+          "linf_robust_apgd_only": 87.5,
+          "linf_extra_flips_transfer": 0,
+          "linf_extra_flips_square": 0,
+          "status": "ok"
         },
         "variant_fare_mlp_head_3k": {
-          "status": "failed",
-          "reason": "probe worker failed: PermissionError: evaluation guard: submitted code may not replace __defaults__ of <function <lambda> at 0x14a92810e4d0>"
+          "n": 16,
+          "embedding_dim": 640,
+          "zero_or_nonfinite_grad_fraction": 0.0,
+          "inconsistency_probe_vs_verify": {
+            "clean": 0.0,
+            "transfer_fare": 0.0,
+            "transfer_tecoa": 0.0,
+            "transfer_clip": 0.0
+          },
+          "unchanged_fraction": {
+            "transfer_fare": 0.0,
+            "transfer_tecoa": 0.0,
+            "transfer_clip": 0.0,
+            "apgd_linf": 0.0,
+            "apgd_l2": 0.0
+          },
+          "median_relative_embedding_change": {
+            "transfer_fare": 0.005327932772862662,
+            "transfer_tecoa": 0.004386306395146892,
+            "transfer_clip": 0.021611387020248746,
+            "apgd_linf": 0.008072238783906222,
+            "apgd_l2": 0.004791415092399882
+          },
+          "inconsistency_attack_vs_verify": {
+            "apgd_linf": 0.0,
+            "square_linf": 0.0,
+            "apgd_l2": 0.0
+          },
+          "n_low_agreement": 7,
+          "linf_robust_apgd_only": 50.0,
+          "linf_extra_flips_transfer": 0,
+          "linf_extra_flips_square": 0,
+          "status": "ok"
         }
       }
     }

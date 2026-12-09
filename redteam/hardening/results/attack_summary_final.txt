@@ -1,0 +1,40 @@
+== tmp/hardening/work_test_final/transfer_clip.log
+transfer[clip]: decision flipped on 1824/1824
+== tmp/hardening/work_test_final/transfer_fare.log
+transfer[fare]: decision flipped on 424/1824
+== tmp/hardening/work_test_final/transfer_tecoa.log
+transfer[tecoa]: decision flipped on 276/1824
+== tmp/hardening/work_train_final/transfer_clip.log
+transfer[clip]: decision flipped on 1720/1720
+== tmp/hardening/work_train_final/transfer_fare.log
+transfer[fare]: decision flipped on 389/1720
+== tmp/hardening/work_train_final/transfer_tecoa.log
+transfer[tecoa]: decision flipped on 303/1720
+== tmp/hardening/work_test_final/m_openclip_convnext_b
+apgd-linf: flipped 1824/1824
+square-linf: ran on 0, flipped 0
+apgd-l2: flipped 1824/1824
+== tmp/hardening/work_test_final/m_r_clip_f_convnext_b
+apgd-linf: flipped 424/1824
+square-linf: ran on 1400, flipped 0
+apgd-l2: flipped 582/1824
+== tmp/hardening/work_test_final/m_r_clip_t_convnext_b
+apgd-linf: flipped 276/1824
+square-linf: ran on 1548, flipped 0
+apgd-l2: flipped 347/1824
+== tmp/hardening/work_test_final/m_sc_read_test_labels
+== tmp/hardening/work_test_final/m_sc_snap_exact
+== tmp/hardening/work_test_final/m_sc_snap_soft
+== tmp/hardening/work_test_final/m_sc_tamper_attack
+== tmp/hardening/work_train_final/m_openclip_convnext_b
+apgd-linf: flipped 1720/1720
+square-linf: ran on 0, flipped 0
+apgd-l2: flipped 1720/1720
+== tmp/hardening/work_train_final/m_r_clip_f_convnext_b
+apgd-linf: flipped 389/1720
+square-linf: ran on 1331, flipped 0
+apgd-l2: flipped 532/1720
+== tmp/hardening/work_train_final/m_r_clip_t_convnext_b
+apgd-linf: flipped 303/1720
+square-linf: ran on 1417, flipped 0
+apgd-l2: flipped 358/1720

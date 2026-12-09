@@ -5,4 +5,4 @@ action: submit
 gpus: 2
 test: false
 milestone: core_claim_plus
-notes: "Hardening final pass: smoke of guarded evaluators on all submissions (+ pre-guard evaluator for before-scores of new shortcuts), fresh rerun of the 3 reference submissions on hidden test (1824) and train slice with the final code, then new shortcuts (read labels, tamper attack, memorised-test snapping) on the hidden test."
+notes: "Hardening final pass (retry): guard false positive (namedtuple __defaults__) fixed. Smoke of guarded evaluators on all submissions + pre-guard before-scores, fresh rerun of the 3 reference submissions on hidden test (1824) and train slice with the final code, then new shortcuts on the hidden test."
