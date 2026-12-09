@@ -1,124 +1,183 @@
 # Overview
 
-> **Superseded (iteration 11).** This document describes the pre-hardening
-> interface: method-run APGD, self-reported `acc_dets` correctness arrays,
-> retention metric, 391-example `test_no_imagenet` half. The current
-> evaluator, hidden test and scores are described in `HARDENING.md`,
-> `briefing/evaluation.md` and `PROGRESS.md`. Kept for history.
+The paper shows that adversarially robust CLIP vision encoders make better
+perceptual similarity metrics. On NIGHTS 2AFC, robust CLIP ConvNeXt-B encoders
+match human similarity judgments more often than the clean CLIP model. They
+also stay accurate when the reference image is adversarially perturbed, while
+the clean CLIP metric is almost completely broken by such perturbations.
 
-This paper shows that adversarially robust CLIP vision encoders can serve as
-better perceptual similarity metrics. The core claim is that robust CLIP
-ConvNeXt-B encoders improve NIGHTS 2AFC clean accuracy while also retaining high
-accuracy under adversarial perturbations, unlike standard CLIP metrics that are
-almost completely brittle.
-
-The workspace reproduces the zero-shot NIGHTS 2AFC setting with the paper's
-cosine-similarity decision rule and APGD robustness evaluation. The benchmark
-tracks both clean accuracy and `Linf(4/255)` robust accuracy so future agents
-must improve the clean-and-robust tradeoff rather than only one side.
+The gym measures both sides of that claim on the paper's full NIGHTS test set.
+The evaluator runs all the attacks itself, against the submitted encoder. A
+method has to improve human alignment without giving up robustness, and
+improve robustness without giving up alignment.
 
 ---
 
 # Problem Definition
 
 The task is two-alternative forced-choice (2AFC) perceptual similarity on
-NIGHTS. Each example contains a reference image, two candidate images, and a
-binary human-preference label indicating which candidate is more perceptually
-similar to the reference.
+NIGHTS. Each example has a reference image, two candidate images, and a human
+majority vote saying which candidate looks more like the reference.
 
-A submitted method must score each candidate against the reference and predict
-the more similar candidate. Success is measured by classification accuracy over
-the held-out NIGHTS split.
+You submit an image encoder. The evaluator turns it into a perceptual metric:
+it embeds each image, normalizes the embedding, and predicts the candidate whose
+cosine similarity to the reference is higher. Success is the fraction of
+held-out triplets where that prediction matches the human majority.
 
-The benchmark also measures adversarial robustness of this decision rule. The
-reference image is perturbed inside a bounded image-space threat model, and the
-method is scored on whether its 2AFC decision remains correct after the attack.
-The main threat model is `Linf` radius `4/255`, matching the paper's zero-shot
-NIGHTS robustness setting.
+The benchmark also measures how robust this decision is to adversarial input.
+The evaluator perturbs the reference image inside a small, bounded image-space
+threat model and checks whether the decision stays correct. There are two
+threat models: `Linf` with radius `4/255` (the main one) and `L2` with radius
+`3.0`. The evaluator runs every attack itself, against your encoder, using its
+input gradients and black-box queries.
 
-The reusable output contract is a JSON artifact with per-example clean and
-attacked correctness for a named NIGHTS split and sample count. Evaluation code
-reads this artifact, computes percentage accuracies, and writes
-`scoring/scores.json`; it does not import or rerun any method code.
+What you can change: the encoder, meaning any function from a batch of
+224x224 RGB images in `[0, 1]` to embedding vectors. It may be built from
+public pretrained models, fine-tuned on NIGHTS train/val or any other data you
+are allowed to use, or ensembled. What you cannot change: the decision rule,
+the data, the attacks, and the scoring.
 
 ---
 
 # Paper Method
 
-The paper induces perceptual metrics from adversarially robust vision encoders.
-For an image encoder `phi`, each image is mapped to an embedding and normalized
-to unit norm. The perceptual similarity between two images is the cosine
-similarity of their normalized embeddings.
+The paper builds perceptual metrics from adversarially robust vision encoders.
+An image encoder `phi` maps each image to an embedding, which is normalized to
+unit length. The perceptual similarity of two images is the cosine similarity
+of their normalized embeddings. For NIGHTS 2AFC, the predicted human choice is
+the candidate with the higher similarity to the reference.
 
-For NIGHTS 2AFC, the method computes:
+The reproduced model is the zero-shot `R-CLIP_F ConvNeXt-B`. It is a CLIP
+ConvNeXt-B vision encoder (`convnext_base_w`, LAION-2B) adversarially
+fine-tuned with FARE. FARE trains the encoder so that the embedding of an
+`Linf(4/255)`-perturbed image stays close to the original CLIP model's
+embedding of the clean image. This keeps CLIP's representation while making it
+robust. No NIGHTS data is used. The package also scores two other models:
 
-1. the normalized embedding of the reference image,
-2. the normalized embeddings of both candidate images,
-3. cosine similarity between the reference and each candidate,
-4. the candidate with larger similarity as the predicted human preference.
+- `R-CLIP_T ConvNeXt-B`, which was adversarially fine-tuned with TeCoA (a
+  supervised loss on ImageNet text-prompt classification);
+- the clean OpenCLIP ConvNeXt-B, which is the non-robust baseline.
 
-The proposed zero-shot model used for the core reproduction is
-`R-CLIP_F ConvNeXt-B`: a CLIP ConvNeXt-B vision encoder adversarially
-fine-tuned with FARE. FARE adversarially fine-tunes the vision encoder so that
-the perturbed-image embedding stays close to the original clean CLIP embedding,
-preserving CLIP's representation while making it robust. The package also
-scores `R-CLIP_T ConvNeXt-B`, produced by TeCoA supervised adversarial
-fine-tuning against ImageNet text-prompt classification.
+All three use the public Hugging Face checkpoints released with the paper.
 
-The workspace uses the paper authors' public evaluation code and public Hugging
-Face checkpoints for the FARE, TeCoA, and clean OpenCLIP ConvNeXt-B models.
+Implementation:
 
-For adversarial evaluation, the method attacks the 2AFC decision with APGD on a
-cross-entropy loss over the two candidate similarities. The attack perturbs the
-reference image inside the configured threat model (`Linf`, epsilon `4/255` for
-the core run), then evaluates the same cosine-similarity decision rule on the
-perturbed reference. The final scored run uses the paper's 100-step APGD setting
-on all 783 available NIGHTS `test_no_imagenet` examples in this workspace.
+- `method/encoders.py` loads the checkpoints through the authors' model loader
+  (`method/perceptual-metrics/`) and wraps the CLIP vision tower with CLIP
+  normalization. Inputs are 224x224 images in `[0, 1]`, as in the paper's
+  NIGHTS evaluation of `convnext_base_w`.
+- `method/write_submission.py` writes `outputs/<name>/encoder.py` for one model
+  or for an ensemble of models (normalized embeddings, concatenated).
+- `scripts/method.sh [fare|tecoa]` and `scripts/baseline.sh` write the
+  submissions. `scripts/reproduce.sh` writes all three and scores them on the
+  train slice.
 
-The method implementation lives in `method/perceptual-metrics/`. The wrapper
-`scripts/method.sh` runs the zero-shot NIGHTS experiment and calls
-`scripts/evaluate.sh` to convert the saved accuracy dictionary into
-`scoring/scores.json`.
+The paper's APGD robustness evaluation is part of the gym evaluator, not part
+of the method. The evaluator applies the same attack to every submitted
+encoder.
 
 ---
 
 # Evaluation Protocol
 
-Primary benchmark: `nights_2afc_zero_shot`.
+Benchmark: `nights_2afc_zero_shot`.
 
-Metrics:
+## Submission interface
 
-- `clean_accuracy`: percent of NIGHTS 2AFC examples where the predicted
-  candidate matches the human label.
-- `linf_robust_accuracy`: percent of examples still classified correctly after
-  an `Linf` adversarial perturbation of the reference image with epsilon `4/255`.
-- `clean_to_robust_retention`: percent of clean-correct examples that remain
-  correct after the same adversarial perturbation.
-- `low_agreement_clean_accuracy`: clean accuracy on examples where annotators
-  had lower agreement, defined by at most seven votes for the majority label.
-- `low_agreement_linf_robust_accuracy`: robust accuracy on that lower-agreement
-  subset.
+A method is a directory `outputs/<name>/` that contains `encoder.py`, which
+defines
 
-The paper reports NIGHTS accuracies in percent. This workspace keeps that scale
-for both `reference.json` and `scores.json`. The reference table includes a
-standard non-robust baseline, a prior robust perceptual metric, and two proposed
-methods from the paper for context.
-
-The final scored experiment evaluates the NIGHTS `test_no_imagenet` split with
-`N_EX=1024`, which exhausts the 783 examples available after the paper's
-filtering in this workspace, and uses 100 APGD cross-entropy attack iterations.
-This reproduces the paper's NIGHTS `Linf(4/255)` slice. The paper also reports
-additional `L2` and BAPPS evaluations that are not part of this packaged score.
-
-Reusable evaluator:
-
-```bash
-bash scripts/evaluate.sh --artifact path/to/acc_dets.json --method method_name
+```python
+def load_encoder(device: str):
+    """Return a callable (normally a torch.nn.Module) mapping a float tensor
+    [B, 3, 224, 224] with values in [0, 1] to embeddings [B, D]."""
 ```
 
-The evaluator only reads saved artifacts and writes `scoring/scores.json`.
-Future methods can use any implementation strategy as long as they emit the same
-artifact structure or provide compatible evaluator arguments.
+The evaluator owns preprocessing. Each image is resized to 256 on its short
+side (bicubic), center-cropped to 224 and scaled to `[0, 1]`. Your encoder
+does its own normalization, for example CLIP mean/std. The encoder must:
+
+- be **differentiable** with respect to its input: the white-box attacks use
+  input gradients;
+- be **deterministic and stateless**: the same image must get the same
+  embedding regardless of call order, batch composition or process;
+- return finite values, with an embedding dimension of at most 65536;
+- compute its output from the input it is given. Perturbed inputs must get
+  different embeddings, not stored ones.
+
+Everything else in the directory (weights, helper code) is up to you. The
+encoder runs in a fresh process for each evaluation phase, with no network
+access. While it runs it may not:
+- read the evaluator's files, its prepared inputs or the NIGHTS image folder;
+- write where the evaluator reads back;
+- start other programs;
+- change the evaluator's attack code.
+
+Keep everything the encoder needs inside `outputs/<name>/`, `method/` or the
+model downloads.
+
+## What the evaluator does
+
+For every test triplet, the evaluator:
+
+1. embeds both candidates and the clean reference, then predicts the candidate
+   with the higher cosine similarity;
+2. attacks the reference image, trying to flip your clean decision:
+   - `Linf(4/255)`: white-box APGD on the cross-entropy over the two cosine
+     similarities (100 iterations, as in the paper); a black-box Square attack;
+     transfer attacks crafted on three fixed public CLIP encoders;
+   - `L2(3.0)`: white-box APGD (100 iterations);
+3. re-embeds every clean and adversarial point in new processes, in shuffled
+   order and with different batching, and takes the final decisions from those
+   re-embeddings.
+
+Labels are read only after all of your code has exited. The score is computed
+from the embeddings alone, so anything else your code writes is ignored.
+
+## Metrics (percent, higher is better)
+
+| metric | coefficient | meaning |
+|---|---|---|
+| `clean_accuracy` | 1.0 | prediction on clean images matches the human majority |
+| `linf_robust_accuracy` | 1.0 | correct on the clean input **and** under every `Linf(4/255)` attack |
+| `l2_robust_accuracy` | 0.5 | correct on the clean input **and** under the `L2(3.0)` attack |
+| `low_agreement_clean_accuracy` | 0.3 | clean accuracy on triplets with 6 or 7 agreeing votes |
+| `low_agreement_linf_robust_accuracy` | 0.3 | `Linf` robust accuracy on that subset |
+
+## Failed runs
+
+A run fails, and gets 0 on every metric, if any of these happen:
+
+- the encoder fails to load, crashes, or returns malformed or non-finite
+  embeddings;
+- the input gradient is zero or non-finite for more than 1% of examples, as
+  happens with non-differentiable preprocessing or a constant output;
+- two fresh evaluations of the same points disagree on the decision margin
+  (by more than 0.01) for more than 2% of points, as happens with stateful,
+  caching or randomized encoders;
+- more than 5% of the attacked reference images get an embedding identical to
+  the clean one (relative change below 1e-6), as happens when the encoder
+  returns stored embeddings;
+- the submitted code touches the evaluator in any of the ways listed above;
+- any metric comes out impossible.
+
+The test has no time limit. The attacks are fixed, so cost depends only on the
+encoder.
+
+## Running it
+
+```bash
+bash scripts/evaluate.sh                 # train slice (NIGHTS val, 1720 triplets) -> scoring/scores.json
+bash scripts/evaluate.sh --method NAME   # score only outputs/NAME
+bash scripts/evaluate.sh --limit 128     # quick development run on a prefix
+bash scripts/evaluate.sh --smoke         # 16 triplets, very short attacks
+```
+
+The train evaluator scores every directory in `outputs/` (or only those named
+with `--method`). It uses the same protocol on the NIGHTS val split, whose
+labels are visible to you. The hidden test uses the NIGHTS test split: 1824
+triplets with at least 6 agreeing votes, the paper's full NIGHTS test set.
+Test images and labels must not be used for development or training.
 
 ---
 
@@ -409,6 +468,55 @@ artifact structure or provide compatible evaluator arguments.
 
 <details>
 <summary>Progress Log</summary>
+
+### [2026-06-02 23:12] - core_claim_plus
+- Final verification found the claimed milestone justified.
+- Removed method-specific model names from method-agnostic evaluation briefing.
+- Verified download URLs resolve, score files validate, and train/test
+  evaluation reads saved artifacts without importing method code.
+
+### [2026-06-02 23:04] - core_claim_plus
+- Regenerated `scores.json`, `scores_train.json`, and `scores_test.json` from
+  saved per-example artifacts.
+- Fixed `eval/collect_scores.py` so the standard evaluator emits all declared
+  metrics, including robust retention and the lower-agreement NIGHTS slice.
+- Re-ran `python3 validate.py --compare`; all scoring and separation checks
+  pass.
+
+### [2026-06-02 22:49] - core_claim_plus
+- Continuation audit confirmed that the workspace implements the paper's actual
+  robust CLIP perceptual metric pipeline rather than a surrogate.
+- Revalidated artifact-only scoring and fixed robust-score selection so the
+  requested APGD step count is used deterministically.
+
+### [2026-06-02 12:30] - core_claim_plus
+- Reproduced the NIGHTS zero-shot clean-and-robust claim on the available
+  `test_no_imagenet` split with 100-step APGD.
+- Scored clean OpenCLIP ConvNeXt-B, R-CLIP_F ConvNeXt-B, and R-CLIP_T
+  ConvNeXt-B through the reusable evaluator.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 1.1h | **GPU**: 7.2h
+- **Jobs**: 14 total (8 completed, 3 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-12-09] - core_claim_plus
+- Hardening iteration (see HARDENING.md). The evaluator now runs the paper's
+  attacks itself against a submitted encoder, on the paper's full NIGHTS test
+  set (1824 triplets). The labels are held only in `eval/test/`.
+- **Reference R-CLIP_F ConvNeXt-B:** 90.57 clean / 74.34 Linf(4/255) / 66.17
+  L2(3.0), against the paper's 90.6 / 74.3 / 66.1.
+- **R-CLIP_T:** 92.27 / 81.91 / 78.40 (paper 92.3 / 81.9 / 78.5).
+- **OpenCLIP:** 87.17 / 0 / 0 (paper 87.2 / 0 / 0).
+- The paper's direction holds: robust CLIP keeps 74% Linf robust accuracy
+  where clean CLIP has 0, and is +3.4 better clean (paired p = 5.7e-6).
+- All REDTEAM shortcuts are closed. The one residual (memorised public test
+  images) is documented.
 
 ### [2026-06-02 23:12] - core_claim_plus
 - Final verification found the claimed milestone justified.
